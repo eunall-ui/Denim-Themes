@@ -1,0 +1,56 @@
+# Denim-Beach
+
+Denim theme (Carbonfibre by Emrah Ünal, 2008, GPL v2, with a denim pattern in the buttons) in a summer palette:
+the colours of a phone wrap: light sand (#EBE9DC), sky turquoise selection (#3AA5D9), orange accents (#EE8507).
+
+## Trying colours and pattern scale
+
+* **Pattern**: a stylised denim in ice blue (#B4D8EE, with black button text), flat 45° stripes in a 6px seamless SVG tile (`assets-src/denim.svg`;
+  the old dark denim colours are noted in it).
+  `assets-src/denim.sh` regenerates it in all three GTK folders, e.g. `./denim.sh --tile 8` or
+  `./denim.sh --light '#cfe8f7' --dark '#97c2de'` (more contrast); see the comments in the script.
+  Note: it also writes the GTK 2 pattern, but GTK 2 still has the white-on-grey Carbonfibre colours,
+  so it was kept at the old dark denim (restore `gtk-2.0/button-normal.png` and `slider-v.png` after running it).
+  `denim.svg` can also be edited by hand; then run `./denim.sh` without options.
+* **Palette**: the colours are the `@define-color` lines at the top of `gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`
+  (`bg_color`, `selected_bg_color` = selection, `accent_color` = progress / switch / tab marker, ...).
+  The GTK 2 colours are `gtk-color-scheme` in `gtk-2.0/gtkrc` (still the Carbonfibre grey there).
+* Test without switching the desktop theme: `GTK_THEME=Denim-Beach gtk3-widget-factory` (GTK 3) or
+  `GTK_THEME=Denim-Beach gtk4-widget-factory` (GTK 4), if the widget factories are installed.
+
+## Install
+
+    cp -r Denim-Beach ~/.local/share/themes/
+    gsettings set org.gnome.desktop.interface gtk-theme 'Denim-Beach'
+
+## GNOME Shell (top bar, menus, quick settings, calendar, overview)
+
+The shell part is built on your own computer, from the stylesheet of the GNOME Shell you have installed,
+so it matches your GNOME version exactly; only the colours change (denim top bar, light sand menus,
+sky turquoise selection, orange sliders / switches / today in the calendar, ice blue denim pill buttons in
+the dialogs, like the GTK buttons).
+
+    cp -r Denim-Beach ~/.local/share/themes/          # or ~/.themes/
+    ~/.local/share/themes/Denim-Beach/gnome-shell/install-shell-theme.sh
+    # enable the "User Themes" extension (Extensions app), then:
+    gsettings set org.gnome.shell.extensions.user-theme name 'Denim-Beach'
+
+Log out and in (Wayland) or Alt+F2 → r (X11) to see it. To change colours, edit `gnome-shell/overrides.css`
+and run the script again. Run it again after a GNOME upgrade, too.
+
+### Ubuntu Dock / Dash to Dock
+
+The dock paints over the theme while its own "built-in theme" or "custom colour / opacity" settings are on.
+`gnome-shell/dock-settings.sh` prints the current values (to put them back later) and turns those off;
+after that the dock is light sand with a turquoise hover and orange running dots. In panel mode
+("extend to edges") the ends of the dock are square and flush with the screen edges.
+
+## Button artwork
+
+* `assets-src/buttons/*.svg` — the glass of the buttons used by GTK 3 / GTK 4 (no mask; corners clipped by CSS).
+  Edit them (Inkscape etc.) and run `python3 assets-src/buttons/make-buttons.py` to rebuild the PNGs.
+* Pill-shaped widgets: the "Pill-shaped ..." blocks (buttons, entries, scale sliders and switches, progress and
+  level bars) and the "Fixes from the widget factory review" block; the buttons block at the end of `gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`
+  (uses `button-*-pill-l/-m/-r.png`: the two halves of the glass at a fixed 15px width, so a curved gloss keeps its shape, and the middle column repeated between them); delete that block to get the rounded rectangles back.
+* `gtk-2.0/button-*.svg` — the GTK 2 versions; they keep the mask in the background colour (#EBE9DC),
+  because the GTK 2 pixmap engine cannot clip the denim at the corners.

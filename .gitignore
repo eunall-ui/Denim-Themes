@@ -1,0 +1,7 @@
+# built on each computer by gnome-shell/install-shell-theme.sh from the installed GNOME Shell
+*/gnome-shell/base/
+*/gnome-shell/gnome-shell.css
+# editor and Python leftovers
+*~
+*.bak
+__pycache__/

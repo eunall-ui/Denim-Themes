@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Denim Dark — GNOME Shell colours
+   Appended to the default (dark) stylesheet of the installed GNOME Shell by
+   install-shell-theme.sh, so every element keeps its normal shape and only
+   the colours change. Palette of the GTK theme:
+     warm dark grey #52514C, base #3E3D39, text #EBE9DC,
+     light indigo #5B7DB8 (selection), copper #B87333 (accents),
+     raw denim #1E2B45 (top bar and dialog buttons, like the GTK buttons, with white text)
+   ========================================================================== */
+
+/* ---- top bar: raw denim --------------------------------------------------- */
+#panel {
+  background-color: #1E2B45;
+  background-image: url("assets/denim-panel.png");
+  background-repeat: repeat;
+  background-position: 0 0;
+  box-shadow: inset 0 -1px rgba(0, 0, 0, 0.45);
+}
+#panel .panel-button { color: #FFFFFF; }
+#panel .panel-button:hover, #panel .panel-button:focus { background-color: rgba(255, 255, 255, 0.18); color: #FFFFFF; }
+#panel .panel-button:active, #panel .panel-button:checked, #panel .panel-button:overview {
+  background-color: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
+#panel .panel-button .system-status-icon, #panel .panel-button .app-menu-icon { color: #FFFFFF; }
+#panel .workspace-dot, #panel .panel-button#panelActivities .workspace-dot { background-color: rgba(255, 255, 255, 0.6); }
+#panel .workspace-dot.active, #panel .panel-button#panelActivities .workspace-dot.active { background-color: #FFFFFF; }
+/* the clock in the middle: GNOME gives it its own (dark) colour and a dark hover on the inner .clock */
+#panel .panel-button.clock-display, #panel .panel-button.clock-display .clock,
+#panel .panel-button.clock-display:hover, #panel .panel-button.clock-display:focus,
+#panel .panel-button.clock-display:active, #panel .panel-button.clock-display:checked { color: #FFFFFF; }
+#panel .panel-button.clock-display:focus .clock, #panel .panel-button.clock-display:hover .clock { box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.18); }
+#panel .panel-button.clock-display:active .clock, #panel .panel-button.clock-display:checked .clock,
+#panel .panel-button.clock-display:active .clock:hover, #panel .panel-button.clock-display:checked .clock:hover { box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.28); }
+/* in the overview, on the lock and login screens the bar stays transparent, as in GNOME */
+#panel:overview, #panel.unlock-screen, #panel.login-screen, #panel.lock-screen {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+/* ---- popup menus (calendar, system menu, app menus, right-click menus) --- */
+.popup-menu-boxpointer, .candidate-popup-boxpointer {
+  -arrow-background-color: #3E3D39;
+  -arrow-border-color: rgba(235, 233, 220, 0.22);
+}
+.popup-menu-content, .candidate-popup-content, .quick-settings {
+  background-color: #3E3D39;
+  color: #EBE9DC;
+  border: 1px solid rgba(235, 233, 220, 0.22);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+.popup-menu-item { color: #EBE9DC; }
+.popup-menu-item:hover, .popup-menu-item:focus, .popup-menu-item:selected { background-color: #5B7DB8; color: #FFFFFF; }
+.popup-menu-item:active { background-color: #4E6EA6; color: #FFFFFF; }
+.popup-menu-item:insensitive { color: rgba(235, 233, 220, 0.45); }
+.popup-menu-item:checked, .popup-sub-menu { background-color: #46453F; color: #EBE9DC; }
+.popup-separator-menu-item .popup-separator-menu-item-separator { background-color: rgba(235, 233, 220, 0.14); }
+.popup-menu-ornament, .popup-menu-arrow { color: #EBE9DC; }
+.popup-menu-item:hover .popup-menu-ornament, .popup-menu-item:selected .popup-menu-ornament { color: #FFFFFF; }
+
+/* ---- quick settings ------------------------------------------------------ */
+.quick-toggle, .quick-menu-toggle .quick-toggle, .quick-settings .icon-button, .quick-settings-system-item .icon-button {
+  background-color: #52514C;
+  color: #EBE9DC;
+}
+.quick-toggle:hover, .quick-settings .icon-button:hover { background-color: #5E5D57; }
+.quick-toggle:checked, .quick-menu-toggle .quick-toggle:checked { background-color: #5B7DB8; color: #FFFFFF; }
+.quick-toggle:checked:hover { background-color: #6A8CC4; }
+.quick-menu-toggle .quick-toggle-arrow { background-color: #5E5D57; color: #EBE9DC; }
+.quick-menu-toggle .quick-toggle-arrow:checked { background-color: #4E6EA6; color: #FFFFFF; }
+.quick-toggle-menu { background-color: #46453F; color: #EBE9DC; }
+.quick-toggle-menu .header .icon { background-color: #52514C; color: #EBE9DC; }
+.quick-toggle-menu .header .icon.active { background-color: #5B7DB8; color: #FFFFFF; }
+
+/* sliders (volume, brightness) and level bars: copper accent */
+.slider {
+  color: #3E3D39;
+  -slider-background-color: rgba(235, 233, 220, 0.16);
+  -slider-active-background-color: #B87333;
+  -slider-handle-border-color: rgba(235, 233, 220, 0.25);
+}
+.level, .osd-window .level {
+  -barlevel-background-color: rgba(235, 233, 220, 0.16);
+  -barlevel-active-background-color: #B87333;
+  -barlevel-overdrive-color: #E0533A;
+}
+/* switches */
+.toggle-switch { background-color: rgba(235, 233, 220, 0.2); }
+.toggle-switch:checked { background-color: #B87333; }
+
+/* ---- calendar and notifications ----------------------------------------- */
+.calendar, .datemenu-today-button, .events-button, .world-clocks-button, .weather-button, .message {
+  color: #EBE9DC;
+}
+.datemenu-today-button:hover, .events-button:hover, .world-clocks-button:hover, .weather-button:hover,
+.message:hover, .message:focus { background-color: #4F4E49; }
+.events-button, .world-clocks-button, .weather-button, .message { background-color: #46453F; }
+.calendar-day { color: #EBE9DC; }
+.calendar-day:hover, .calendar-day:focus { background-color: #4F4E49; }
+.calendar-day:selected, .calendar-day:selected:hover { background-color: #5B7DB8; color: #FFFFFF; }
+.calendar-today, .calendar-today:hover, .calendar-today:focus { background-color: #B87333; color: #FFFFFF; font-weight: bold; }
+.calendar-today:selected { background-color: #A3642A; color: #FFFFFF; }
+.calendar-weekend, .calendar-other-month { color: rgba(235, 233, 220, 0.55); }
+.calendar-day-with-events { color: #9DB8E8; font-weight: bold; }
+.message-list-placeholder, .message .message-body { color: rgba(235, 233, 220, 0.75); }
+.message .message-title, .message .message-source-title { color: #EBE9DC; }
+.message-list-clear-button, .dnd-button { color: #EBE9DC; }
+.notification-banner {
+  background-color: #3E3D39;
+  color: #EBE9DC;
+  border: 1px solid rgba(235, 233, 220, 0.22);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* ---- dialogs: buttons in raw denim, like the GTK theme ------------------------ */
+.modal-dialog, .end-session-dialog, .run-dialog, .prompt-dialog {
+  background-color: #3E3D39;
+  color: #EBE9DC;
+  border: 1px solid rgba(235, 233, 220, 0.25);
+}
+/* GNOME 4x-5x: the buttons are .modal-dialog-button (log out, power off, password prompts, ...);
+   .modal-dialog-linked-button / .button cover older versions and other dialogs */
+.modal-dialog .modal-dialog-button-box .modal-dialog-button, .modal-dialog .modal-dialog-linked-button, .modal-dialog-button-box .button {
+  background-color: #1E2B45;
+  background-image: url("assets/denim-button.png");   /* the raw denim of the GTK buttons, tiled */
+  background-repeat: repeat;
+  border: 1px solid #1a1b1d;
+  border-radius: 999px;                               /* pill, like the GTK buttons */
+  color: #FFFFFF;
+  text-shadow: 0 1px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.12);    /* the soft slot line of the GTK buttons */
+}
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:hover, .modal-dialog .modal-dialog-button-box .modal-dialog-button:focus, .modal-dialog .modal-dialog-button-box .modal-dialog-button:focus:hover,
+.modal-dialog .modal-dialog-linked-button:hover, .modal-dialog-button-box .button:hover,
+.modal-dialog .modal-dialog-linked-button:focus, .modal-dialog-button-box .button:focus {
+  background-color: #3A4761;
+  background-image: url("assets/denim-button-hover.png");   /* the same denim under 15% white */
+  border-color: #0d0e10;
+  color: #FFFFFF;
+}
+/* focus ring: the light indigo of the selection (GNOME's own ring is !important) */
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:focus, .modal-dialog .modal-dialog-linked-button:focus, .modal-dialog-button-box .button:focus {
+  box-shadow: inset 0 0 0 2px rgba(157, 184, 232, 0.8) !important;
+}
+/* St draws one background image over the colour, so a pressed button drops the pattern to show the darker indigo */
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:active, .modal-dialog .modal-dialog-button-box .modal-dialog-button:active:hover, .modal-dialog .modal-dialog-button-box .modal-dialog-button:active:focus, .modal-dialog .modal-dialog-button-box .modal-dialog-button:checked, .modal-dialog .modal-dialog-button-box .modal-dialog-button:checked:hover, .modal-dialog .modal-dialog-button-box .modal-dialog-button:checked:active,
+.modal-dialog .modal-dialog-linked-button:active, .modal-dialog-button-box .button:active {
+  background-color: #111A2B; background-image: none; color: #FFFFFF;
+}
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:insensitive { background-image: none; background-color: rgba(235, 233, 220, 0.08); color: rgba(235, 233, 220, 0.4); border-color: rgba(0, 0, 0, 0.3); }
+
+/* ---- overview, search, dash, app grid ------------------------------------ */
+.search-entry {
+  background-color: #3E3D39;
+  color: #EBE9DC;
+  border: 1px solid rgba(235, 233, 220, 0.25);
+  selected-color: #FFFFFF;
+  selection-background-color: #5B7DB8;
+}
+.search-entry:hover { background-color: #46453F; }
+.search-entry:focus { border-color: #5B7DB8; box-shadow: inset 0 0 0 1px #5B7DB8; }
+.search-entry .search-entry-icon, .search-entry StLabel.hint-text { color: rgba(235, 233, 220, 0.55); }
+#dash .dash-background { background-color: rgba(82, 81, 76, 0.88); }
+.dash-label, .window-caption {
+  background-color: #2E2D2A;
+  color: #EBE9DC;
+  border: 1px solid rgba(235, 233, 220, 0.2);
+}
+.app-well-app-running-dot, .app-grid-running-dot { background-color: #B87333; }
+.overview-tile:hover, .overview-tile:focus, .app-well-app:hover .overview-icon, .show-apps:hover .overview-icon {
+  background-color: rgba(91, 125, 184, 0.28);
+}
+.overview-tile:active, .overview-tile:checked, .app-well-app:active .overview-icon { background-color: rgba(91, 125, 184, 0.42); }
+.workspace-thumbnail-indicator { border-color: #5B7DB8; }
+.search-section-content { background-color: rgba(62, 61, 57, 0.9); color: #EBE9DC; }
+.list-search-result:hover, .list-search-result:focus, .grid-search-result:hover, .grid-search-result:focus,
+.list-search-result:selected, .grid-search-result:selected { background-color: rgba(91, 125, 184, 0.3); }
+.list-search-result .list-search-result-title { color: #EBE9DC; }
+.list-search-result .list-search-result-description { color: rgba(235, 233, 220, 0.7); }
+
+/* ---- alt+tab and on-screen displays -------------------------------------- */
+.switcher-list, .osd-window, .resize-popup {
+  background-color: rgba(62, 61, 57, 0.96);
+  color: #EBE9DC;
+  border: 1px solid rgba(235, 233, 220, 0.22);
+}
+/* the items (Win+Space keyboard layouts, Alt+Tab app names) in the light text colour, in every state */
+.switcher-list .item-box, .switcher-list .item-box:focus, .switcher-list .item-box:hover,
+.switcher-list .item-box:active, .switcher-list .item-box:highlighted, .switcher-list .item-box:checked {
+  color: #EBE9DC;
+}
+.switcher-list .item-box:insensitive { color: rgba(235, 233, 220, 0.45); }
+.switcher-list .item-box:hover { background-color: rgba(91, 125, 184, 0.22); }
+.switcher-list .item-box:selected { background-color: #5B7DB8; color: #FFFFFF; }
+.osd-window .osd-monitor-label, .osd-window StIcon { color: #EBE9DC; }
+
+/* ---- Ubuntu Dock / Dash to Dock ----------------------------------------------------------
+   The dock is the dash of the overview moved into #dashtodockContainer. Its colours come from
+   here only when the dock's own "built-in theme" and "custom colour / opacity" settings are off
+   (see the README); otherwise the extension paints over the theme. */
+#dashtodockContainer #dash .dash-background, #dashtodockContainer .dash-background {
+  background-color: #52514C;
+  /* ISO 100 film grain on the warm dark grey (film-grain.py --grain 0.38 --amount 2.6) */
+  background-image: url("assets/grain-dock.png");
+  background-repeat: repeat;
+  background-position: 0 0;
+  border: 1px solid rgba(235, 233, 220, 0.18);
+  box-shadow: none;
+}
+/* panel mode (the dock spans the whole screen edge): no rounded ends and none of the margins
+   the overview dash has (it floats above the bottom of the screen) */
+#dashtodockContainer.extended, #dashtodockContainer.extended #dash,
+#dashtodockContainer.extended #dash .dash-background, #dashtodockContainer.extended .dash-background {
+  border-radius: 0;
+  margin: 0;
+}
+/* the overview dash pads its content; in panel mode that pushes the icons sideways and the
+   show-apps button at the far end off the screen */
+#dashtodockContainer.extended #dash { padding: 0; }
+#dashtodockContainer.extended #dash .dash-background { padding: 0; }
+/* Ubuntu Dock keeps the show-apps button (Ubuntu logo) at the screen edge, with a dark tile of its own */
+#dashtodockContainer .show-apps, #dashtodockContainer .show-apps .overview-icon,
+#dashtodockContainer .show-apps StIcon, #dashtodockContainer .dash-item-container .show-apps,
+#dashtodockContainer .show-apps-icon {
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+}
+#dashtodockContainer.extended.bottom #dash .dash-background { border-width: 1px 0 0 0; }
+#dashtodockContainer.extended.top #dash .dash-background { border-width: 0 0 1px 0; }
+#dashtodockContainer.extended.left #dash .dash-background { border-width: 0 1px 0 0; }
+#dashtodockContainer.extended.right #dash .dash-background { border-width: 0 0 0 1px; }
+/* no dark tile behind each icon; a light indigo tint on hover, copper running dots */
+#dashtodockContainer .dash-item-container .overview-tile,
+#dashtodockContainer .dash-item-container .overview-tile .overview-icon,
+#dashtodockContainer .show-apps .overview-icon,
+#dashtodockContainer .dash-item-container .app-well-app .overview-icon {
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+}
+#dashtodockContainer .dash-item-container .overview-tile:hover .overview-icon,
+#dashtodockContainer .dash-item-container .overview-tile:focus .overview-icon,
+#dashtodockContainer .show-apps:hover .overview-icon {
+  background-color: rgba(91, 125, 184, 0.25);
+}
+#dashtodockContainer .dash-item-container .overview-tile:active .overview-icon,
+#dashtodockContainer .dash-item-container .overview-tile:checked .overview-icon,
+#dashtodockContainer .show-apps:checked .overview-icon {
+  background-color: rgba(91, 125, 184, 0.4);
+}
+#dashtodockContainer .app-well-app-running-dot, #dashtodockContainer .app-grid-running-dot { background-color: #B87333; }
+/* the show-apps button (Ubuntu logo) is an overview-icon that Ubuntu Dock keeps :insensitive;
+   the default stylesheet gives that state a dark tile */
+#dashtodockContainer .overview-icon:insensitive,
+#dashtodockContainer .show-apps .overview-icon:insensitive,
+#dashtodockContainer .show-apps:insensitive .overview-icon {
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+}
+/* hover / press on the show-apps button: the light indigo of the other dock icons, not the dark tile */
+#dashtodockContainer .show-apps:hover .overview-icon, #dashtodockContainer .show-apps:hover .overview-icon:insensitive,
+#dashtodockContainer .show-apps:focus .overview-icon, #dashtodockContainer .show-apps:focus .overview-icon:insensitive,
+#dashtodockContainer .overview-icon:insensitive:hover {
+  background-color: rgba(91, 125, 184, 0.25);
+}
+#dashtodockContainer .show-apps:active .overview-icon, #dashtodockContainer .show-apps:active .overview-icon:insensitive,
+#dashtodockContainer .show-apps:checked .overview-icon, #dashtodockContainer .show-apps:checked .overview-icon:insensitive {
+  background-color: rgba(91, 125, 184, 0.4);
+}
+
+/* vertical centring of the icons in the bottom dock. The space for the running dot sits under
+   every icon, so the row looked a few pixels too high. Adjust the two numbers if needed:
+   more padding-top (and the same amount less padding-bottom) moves the icons down. */
+#dashtodockContainer.extended.bottom .dash-item-container .overview-tile,
+#dashtodockContainer.extended.bottom .show-apps {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}

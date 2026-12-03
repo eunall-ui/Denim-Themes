@@ -135,29 +135,45 @@ button.link:hover { color: shade(@link_color, 1.2); }
 button.link label { text-decoration-line: underline; }
 button.image-button { padding: 1px; }
 
-/* ---- check and radio buttons (clearlooks "glossy", 12px) ------------------------------------- */
+/* ---- check and radio buttons: 16px (18 with the border), like Adwaita's; checked ones are filled with
+   the selection colour (turquoise) and get a white mark (assets/check-mark.png, check-dash.png, radio-mark.png, made by
+   assets-src/checks/make-checks.py) -------------------------------------------------------------------- */
 checkbutton, radiobutton { padding: 2px 0; }
 check, radio {
-  min-width: 12px; min-height: 12px;
-  margin: 0 5px 0 0;
-  border: 1px solid shade(@bg_color, 0.45);
+  min-width: 16px; min-height: 16px;
+  margin: 0 6px 0 0;
+  border: 1px solid shade(@bg_color, 0.55);
   background-color: @base_color;
-  background-image: linear-gradient(to bottom, shade(@base_color, 1.15), @base_color 50%, shade(@base_color, 0.92) 50%, @base_color);
-  box-shadow: none;
+  background-image: linear-gradient(to bottom, shade(@base_color, 0.95), @base_color);
+  box-shadow: inset 0 1px 1px alpha(black, 0.1);
   color: @text_color;
 }
-check { border-radius: 2px; }
+check { border-radius: 4px; }
 radio { border-radius: 50%; }
-check:hover, radio:hover { border-color: shade(@selected_bg_color, 0.6); }
+check:hover, radio:hover { border-color: @selected_bg_color; }
 check:active, radio:active { background-image: none; background-color: shade(@base_color, 0.9); }
-check:disabled, radio:disabled { border-color: shade(@bg_color, 0.7); background-image: none; background-color: @base_insensitive; }
-check:checked { -gtk-icon-source: -gtk-scaled(url("assets/check.png"), url("assets/check@2.png")); }
-check:indeterminate { -gtk-icon-source: -gtk-scaled(url("assets/dash.png"), url("assets/dash@2.png")); }
-radio:checked { -gtk-icon-source: -gtk-scaled(url("assets/radio-dot.png"), url("assets/radio-dot@2.png")); }
-radio:indeterminate { -gtk-icon-source: -gtk-scaled(url("assets/dash.png"), url("assets/dash@2.png")); }
-check:disabled:checked { -gtk-icon-source: -gtk-scaled(url("assets/check-ins.png"), url("assets/check-ins@2.png")); }
-check:disabled:indeterminate, radio:disabled:indeterminate { -gtk-icon-source: -gtk-scaled(url("assets/dash-ins.png"), url("assets/dash-ins@2.png")); }
-radio:disabled:checked { -gtk-icon-source: -gtk-scaled(url("assets/radio-dot-ins.png"), url("assets/radio-dot-ins@2.png")); }
+check:checked, check:indeterminate, radio:checked, radio:indeterminate {
+  border-color: shade(@selected_bg_color, 0.72);
+  background-color: @selected_bg_color;
+  background-image: linear-gradient(to bottom, shade(@selected_bg_color, 1.12), shade(@selected_bg_color, 0.92));
+  box-shadow: inset 0 1px alpha(white, 0.25);
+}
+check:checked:hover, check:indeterminate:hover, radio:checked:hover, radio:indeterminate:hover {
+  background-image: linear-gradient(to bottom, shade(@selected_bg_color, 1.22), @selected_bg_color);
+}
+check:checked:active, check:indeterminate:active, radio:checked:active, radio:indeterminate:active {
+  background-image: none; background-color: shade(@selected_bg_color, 0.82); box-shadow: none;
+}
+check:disabled, radio:disabled { border-color: shade(@bg_color, 0.7); background-image: none; background-color: @base_insensitive; box-shadow: none; }
+check:disabled:checked, check:disabled:indeterminate, radio:disabled:checked, radio:disabled:indeterminate {
+  border-color: mix(shade(@selected_bg_color, 0.72), @bg_color, 0.55); background-image: none; background-color: mix(@selected_bg_color, @bg_color, 0.55); box-shadow: none;
+}
+check:checked { -gtk-icon-source: -gtk-scaled(url("assets/check-mark.png"), url("assets/check-mark@2.png")); }
+check:indeterminate, radio:indeterminate { -gtk-icon-source: -gtk-scaled(url("assets/check-dash.png"), url("assets/check-dash@2.png")); }
+radio:checked { -gtk-icon-source: -gtk-scaled(url("assets/radio-mark.png"), url("assets/radio-mark@2.png")); }
+check:disabled:checked { -gtk-icon-source: -gtk-scaled(url("assets/check-mark-ins.png"), url("assets/check-mark-ins@2.png")); }
+check:disabled:indeterminate, radio:disabled:indeterminate { -gtk-icon-source: -gtk-scaled(url("assets/check-dash-ins.png"), url("assets/check-dash-ins@2.png")); }
+radio:disabled:checked { -gtk-icon-source: -gtk-scaled(url("assets/radio-mark-ins.png"), url("assets/radio-mark-ins@2.png")); }
 menuitem check, menuitem radio, modelbutton check, modelbutton radio { margin: 0 6px 0 0; }
 checkbutton:focus, radiobutton:focus { outline: 1px dotted alpha(@fg_color, 0.6); outline-offset: 0; }
 

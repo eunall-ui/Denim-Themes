@@ -8,6 +8,24 @@ Three GTK themes with denim pill buttons, derived from Carbonfibre (Emrah Ünal,
 
 All three cover GTK 2, GTK 3, GTK 4 and GNOME Shell.
 
+![Denim-Dark, Denim-Mid and Denim-Beach](screenshots/denim-themes-overview.png)
+
+## Screenshots
+
+GTK 4 widgets in each theme:
+
+**Denim-Beach**
+
+![Denim-Beach](screenshots/denim-beach.png)
+
+**Denim-Mid**
+
+![Denim-Mid](screenshots/denim-mid.png)
+
+**Denim-Dark**
+
+![Denim-Dark](screenshots/denim-dark.png)
+
 ## Install
 
     git clone <this repository> ~/denim-themes

@@ -806,6 +806,9 @@ calendar.button, calendar > header > button {
   border-color: transparent; background-image: none; background-color: transparent; box-shadow: none;
 }
 headerbar button.titlebutton, windowcontrols > button { padding: 4px; }
+/* the headerbar stretches the window controls to its height (30px), so a hovered one (26px wide) was an
+   upright oval; 2px above and below make it a 26x26 circle */
+windowcontrols > button { margin-top: 2px; margin-bottom: 2px; }
 calendar > header > button { padding: 3px 5px; }
 headerbar button.titlebutton:hover, windowcontrols > button:hover {
   border-image: none;
@@ -1087,3 +1090,9 @@ scrollbar.vertical slider:disabled {
                     -gtk-scaled(url("assets/button-insensitive-pill-mv.png"), url("assets/button-insensitive-pill-mv@2.png")),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
 }
+
+/* headerbar icon buttons (GTK 4): the headerbar stretches its buttons to its height (30px), so an icon button
+   (26px wide) was an upright oval; a matching width makes it a 30x30 circle, as in GTK 3 */
+headerbar button.image-button { min-width: 20px; }
+/* the window controls are .image-button too in GTK 4; they keep their 26x26 circle */
+headerbar windowcontrols > button.image-button { min-width: 16px; }

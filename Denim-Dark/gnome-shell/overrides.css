@@ -70,17 +70,42 @@
 .quick-toggle:checked:hover { background-color: #6A8CC4; }
 .quick-menu-toggle .quick-toggle-arrow { background-color: #5E5D57; color: #EBE9DC; }
 .quick-menu-toggle .quick-toggle-arrow:checked { background-color: #4E6EA6; color: #FFFFFF; }
+/* GNOME 5x names: the arrow next to a toggle with a menu is .quick-toggle-menu-button, and the checked
+   states (and focus rings) of the toggles follow the system accent colour; pinned to the selection colour */
+.quick-toggle-has-menu .quick-toggle-menu-button { background-color: #5E5D57; color: #EBE9DC; }
+.quick-toggle-has-menu .quick-toggle-menu-button:hover, .quick-toggle-has-menu .quick-toggle-menu-button:focus:hover { background-color: #5E5D57; }
+.quick-toggle-has-menu .quick-toggle-menu-button:checked, .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:active { background-color: #4E6EA6; color: #FFFFFF; }
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:hover, .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:active:hover, .quick-toggle-has-menu .quick-toggle-menu-button:checked:active:focus { background-color: #6A8CC4; color: #FFFFFF; }
+.quick-toggle-has-menu:checked .quick-toggle-separator { background-color: rgba(255, 255, 255, 0.35); }
+.quick-toggle:checked:focus, .quick-toggle:active:checked, .quick-toggle:active:focus:checked { background-color: #5B7DB8; color: #FFFFFF; }
+.quick-toggle:checked:focus:hover, .quick-toggle:active:hover:checked { background-color: #6A8CC4; color: #FFFFFF; }
+.quick-toggle:focus, .quick-toggle:checked:focus, .quick-toggle-has-menu .quick-toggle-menu-button:focus,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:focus { box-shadow: inset 0 0 0 2px rgba(91, 125, 184, 0.8) !important; }
 .quick-toggle-menu { background-color: #46453F; color: #EBE9DC; }
+/* GNOME 5x: the submenu of a quick toggle (Power Off, Wi-Fi, ...) is :insensitive and its base rule
+   (.quick-toggle-menu:insensitive) is more specific than the line above; its items get our hover too */
+.quick-toggle-menu:insensitive { background-color: #46453F; color: #EBE9DC; }
+.quick-toggle-menu .popup-menu-item { color: #EBE9DC; }
+.quick-toggle-menu .popup-menu-item:hover, .quick-toggle-menu .popup-menu-item:focus, .quick-toggle-menu .popup-menu-item:selected,
+/* !important: without it the hovered item (hover + selected + focus) kept a light background in GNOME 51 and
+   only turned to the selection colour once the pointer left it; the reason was not found in the stylesheet */
+.quick-toggle-menu .popup-menu-item:hover:focus, .quick-toggle-menu .popup-menu-item:hover:selected { background-color: #5B7DB8 !important; color: #FFFFFF !important; }
+.quick-toggle-menu .popup-menu-item:active { background-color: #4E6EA6; color: #FFFFFF; }
 .quick-toggle-menu .header .icon { background-color: #52514C; color: #EBE9DC; }
 .quick-toggle-menu .header .icon.active { background-color: #5B7DB8; color: #FFFFFF; }
 
 /* sliders (volume, brightness) and level bars: copper accent */
 .slider {
-  color: #3E3D39;
-  -slider-background-color: rgba(235, 233, 220, 0.16);
+  color: #5B7DB8;                                  /* the handle: the selection colour (was the menu colour, so it vanished) */
+  -barlevel-background-color: rgba(235, 233, 220, 0.16);    /* GNOME 4x-5x names */
+  -barlevel-active-background-color: #B87333;
+  -slider-background-color: rgba(235, 233, 220, 0.16);      /* older GNOME */
   -slider-active-background-color: #B87333;
   -slider-handle-border-color: rgba(235, 233, 220, 0.25);
 }
+.slider:hover { color: #6A8CC4; }
 .level, .osd-window .level {
   -barlevel-background-color: rgba(235, 233, 220, 0.16);
   -barlevel-active-background-color: #B87333;
@@ -202,8 +227,8 @@
    (see the README); otherwise the extension paints over the theme. */
 #dashtodockContainer #dash .dash-background, #dashtodockContainer .dash-background {
   background-color: #52514C;
-  /* ISO 100 film grain on the warm dark grey (film-grain.py --grain 0.38 --amount 2.6) */
-  background-image: url("assets/grain-dock.png");
+  /* twill: the diagonal ribs of denim in the background colour (assets-src/twill.py --base '#52514C') */
+  background-image: url("assets/twill-dock.png");
   background-repeat: repeat;
   background-position: 0 0;
   border: 1px solid rgba(235, 233, 220, 0.18);

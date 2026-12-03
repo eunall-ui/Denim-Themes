@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Rebuilds the GTK 3 / GTK 4 button images from the SVGs in this folder.
+
+  python3 make-buttons.py          (needs Pillow and rsvg-convert)
+
+For each state it writes into ../../gtk-3.0/assets and ../../gtk-4.0/assets, at 1x and @2x:
+  button-<state>.png        the rim of the glass (border-image; the inside, 4px from the edge, is cleared)
+  button-<state>-mid.png    the middle column of the glass, stretched by GTK over the denim
+  button-<state>-combo.png  the rim with square left corners, for the combo box with entry
+  button-<state>-pill-l.png, -pill-m.png, -pill-r.png
+                            the pill-shaped buttons in three pieces: the left and right halves of the glass
+                            keep their aspect ratio (CSS: background-size auto 100%), so a curve in the glass
+                            keeps its shape at any width, and the 1px middle column is stretched between them.
+                            For the states in FULL_PILL the pieces come from the whole glass (rows 0..29,
+                            rendered at 4x); for the others all three are the middle column of the glass.
+  button-<state>-pill-full.png
+                            the whole glass in one piece, stretched over small widgets (the scale and
+                            switch sliders), where two halves could leave a seam at an odd width.
+The SVGs are the Carbonfibre glass overlays (32x32, overlay_border 6) without the background-coloured
+mask of the GTK 2 version: in GTK 3/4 the corners are clipped by CSS (border-radius: 5px).
+"""
+import os, subprocess, tempfile
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUTS = [os.path.join(HERE, "..", "..", v, "assets") for v in ("gtk-3.0", "gtk-4.0")]
+STATES = (("normal", "button-normal"), ("prelight", "button-prelight"), ("pressed", "button-pressed"), ("insensitive", "button-ins"))
+tmp = tempfile.mkdtemp()
+# states whose SVG is drawn for the pill buttons (square, the glass is rows 0..29 and spans the whole
+# width, e.g. a curved gloss): their pill pieces are cut from the whole glass. The other states use
+# only the middle column of the glass. Add a state here once its SVG is redrawn.
+FULL_PILL = {"normal", "pressed", "prelight", "insensitive"}
+# Denim-Mid: the glass is drawn at this opacity (0..1) over the denim (Denim-Dark uses 0.6); at full strength its white
+# gloss looks too light on the dark theme. Try e.g. GLASS_OPACITY=0.5 python3 make-buttons.py
+GLASS_OPACITY = float(os.environ.get("GLASS_OPACITY", "0.8"))
+
+
+def faded(pic):
+    if GLASS_OPACITY >= 1:
+        return pic
+    r, g, b, a = pic.split()
+    return Image.merge("RGBA", (r, g, b, a.point(lambda v: int(round(v * GLASS_OPACITY)))))
+
+
+def render(name, px):
+    out = os.path.join(tmp, "%s-%d.png" % (name, px))
+    subprocess.run(["rsvg-convert", "-w", str(px), "-h", str(px), os.path.join(HERE, name + ".svg"), "-o", out], check=True)
+    return Image.open(out).convert("RGBA")
+
+
+def ring(im, inset):
+    out = im.copy(); p = out.load()
+    for y in range(inset, im.height - inset):
+        for x in range(inset, im.width - inset):
+            p[x, y] = (0, 0, 0, 0)
+    return out
+
+
+def square_left(im, r):
+    out = im.copy(); s = im.load(); p = out.load(); h = im.height
+    for y in range(r):
+        for x in range(r):
+            p[x, y] = s[r, y] if y <= x else s[x, r]
+            yb = h - 1 - y
+            p[x, yb] = s[r, yb] if y <= x else s[x, h - 1 - r]
+    return out
+
+
+for k in (1, 2):
+    suf = "@2" if k == 2 else ""
+    for st, name in STATES:
+        im = render(name, 32 * k)
+        parts = {"button-%s" % st: ring(im, 4 * k),
+                 "button-%s-mid" % st: im.crop((16 * k, 4 * k, 16 * k + 1, 28 * k)),
+                 "button-%s-combo" % st: square_left(ring(im, 4 * k), 6 * k),
+                 }
+        # pill buttons; the stroke and the side shading are drawn by CSS, so they follow border-radius
+        if st in FULL_PILL:
+            # rendered at 4x, so the curve stays sharp when GTK scales it
+            big = render(name, 128 * k).crop((0, 0, 128 * k, 116 * k))
+            parts["button-%s-pill-l" % st] = big.crop((0, 0, 64 * k, 116 * k))
+            parts["button-%s-pill-m" % st] = big.crop((64 * k, 0, 64 * k + 1, 116 * k))
+            parts["button-%s-pill-r" % st] = big.crop((64 * k, 0, 128 * k, 116 * k))
+            parts["button-%s-pill-full" % st] = big
+        else:
+            # the middle column without the outer stroke (rows 1..29); the side pieces get the
+            # same aspect ratio as the FULL_PILL ones (16:29), so all states have the same layout
+            col = im.crop((16 * k, 1 * k, 16 * k + 1, 30 * k))
+            parts["button-%s-pill-l" % st] = parts["button-%s-pill-r" % st] = col.resize((16 * k, 29 * k))
+            parts["button-%s-pill-m" % st] = col
+            parts["button-%s-pill-full" % st] = col.resize((32 * k, 29 * k))
+        # the same glass turned on its side, for the vertical scrollbar sliders (gloss on the left)
+        parts["button-%s-pill-full-v" % st] = parts["button-%s-pill-full" % st].transpose(Image.Transpose.ROTATE_90)
+        for n, pic in parts.items():
+            for o in OUTS:
+                faded(pic).save(os.path.join(o, n + suf + ".png"))
+print("button images rebuilt in", ", ".join(os.path.normpath(o) for o in OUTS))

@@ -791,9 +791,9 @@ scale slider:disabled, scale.vertical slider:disabled, switch:disabled slider {
                                         -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
   box-shadow: none;
 }
-/* scale sliders: round denim beads (16px with the border), like the Adwaita ones; 28px wide pills before */
-scale.horizontal slider { min-width: 14px; min-height: 14px; }
-scale.vertical slider { min-width: 14px; min-height: 14px; }
+/* scale sliders: round denim beads (19px with the border), like the Adwaita ones; 28px wide pills before */
+scale.horizontal slider { min-width: 17px; min-height: 17px; }
+scale.vertical slider { min-width: 17px; min-height: 17px; }
 switch slider { min-width: 21px; min-height: 14px; }
 
 /* the trough of the scales and the switch: pills too */
@@ -851,3 +851,77 @@ progressbar.vertical progress {
 /* colour button: the swatch filled the whole height of the pill; a margin keeps a ring of glass around
    it (a margin, not padding on the button: the middle piece of the glass is clipped to the content box) */
 button.color colorswatch { margin: 4px 0; border-radius: 999px; border: 1px solid alpha(black, 0.35); }
+
+/* ==========================================================================
+   Pill-shaped scrollbars: the trough is a pill like the scale troughs, the slider a
+   pill with the glass of the buttons over the denim (button-*-pill-full.png; the vertical
+   slider uses the same glass turned on its side, button-*-pill-full-v.png, made by
+   assets-src/buttons/make-buttons.py). Delete this block to get the old square ones back.
+   ========================================================================== */
+scrollbar.vertical, scrollbar.horizontal {
+  border: 1px solid shade(@bg_color, 0.5);
+  border-image: none;
+  border-radius: 999px;
+  background-color: shade(@bg_color, 0.8);
+}
+scrollbar.vertical { background-image: linear-gradient(to right, shade(@bg_color, 0.7), shade(@bg_color, 0.9)); }
+scrollbar.horizontal { background-image: linear-gradient(to bottom, shade(@bg_color, 0.7), shade(@bg_color, 0.9)); }
+/* with the orientation in the selector, to beat the old "scrollbar.vertical slider" rules and their glass border-image */
+scrollbar.vertical slider, scrollbar.vertical slider:hover, scrollbar.vertical slider:active, scrollbar.vertical slider:disabled,
+scrollbar.horizontal slider, scrollbar.horizontal slider:hover, scrollbar.horizontal slider:active, scrollbar.horizontal slider:disabled {
+  border: 1px solid #474c55;
+  border-image: none;
+  border-radius: 999px;
+  background-color: @denim_color;
+  background-size: 100% 100%, auto;
+  background-position: left top, left top;
+  background-repeat: no-repeat, repeat;
+  background-origin: padding-box, padding-box;
+  background-clip: padding-box, padding-box;
+}
+scrollbar.horizontal slider { min-width: 22px; min-height: 12px; }
+scrollbar.vertical slider { min-width: 12px; min-height: 22px; }
+scrollbar.horizontal slider {
+  background-image: -gtk-scaled(url("assets/button-normal-pill-full.png"), url("assets/button-normal-pill-full@2.png")),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+}
+scrollbar.horizontal slider:hover {
+  border-color: #1a1b1d;
+  background-image: -gtk-scaled(url("assets/button-prelight-pill-full.png"), url("assets/button-prelight-pill-full@2.png")),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+}
+scrollbar.horizontal slider:active {
+  border-color: #1a1b1d;
+  background-image: -gtk-scaled(url("assets/button-pressed-pill-full.png"), url("assets/button-pressed-pill-full@2.png")),
+                    -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
+}
+scrollbar.horizontal slider:disabled {
+  border-color: #3e4045;
+  background-image: -gtk-scaled(url("assets/button-insensitive-pill-full.png"), url("assets/button-insensitive-pill-full@2.png")),
+                    -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
+}
+scrollbar.vertical slider {
+  background-image: -gtk-scaled(url("assets/button-normal-pill-full-v.png"), url("assets/button-normal-pill-full-v@2.png")),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+}
+scrollbar.vertical slider:hover {
+  border-color: #1a1b1d;
+  background-image: -gtk-scaled(url("assets/button-prelight-pill-full-v.png"), url("assets/button-prelight-pill-full-v@2.png")),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+}
+scrollbar.vertical slider:active {
+  border-color: #1a1b1d;
+  background-image: -gtk-scaled(url("assets/button-pressed-pill-full-v.png"), url("assets/button-pressed-pill-full-v@2.png")),
+                    -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
+}
+scrollbar.vertical slider:disabled {
+  border-color: #3e4045;
+  background-image: -gtk-scaled(url("assets/button-insensitive-pill-full-v.png"), url("assets/button-insensitive-pill-full-v@2.png")),
+                    -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
+}
+
+/* headerbar icon buttons (GTK 3): the headerbar stretches its buttons to its full height (35px), so an
+   icon button (30px wide) became an upright oval. A little less height and a matching width make it a
+   circle; buttons with text only lose the same height. */
+headerbar button:not(.titlebutton) { margin-top: 2px; margin-bottom: 3px; }
+headerbar button:not(.titlebutton):not(.text-button) { min-width: 20px; }   /* 30x30: an even width, or the two halves of the glass (50% each) meet on a half pixel and leave a line */

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Denim-Mid
+Comment=Denim Mid — stone grey, classic indigo denim buttons, copper and turquoise (GTK2, GTK3, GTK4, GNOME Shell)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Denim-Mid
+IconTheme=Adwaita

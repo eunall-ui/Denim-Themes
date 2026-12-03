@@ -89,6 +89,8 @@ for k in (1, 2):
             parts["button-%s-pill-l" % st] = parts["button-%s-pill-r" % st] = col.resize((16 * k, 29 * k))
             parts["button-%s-pill-m" % st] = col
             parts["button-%s-pill-full" % st] = col.resize((32 * k, 29 * k))
+        # the same glass turned on its side, for the vertical scrollbar sliders (gloss on the left)
+        parts["button-%s-pill-full-v" % st] = parts["button-%s-pill-full" % st].transpose(Image.Transpose.ROTATE_90)
         for n, pic in parts.items():
             for o in OUTS:
                 faded(pic).save(os.path.join(o, n + suf + ".png"))

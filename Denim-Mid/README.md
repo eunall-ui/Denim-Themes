@@ -1,0 +1,45 @@
+# Denim-Mid
+
+The middle variant of Denim-Beach (Carbonfibre by Emrah Ünal, 2008, GPL v2, with a denim pattern in the buttons),
+between the light Denim-Beach and the dark Denim-Dark: a stone grey (#8F8D84) with dark text, the classic indigo
+denim buttons with white text, copper accents (#B87333, like the rivets of a pair of jeans) and a turquoise
+selection (#2A86B5).
+
+## Trying colours and pattern scale
+
+* **Pattern**: a stylised classic indigo denim, flat 45° stripes in a 6px seamless SVG tile (`assets-src/denim.svg`,
+  #3f78b8 with #4b84c2 ribs and #3a71af grooves). `assets-src/denim.sh` regenerates it in all three GTK folders.
+  The pressed buttons use the pattern under 40% black (`PRESSED_DARKEN` in `denim.sh`; Denim-Beach 30%, Denim-Dark 55%).
+* **Glass**: the button glass is drawn at 80% opacity (`GLASS_OPACITY` in `assets-src/buttons/make-buttons.py`;
+  Denim-Beach 100%, Denim-Dark 60%), the white slot line under the buttons at alpha 0.55 (0.7 / 0.42).
+* **Palette**: the `@define-color` lines at the top of `gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`
+  (`bg_color`, `selected_bg_color` = selection, `accent_color` = progress / switch / tab marker,
+  `accent_fg` / `destructive_fg` = text of the suggested / destructive buttons, ...).
+* Test without switching the desktop theme: `GTK_THEME=Denim-Mid gtk3-widget-factory` (GTK 3) or
+  `GTK_THEME=Denim-Mid gtk4-widget-factory` (GTK 4), if the widget factories are installed.
+
+## Install
+
+    cp -r Denim-Mid ~/.local/share/themes/
+    gsettings set org.gnome.desktop.interface gtk-theme 'Denim-Mid'
+
+## GNOME Shell (top bar, menus, quick settings, calendar, overview)
+
+Built the same way as the shell part of Denim-Beach, from the light stylesheet of your GNOME Shell:
+classic denim top bar, stone grey menus (#A9A79E / #8F8D84) with dark text, turquoise selection, copper
+sliders / switches / today in the calendar, classic denim pill buttons with white text in the dialogs.
+
+    ~/.local/share/themes/Denim-Mid/gnome-shell/install-shell-theme.sh
+    # enable the "User Themes" extension (Extensions app), then:
+    gsettings set org.gnome.shell.extensions.user-theme name 'Denim-Mid'
+
+To change colours, edit `gnome-shell/overrides.css` and run the script again (also after a GNOME upgrade).
+The denim images in `gnome-shell/assets` are tiles of `gtk-3.0/assets/denim.png` (the hover one under 15%
+white); the dock has a faint twill in the stone grey (`gnome-shell/assets-src/twill.py --base '#8F8D84'`).
+`gnome-shell/dock-settings.sh` lets the theme colour Ubuntu Dock / Dash to Dock, as in Denim-Beach.
+
+## Button artwork and pill shapes
+
+The same as in Denim-Beach: `assets-src/buttons/*.svg` (rebuild with `python3 assets-src/buttons/make-buttons.py`),
+and the "Pill-shaped ..." blocks plus the "Fixes from the widget factory review" block at the end of the
+`gtk.css` files. Changes made there in one theme have to be copied to the other two.

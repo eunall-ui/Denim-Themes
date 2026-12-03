@@ -42,7 +42,8 @@ and run the script again. Run it again after a GNOME upgrade, too.
 
 The dock paints over the theme while its own "built-in theme" or "custom colour / opacity" settings are on.
 `gnome-shell/dock-settings.sh` prints the current values (to put them back later) and turns those off;
-after that the dock is light sand with a turquoise hover and orange running dots. In panel mode
+after that the dock is light sand with a faint twill (the diagonal ribs of denim in the sand colour,
+`gnome-shell/assets-src/twill.py`), a turquoise hover and orange running dots. In panel mode
 ("extend to edges") the ends of the dock are square and flush with the screen edges.
 
 ## Button artwork

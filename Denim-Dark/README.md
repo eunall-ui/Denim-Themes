@@ -32,11 +32,12 @@ switches / today in the calendar, raw denim pill buttons with white text in the 
 
 To change colours, edit `gnome-shell/overrides.css` and run the script again (also after a GNOME upgrade).
 The denim images in `gnome-shell/assets` are tiles of `gtk-3.0/assets/denim.png` (the hover one under 15%
-white); the dock grain is `film-grain.py --base '#52514C'` (see `gnome-shell/assets-src/README.txt`).
-`gnome-shell/dock-settings.sh` lets the theme colour Ubuntu Dock / Dash to Dock, as in Denim-Beach.
+white).
+`gnome-shell/dock-settings.sh` lets the theme colour Ubuntu Dock / Dash to Dock, as in Denim-Beach;
+the dock gets a faint twill in the warm dark grey (`gnome-shell/assets-src/twill.py --base '#52514C'`).
 
 ## Button artwork and pill shapes
 
 The same as in Denim-Beach: `assets-src/buttons/*.svg` (rebuild with `python3 assets-src/buttons/make-buttons.py`),
 and the "Pill-shaped ..." blocks plus the "Fixes from the widget factory review" block at the end of the
-`gtk.css` files. Changes made there in one theme have to be copied to the other.
+`gtk.css` files. Changes made there in one theme have to be copied to the other two (Denim-Beach, Denim-Mid).

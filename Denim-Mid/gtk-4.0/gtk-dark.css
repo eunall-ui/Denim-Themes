@@ -1,0 +1,2 @@
+/* Denim-Mid has no separate dark variant: with color-scheme prefer-dark GTK asks for this file, so give it the same theme */
+@import url("gtk.css");

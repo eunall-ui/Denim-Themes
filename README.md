@@ -1,23 +1,43 @@
 # Denim Themes
 
-Two GTK themes with denim pill buttons, derived from Carbonfibre (Emrah Ünal, 2008), GPL v2:
+Three GTK themes with denim pill buttons, derived from Carbonfibre (Emrah Ünal, 2008), GPL v2:
 
 * **[Denim-Beach](Denim-Beach/README.md)** — light: sand, sky turquoise selection, orange accents, ice blue denim buttons with black text.
+* **[Denim-Mid](Denim-Mid/README.md)** — middle: stone grey, turquoise selection, copper accents, classic indigo denim buttons with white text.
 * **[Denim-Dark](Denim-Dark/README.md)** — dark: warm dark grey, light indigo selection, copper accents, raw denim buttons with white text.
 
-Both cover GTK 2, GTK 3, GTK 4 and GNOME Shell.
+All three cover GTK 2, GTK 3, GTK 4 and GNOME Shell.
 
 ## Install
 
     git clone <this repository> ~/denim-themes
     mkdir -p ~/.local/share/themes
-    cp -r ~/denim-themes/Denim-Beach ~/denim-themes/Denim-Dark ~/.local/share/themes/
-    gsettings set org.gnome.desktop.interface gtk-theme 'Denim-Beach'    # or 'Denim-Dark'
+    cp -r ~/denim-themes/Denim-* ~/.local/share/themes/
+    gsettings set org.gnome.desktop.interface gtk-theme 'Denim-Beach'    # or 'Denim-Mid', 'Denim-Dark'
 
 The GNOME Shell part is built on your computer (see the README of each theme):
 
     ~/.local/share/themes/Denim-Beach/gnome-shell/install-shell-theme.sh
     gsettings set org.gnome.shell.extensions.user-theme name 'Denim-Beach'
+
+## Tested on
+
+GNOME Shell 51 with GTK 3 and GTK 4 on Ubuntu. Other GNOME versions should work (the shell part is built
+from the stylesheet of the GNOME Shell you have installed), but are not tested yet: if something looks
+wrong, please open an issue with a screenshot.
+
+### Ubuntu: the Appearance panel switches the theme back to Yaru
+
+Changing *Style* or *Accent color* in Ubuntu's Settings → Appearance sets the GTK and/or shell theme to
+Yaru again. Select the Denim theme again afterwards:
+
+    gsettings set org.gnome.desktop.interface gtk-theme 'Denim-Beach'
+    gsettings set org.gnome.shell.extensions.user-theme name 'Denim-Beach'
+
+(If the second command says the schema is missing, add
+`--schemadir ~/.local/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com/schemas`
+after `gsettings`.) The dark style is fine with all three themes. Apps made with libadwaita (Settings, Files,
+Text Editor, ...) never use GTK themes and follow only the style and accent colour.
 
 ## License
 

@@ -857,8 +857,10 @@ button.color colorswatch { margin: 4px 0; border-radius: 999px; border: 1px soli
 
 /* ==========================================================================
    Pill-shaped scrollbars: the trough is a pill like the scale troughs, the slider a
-   pill with the glass of the buttons over the denim (button-*-pill-full.png; the vertical
-   slider uses the same glass turned on its side, button-*-pill-full-v.png, made by
+   pill with the glass of the buttons over the denim, sliced like the buttons: the two ends
+   (button-*-pill-l/-r.png, 6px wide) keep the curve of the gloss at any slider length and only
+   the 1px middle column (button-*-pill-m.png) is repeated between them. The vertical slider uses
+   the same pieces turned on their side (button-*-pill-t/-mv/-b.png, made by
    assets-src/buttons/make-buttons.py). Delete this block to get the old square ones back.
    ========================================================================== */
 scrollbar.vertical, scrollbar.horizontal {
@@ -876,50 +878,79 @@ scrollbar.horizontal slider, scrollbar.horizontal slider:hover, scrollbar.horizo
   border-image: none;
   border-radius: 999px;
   background-color: @denim_color;
-  background-size: 100% 100%, auto;
-  background-position: left top, left top;
-  background-repeat: no-repeat, repeat;
-  background-origin: padding-box, padding-box;
-  background-clip: padding-box, padding-box;
 }
-scrollbar.horizontal slider { min-width: 22px; min-height: 12px; }
-scrollbar.vertical slider { min-width: 12px; min-height: 22px; }
+/* the ends are as wide as half the slider (12px thick), so the padding is exactly 6px at the ends and the
+   middle column, repeated over the content box only, never overlaps them (as in the buttons) */
+scrollbar.horizontal slider, scrollbar.horizontal slider:hover, scrollbar.horizontal slider:active, scrollbar.horizontal slider:disabled {
+  padding: 0 6px;
+  min-width: 10px; min-height: 12px;
+  background-size: 6px 100%, 6px 100%, 1px 100%, auto;
+  background-position: left center, right center, left center, left top;
+  background-repeat: no-repeat, no-repeat, repeat-x, repeat;
+  background-origin: padding-box, padding-box, content-box, padding-box;
+  background-clip: padding-box, padding-box, content-box, padding-box;
+}
+scrollbar.vertical slider, scrollbar.vertical slider:hover, scrollbar.vertical slider:active, scrollbar.vertical slider:disabled {
+  padding: 6px 0;
+  min-width: 12px; min-height: 10px;
+  background-size: 100% 6px, 100% 6px, 100% 1px, auto;
+  background-position: center top, center bottom, center top, left top;
+  background-repeat: no-repeat, no-repeat, repeat-y, repeat;
+  background-origin: padding-box, padding-box, content-box, padding-box;
+  background-clip: padding-box, padding-box, content-box, padding-box;
+}
 scrollbar.horizontal slider {
-  background-image: -gtk-scaled(url("assets/button-normal-pill-full.png"), url("assets/button-normal-pill-full@2.png")),
+  background-image: -gtk-scaled(url("assets/button-normal-pill-l.png"), url("assets/button-normal-pill-l@2.png")),
+                    -gtk-scaled(url("assets/button-normal-pill-r.png"), url("assets/button-normal-pill-r@2.png")),
+                    -gtk-scaled(url("assets/button-normal-pill-m.png"), url("assets/button-normal-pill-m@2.png")),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
 scrollbar.horizontal slider:hover {
   border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-prelight-pill-full.png"), url("assets/button-prelight-pill-full@2.png")),
+  background-image: -gtk-scaled(url("assets/button-prelight-pill-l.png"), url("assets/button-prelight-pill-l@2.png")),
+                    -gtk-scaled(url("assets/button-prelight-pill-r.png"), url("assets/button-prelight-pill-r@2.png")),
+                    -gtk-scaled(url("assets/button-prelight-pill-m.png"), url("assets/button-prelight-pill-m@2.png")),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
 scrollbar.horizontal slider:active {
   border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-pressed-pill-full.png"), url("assets/button-pressed-pill-full@2.png")),
+  background-image: -gtk-scaled(url("assets/button-pressed-pill-l.png"), url("assets/button-pressed-pill-l@2.png")),
+                    -gtk-scaled(url("assets/button-pressed-pill-r.png"), url("assets/button-pressed-pill-r@2.png")),
+                    -gtk-scaled(url("assets/button-pressed-pill-m.png"), url("assets/button-pressed-pill-m@2.png")),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
 }
 scrollbar.horizontal slider:disabled {
   border-color: #3e4045;
-  background-image: -gtk-scaled(url("assets/button-insensitive-pill-full.png"), url("assets/button-insensitive-pill-full@2.png")),
+  background-image: -gtk-scaled(url("assets/button-insensitive-pill-l.png"), url("assets/button-insensitive-pill-l@2.png")),
+                    -gtk-scaled(url("assets/button-insensitive-pill-r.png"), url("assets/button-insensitive-pill-r@2.png")),
+                    -gtk-scaled(url("assets/button-insensitive-pill-m.png"), url("assets/button-insensitive-pill-m@2.png")),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
 }
 scrollbar.vertical slider {
-  background-image: -gtk-scaled(url("assets/button-normal-pill-full-v.png"), url("assets/button-normal-pill-full-v@2.png")),
+  background-image: -gtk-scaled(url("assets/button-normal-pill-t.png"), url("assets/button-normal-pill-t@2.png")),
+                    -gtk-scaled(url("assets/button-normal-pill-b.png"), url("assets/button-normal-pill-b@2.png")),
+                    -gtk-scaled(url("assets/button-normal-pill-mv.png"), url("assets/button-normal-pill-mv@2.png")),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
 scrollbar.vertical slider:hover {
   border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-prelight-pill-full-v.png"), url("assets/button-prelight-pill-full-v@2.png")),
+  background-image: -gtk-scaled(url("assets/button-prelight-pill-t.png"), url("assets/button-prelight-pill-t@2.png")),
+                    -gtk-scaled(url("assets/button-prelight-pill-b.png"), url("assets/button-prelight-pill-b@2.png")),
+                    -gtk-scaled(url("assets/button-prelight-pill-mv.png"), url("assets/button-prelight-pill-mv@2.png")),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
 scrollbar.vertical slider:active {
   border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-pressed-pill-full-v.png"), url("assets/button-pressed-pill-full-v@2.png")),
+  background-image: -gtk-scaled(url("assets/button-pressed-pill-t.png"), url("assets/button-pressed-pill-t@2.png")),
+                    -gtk-scaled(url("assets/button-pressed-pill-b.png"), url("assets/button-pressed-pill-b@2.png")),
+                    -gtk-scaled(url("assets/button-pressed-pill-mv.png"), url("assets/button-pressed-pill-mv@2.png")),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
 }
 scrollbar.vertical slider:disabled {
   border-color: #3e4045;
-  background-image: -gtk-scaled(url("assets/button-insensitive-pill-full-v.png"), url("assets/button-insensitive-pill-full-v@2.png")),
+  background-image: -gtk-scaled(url("assets/button-insensitive-pill-t.png"), url("assets/button-insensitive-pill-t@2.png")),
+                    -gtk-scaled(url("assets/button-insensitive-pill-b.png"), url("assets/button-insensitive-pill-b@2.png")),
+                    -gtk-scaled(url("assets/button-insensitive-pill-mv.png"), url("assets/button-insensitive-pill-mv@2.png")),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
 }
 

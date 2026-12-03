@@ -16,6 +16,8 @@ For each state it writes into ../../gtk-3.0/assets and ../../gtk-4.0/assets, at 
   button-<state>-pill-full.png
                             the whole glass in one piece, stretched over small widgets (the scale and
                             switch sliders), where two halves could leave a seam at an odd width.
+  button-<state>-pill-full-v.png, -pill-t.png, -pill-mv.png, -pill-b.png
+                            the same turned on its side (gloss on the left), for the vertical scrollbar sliders.
 The SVGs are the Carbonfibre glass overlays (32x32, overlay_border 6) without the background-coloured
 mask of the GTK 2 version: in GTK 3/4 the corners are clipped by CSS (border-radius: 5px).
 """
@@ -81,6 +83,10 @@ for k in (1, 2):
             parts["button-%s-pill-full" % st] = col.resize((32 * k, 29 * k))
         # the same glass turned on its side, for the vertical scrollbar sliders (gloss on the left)
         parts["button-%s-pill-full-v" % st] = parts["button-%s-pill-full" % st].transpose(Image.Transpose.ROTATE_90)
+        # the three pill pieces turned the same way (top, 1px middle row, bottom), for the vertical scrollbar
+        # sliders, which are sliced like the buttons: the ends keep their curve and only the middle is repeated
+        for a, b in (("t", "r"), ("mv", "m"), ("b", "l")):
+            parts["button-%s-pill-%s" % (st, a)] = parts["button-%s-pill-%s" % (st, b)].transpose(Image.Transpose.ROTATE_90)
         for n, pic in parts.items():
             for o in OUTS:
                 pic.save(os.path.join(o, n + suf + ".png"))

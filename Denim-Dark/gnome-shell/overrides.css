@@ -42,15 +42,13 @@
 }
 
 /* ---- popup menus (calendar, system menu, app menus, right-click menus) --- */
-.popup-menu-boxpointer, .candidate-popup-boxpointer {
-  -arrow-background-color: #3E3D39;
-  -arrow-border-color: rgba(235, 233, 220, 0.22);
-}
+/* no -arrow-background-color on .popup-menu-boxpointer: GNOME 4x-5x menus have no arrow, and the boxpointer
+   painted that colour as a square-cornered box behind the rounded menu */
 .popup-menu-content, .candidate-popup-content, .quick-settings {
   background-color: #3E3D39;
   color: #EBE9DC;
   border: 1px solid rgba(235, 233, 220, 0.22);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.3);   /* small, like GNOME's: a wider shadow is cut off square by the menu's own box */
 }
 .popup-menu-item { color: #EBE9DC; }
 .popup-menu-item:hover, .popup-menu-item:focus, .popup-menu-item:selected { background-color: #5B7DB8; color: #FFFFFF; }
@@ -137,7 +135,7 @@
   background-color: #3E3D39;
   color: #EBE9DC;
   border: 1px solid rgba(235, 233, 220, 0.22);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.3);   /* small, like GNOME's: a wider shadow is cut off square by the menu's own box */
 }
 
 /* ---- dialogs: buttons in raw denim, like the GTK theme ------------------------ */

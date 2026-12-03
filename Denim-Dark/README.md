@@ -1,6 +1,6 @@
 # Denim-Dark
 
-The dark variant of Denim-Beach (Carbonfibre by Emrah Ünal, 2008, GPL v2, with a denim pattern in the buttons):
+The dark variant of Denim-Beach (Carbonfibre by Emrah Ünal, 2008, with a denim pattern in the buttons):
 a warm dark grey (#52514C, the sand of Denim-Beach at 32% value), raw / selvedge indigo denim buttons with white
 text, copper accents (#B87333, like the rivets of a pair of jeans) and a light indigo selection (#5B7DB8).
 
@@ -41,3 +41,7 @@ the dock gets a faint twill in the warm dark grey (`gnome-shell/assets-src/twill
 The same as in Denim-Beach: `assets-src/buttons/*.svg` (rebuild with `python3 assets-src/buttons/make-buttons.py`),
 and the "Pill-shaped ..." blocks plus the "Fixes from the widget factory review" block at the end of the
 `gtk.css` files. Changes made there in one theme have to be copied to the other two (Denim-Beach, Denim-Mid).
+
+## License
+
+GNU GPL version 2 or (at your option) any later version, see [LICENSE](LICENSE).

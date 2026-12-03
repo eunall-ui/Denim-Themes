@@ -1,6 +1,6 @@
 # Denim-Beach
 
-Denim theme (Carbonfibre by Emrah Ünal, 2008, GPL v2, with a denim pattern in the buttons) in a summer palette:
+Denim theme (Carbonfibre by Emrah Ünal, 2008, with a denim pattern in the buttons) in a summer palette:
 the colours of a phone wrap: light sand (#EBE9DC), sky turquoise selection (#3AA5D9), orange accents (#EE8507).
 
 ## Trying colours and pattern scale
@@ -55,3 +55,7 @@ after that the dock is light sand with a faint twill (the diagonal ribs of denim
   (uses `button-*-pill-l/-m/-r.png`: the two halves of the glass at a fixed 15px width, so a curved gloss keeps its shape, and the middle column repeated between them); delete that block to get the rounded rectangles back.
 * `gtk-2.0/button-*.svg` — the GTK 2 versions; they keep the mask in the background colour (#EBE9DC),
   because the GTK 2 pixmap engine cannot clip the denim at the corners.
+
+## License
+
+GNU GPL version 2 or (at your option) any later version, see [LICENSE](LICENSE).

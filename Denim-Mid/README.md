@@ -1,6 +1,6 @@
 # Denim-Mid
 
-The middle variant of Denim-Beach (Carbonfibre by Emrah Ünal, 2008, GPL v2, with a denim pattern in the buttons),
+The middle variant of Denim-Beach (Carbonfibre by Emrah Ünal, 2008, with a denim pattern in the buttons),
 between the light Denim-Beach and the dark Denim-Dark: a stone grey (#8F8D84) with dark text, the classic indigo
 denim buttons with white text, copper accents (#B87333, like the rivets of a pair of jeans) and a turquoise
 selection (#2A86B5).
@@ -43,3 +43,7 @@ white); the dock has a faint twill in the stone grey (`gnome-shell/assets-src/tw
 The same as in Denim-Beach: `assets-src/buttons/*.svg` (rebuild with `python3 assets-src/buttons/make-buttons.py`),
 and the "Pill-shaped ..." blocks plus the "Fixes from the widget factory review" block at the end of the
 `gtk.css` files. Changes made there in one theme have to be copied to the other two.
+
+## License
+
+GNU GPL version 2 or (at your option) any later version, see [LICENSE](LICENSE).

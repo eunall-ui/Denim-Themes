@@ -1,7 +1,8 @@
 /* ==========================================================================
    Denim Mid — GTK 4 theme (the middle variant of Denim Beach: stone grey, classic indigo denim, copper and turquoise)
-   Based on the GTK 2 theme Carbonfibre by Emrah Ünal (2008, GPL v2), with
+   Based on the GTK 2 theme Carbonfibre by Emrah Ünal (2008), with
    the carbon fibre pattern of the buttons replaced by a denim pattern.
+   License: GNU GPL version 2 or (at your option) any later version (GPL-2.0-or-later), see LICENSE.
    ========================================================================== */
 @define-color bg_color #8F8D84;
 @define-color fg_color #1C1A15;

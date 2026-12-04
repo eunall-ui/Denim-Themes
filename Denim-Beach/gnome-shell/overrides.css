@@ -52,8 +52,14 @@
   box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.12);   /* small, like GNOME's: a wider shadow is cut off square by the menu's own box */
 }
 .popup-menu-item { color: #3A2A16; }
-.popup-menu-item:hover, .popup-menu-item:focus, .popup-menu-item:selected { background-color: #3AA5D9; color: #0E1A22; }
-.popup-menu-item:active { background-color: #2F93C6; color: #0E1A22; }
+/* a hovered item is :hover, :selected and :focus at once; GNOME's own :hover rule (a light grey) won over a plain
+   rule here in GNOME 51, hence !important. :focus alone is left out: the last hovered item keeps the key focus
+   after the pointer leaves it (below the last row, for example) and stayed coloured; keyboard navigation
+   sets :selected too */
+.popup-menu-item:hover, .popup-menu-item:selected, .popup-menu-item:hover:focus, .popup-menu-item:selected:focus,
+.popup-menu-item:hover:selected { background-color: #3AA5D9 !important; color: #0E1A22 !important; }
+.popup-menu-item:active, .popup-menu-item:active:hover, .popup-menu-item:active:focus,
+.popup-menu-item:active:selected { background-color: #2F93C6 !important; color: #0E1A22 !important; }
 .popup-menu-item:insensitive { color: rgba(58, 42, 22, 0.45); }
 .popup-menu-item:checked, .popup-sub-menu { background-color: #F3F1E6; color: #3A2A16; }
 .popup-separator-menu-item .popup-separator-menu-item-separator { background-color: rgba(58, 42, 22, 0.14); }
@@ -88,11 +94,11 @@
    (.quick-toggle-menu:insensitive) is more specific than the line above; its items get our hover too */
 .quick-toggle-menu:insensitive { background-color: #F3F1E6; color: #3A2A16; }
 .quick-toggle-menu .popup-menu-item { color: #3A2A16; }
-.quick-toggle-menu .popup-menu-item:hover, .quick-toggle-menu .popup-menu-item:focus, .quick-toggle-menu .popup-menu-item:selected,
+.quick-toggle-menu .popup-menu-item:hover, .quick-toggle-menu .popup-menu-item:selected,
 /* !important: without it the hovered item (hover + selected + focus) kept a light background in GNOME 51 and
    only turned to the selection colour once the pointer left it; the reason was not found in the stylesheet */
 .quick-toggle-menu .popup-menu-item:hover:focus, .quick-toggle-menu .popup-menu-item:hover:selected { background-color: #3AA5D9 !important; color: #0E1A22 !important; }
-.quick-toggle-menu .popup-menu-item:active { background-color: #2F93C6; color: #0E1A22; }
+.quick-toggle-menu .popup-menu-item:active, .quick-toggle-menu .popup-menu-item:active:hover { background-color: #2F93C6 !important; color: #0E1A22 !important; }
 .quick-toggle-menu .header .icon { background-color: #EBE9DC; color: #3A2A16; }
 .quick-toggle-menu .header .icon.active { background-color: #3AA5D9; color: #0E1A22; }
 
@@ -276,7 +282,10 @@
 #dashtodockContainer .show-apps:checked .overview-icon {
   background-color: rgba(58, 165, 217, 0.4);
 }
-#dashtodockContainer .app-well-app-running-dot, #dashtodockContainer .app-grid-running-dot { background-color: #EE8507; }
+/* the dock draws its running dots itself, with the colour and border of this node: orange alone was too faint on the light dock, a thin dark ring
+   (1px shows outside the dot) makes it stand out */
+#dashtodockContainer .app-well-app-running-dot, #dashtodockContainer .app-grid-running-dot {
+  background-color: #EE8507; border: 2px solid #2A2620; }
 /* the show-apps button (Ubuntu logo) is an overview-icon that Ubuntu Dock keeps :insensitive;
    the default stylesheet gives that state a dark tile */
 #dashtodockContainer .overview-icon:insensitive,

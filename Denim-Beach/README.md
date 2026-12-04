@@ -1,7 +1,7 @@
 # Denim-Beach
 
-Denim theme (Carbonfibre by Emrah Ünal, 2008, with a denim pattern in the buttons) in a summer palette:
-the colours of a phone wrap: light sand (#EBE9DC), sky turquoise selection (#3AA5D9), orange accents (#EE8507).
+Denim theme (based on Carbonfibre by Emrah Ünal, 2008, with a denim pattern in the buttons) in a summer palette:
+light sand (#EBE9DC), sky turquoise selection (#3AA5D9), orange accents (#EE8507).
 
 ## Trying colours and pattern scale
 

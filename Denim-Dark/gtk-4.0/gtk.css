@@ -322,7 +322,7 @@ scrolledwindow viewport.frame { border-style: none; }
 scale { padding: 2px; }
 scale trough {
   min-width: 6px; min-height: 6px;
-  border: 1px solid shade(@bg_color, 0.5);
+  border: 2px solid shade(@bg_color, 0.5);
   border-radius: 3px;
   background-color: shade(@bg_color, 0.8);
   background-image: linear-gradient(to bottom, shade(@bg_color, 0.7), shade(@bg_color, 0.9));
@@ -952,34 +952,59 @@ scale slider:disabled, scale.vertical slider:disabled, switch:disabled slider {
 scale.horizontal slider { min-width: 17px; min-height: 17px; }
 scale.vertical slider { min-width: 17px; min-height: 17px; }
 switch slider { min-width: 21px; min-height: 14px; }
-/* scale sliders: drawn as in Adwaita (GTK's own theme), plain and dark, instead of the denim beads; the
-   pointed sliders of scales with marks are Adwaita's images (in GTK's resources). The values are copied from
-   GTK 4's Default-dark.css; the troughs stay ours */
-scale slider, scale.horizontal slider, scale.vertical slider { color: #eeeeec; outline-color: rgba(21, 83, 158, 0.7); border-color: #1b1b1b; background-image: linear-gradient(to top, #373737 2px, #3a3a3a); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07); border-width: 1px; border-style: solid; border-radius: 100%; transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); transition-property: background, border, box-shadow; border-image: none; background-color: transparent; background-size: auto; background-position: left top; background-repeat: no-repeat; background-origin: padding-box; background-clip: border-box; }
-scale slider:hover, scale.horizontal slider:hover, scale.vertical slider:hover { color: #eeeeec; border-color: #1b1b1b; background-image: linear-gradient(to top, #303030 20%, #323232 90%); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07); }
-scale slider:active, scale.horizontal slider:active, scale.vertical slider:active { border-color: #030c17; }
-scale slider:disabled, scale.horizontal slider:disabled, scale.vertical slider:disabled { color: #919190; border-color: #202020; background-image: image(#323232); }
-scale.horizontal.marks-before:not(.marks-after) slider { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-above-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-above-dark@2.png")); min-height: 26px; min-width: 22px; margin-top: -14px; background-position: top; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.horizontal.marks-before:not(.marks-after).fine-tune slider { margin: -7px; margin-top: -11px; }
-scale.horizontal.marks-before:not(.marks-after) slider:hover { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-above-hover-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-above-hover-dark@2.png")); min-height: 26px; min-width: 22px; margin-top: -14px; background-position: top; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.horizontal.marks-before:not(.marks-after) slider:active { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-above-active-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-above-active-dark@2.png")); min-height: 26px; min-width: 22px; margin-top: -14px; background-position: top; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.horizontal.marks-before:not(.marks-after) slider:disabled { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-above-insensitive-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-above-insensitive-dark@2.png")); min-height: 26px; min-width: 22px; margin-top: -14px; background-position: top; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.horizontal.marks-after:not(.marks-before) slider { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-below-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-below-dark@2.png")); min-height: 26px; min-width: 22px; margin-bottom: -14px; background-position: bottom; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.horizontal.marks-after:not(.marks-before).fine-tune slider { margin: -7px; margin-bottom: -11px; }
-scale.horizontal.marks-after:not(.marks-before) slider:hover { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-below-hover-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-below-hover-dark@2.png")); min-height: 26px; min-width: 22px; margin-bottom: -14px; background-position: bottom; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.horizontal.marks-after:not(.marks-before) slider:active { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-below-active-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-below-active-dark@2.png")); min-height: 26px; min-width: 22px; margin-bottom: -14px; background-position: bottom; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.horizontal.marks-after:not(.marks-before) slider:disabled { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-below-insensitive-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-horz-scale-has-marks-below-insensitive-dark@2.png")); min-height: 26px; min-width: 22px; margin-bottom: -14px; background-position: bottom; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.vertical.marks-before:not(.marks-after) slider { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-above-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-above-dark@2.png")); min-height: 22px; min-width: 26px; margin-left: -14px; background-position: left bottom; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.vertical.marks-before:not(.marks-after).fine-tune slider { margin: -7px; margin-left: -11px; }
-scale.vertical.marks-before:not(.marks-after) slider:hover { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-above-hover-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-above-hover-dark@2.png")); min-height: 22px; min-width: 26px; margin-left: -14px; background-position: left bottom; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.vertical.marks-before:not(.marks-after) slider:active { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-above-active-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-above-active-dark@2.png")); min-height: 22px; min-width: 26px; margin-left: -14px; background-position: left bottom; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.vertical.marks-before:not(.marks-after) slider:disabled { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-above-insensitive-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-above-insensitive-dark@2.png")); min-height: 22px; min-width: 26px; margin-left: -14px; background-position: left bottom; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.vertical.marks-after:not(.marks-before) slider { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-below-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-below-dark@2.png")); min-height: 22px; min-width: 26px; margin-right: -14px; background-position: right bottom; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.vertical.marks-after:not(.marks-before).fine-tune slider { margin: -7px; margin-right: -11px; }
-scale.vertical.marks-after:not(.marks-before) slider:hover { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-below-hover-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-below-hover-dark@2.png")); min-height: 22px; min-width: 26px; margin-right: -14px; background-position: right bottom; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.vertical.marks-after:not(.marks-before) slider:active { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-below-active-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-below-active-dark@2.png")); min-height: 22px; min-width: 26px; margin-right: -14px; background-position: right bottom; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-scale.vertical.marks-after:not(.marks-before) slider:disabled { margin: -10px; border-style: none; border-radius: 0; background-color: transparent; background-image: -gtk-scaled(url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-below-insensitive-dark.png"), url("resource:///org/gtk/libgtk/theme/Default/assets/slider-vert-scale-has-marks-below-insensitive-dark@2.png")); min-height: 22px; min-width: 26px; margin-right: -14px; background-position: right bottom; background-repeat: no-repeat; box-shadow: none; border-image: none; background-size: auto; background-origin: padding-box; background-clip: border-box; }
-
+/* scale sliders: a 24px knob with a 2px outline in the colour of the trough outline (shade(@bg_color, 0.5)) and a
+   gloss split in the middle; it hangs 7px over the 10px trough on each side. The pointed sliders of scales with
+   marks are images in the same style (assets/scale-slider-*.png, made by assets-src/sliders/make-sliders.py),
+   with 2px around them for the shadow, hence the 2px more in their margins */
+scale slider, scale.horizontal slider, scale.vertical slider {
+  min-width: 20px; min-height: 20px;
+  border: 2px solid shade(@bg_color, 0.5); border-radius: 50%; border-image: none;
+  background-color: transparent; background-image: linear-gradient(to bottom, #4a4a4a, #3f3f3f 50%, #363636 50%, #3b3b3b);
+  background-size: auto; background-position: left top; background-repeat: no-repeat;
+  background-origin: padding-box; background-clip: border-box;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+scale.horizontal slider { margin: -9px 0; }
+scale.vertical slider { margin: 0 -9px; }
+scale slider:hover, scale.horizontal slider:hover, scale.vertical slider:hover { border-color: shade(@bg_color, 0.5); background-image: linear-gradient(to bottom, #555555, #4a4a4a 50%, #404040 50%, #454545); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+scale slider:active, scale.horizontal slider:active, scale.vertical slider:active { border-color: shade(@bg_color, 0.5); }
+scale slider:disabled, scale.horizontal slider:disabled, scale.vertical slider:disabled { border-color: shade(@bg_color, 0.5); background-image: image(#3a3a3a); box-shadow: none; }
+scale.horizontal.marks-after:not(.marks-before) slider, scale.horizontal.marks-after:not(.marks-before) slider:hover, scale.horizontal.marks-after:not(.marks-before) slider:active, scale.horizontal.marks-after:not(.marks-before) slider:disabled {
+  min-width: 28px; min-height: 35px; margin: -11px -2px -18px -2px;
+  border: none; border-radius: 0; box-shadow: none; background-color: transparent;
+  background-position: center; background-repeat: no-repeat;
+}
+scale.horizontal.marks-after:not(.marks-before) slider { background-image: -gtk-scaled(url("assets/scale-slider-down.png"), url("assets/scale-slider-down@2.png")); }
+scale.horizontal.marks-after:not(.marks-before) slider:hover { background-image: -gtk-scaled(url("assets/scale-slider-down-hover.png"), url("assets/scale-slider-down-hover@2.png")); }
+scale.horizontal.marks-after:not(.marks-before) slider:active { background-image: -gtk-scaled(url("assets/scale-slider-down-active.png"), url("assets/scale-slider-down-active@2.png")); }
+scale.horizontal.marks-after:not(.marks-before) slider:disabled { background-image: -gtk-scaled(url("assets/scale-slider-down-insensitive.png"), url("assets/scale-slider-down-insensitive@2.png")); }
+scale.horizontal.marks-before:not(.marks-after) slider, scale.horizontal.marks-before:not(.marks-after) slider:hover, scale.horizontal.marks-before:not(.marks-after) slider:active, scale.horizontal.marks-before:not(.marks-after) slider:disabled {
+  min-width: 28px; min-height: 35px; margin: -18px -2px -11px -2px;
+  border: none; border-radius: 0; box-shadow: none; background-color: transparent;
+  background-position: center; background-repeat: no-repeat;
+}
+scale.horizontal.marks-before:not(.marks-after) slider { background-image: -gtk-scaled(url("assets/scale-slider-up.png"), url("assets/scale-slider-up@2.png")); }
+scale.horizontal.marks-before:not(.marks-after) slider:hover { background-image: -gtk-scaled(url("assets/scale-slider-up-hover.png"), url("assets/scale-slider-up-hover@2.png")); }
+scale.horizontal.marks-before:not(.marks-after) slider:active { background-image: -gtk-scaled(url("assets/scale-slider-up-active.png"), url("assets/scale-slider-up-active@2.png")); }
+scale.horizontal.marks-before:not(.marks-after) slider:disabled { background-image: -gtk-scaled(url("assets/scale-slider-up-insensitive.png"), url("assets/scale-slider-up-insensitive@2.png")); }
+scale.vertical.marks-after:not(.marks-before) slider, scale.vertical.marks-after:not(.marks-before) slider:hover, scale.vertical.marks-after:not(.marks-before) slider:active, scale.vertical.marks-after:not(.marks-before) slider:disabled {
+  min-width: 35px; min-height: 28px; margin: -2px -18px -2px -11px;
+  border: none; border-radius: 0; box-shadow: none; background-color: transparent;
+  background-position: center; background-repeat: no-repeat;
+}
+scale.vertical.marks-after:not(.marks-before) slider { background-image: -gtk-scaled(url("assets/scale-slider-right.png"), url("assets/scale-slider-right@2.png")); }
+scale.vertical.marks-after:not(.marks-before) slider:hover { background-image: -gtk-scaled(url("assets/scale-slider-right-hover.png"), url("assets/scale-slider-right-hover@2.png")); }
+scale.vertical.marks-after:not(.marks-before) slider:active { background-image: -gtk-scaled(url("assets/scale-slider-right-active.png"), url("assets/scale-slider-right-active@2.png")); }
+scale.vertical.marks-after:not(.marks-before) slider:disabled { background-image: -gtk-scaled(url("assets/scale-slider-right-insensitive.png"), url("assets/scale-slider-right-insensitive@2.png")); }
+scale.vertical.marks-before:not(.marks-after) slider, scale.vertical.marks-before:not(.marks-after) slider:hover, scale.vertical.marks-before:not(.marks-after) slider:active, scale.vertical.marks-before:not(.marks-after) slider:disabled {
+  min-width: 35px; min-height: 28px; margin: -2px -11px -2px -18px;
+  border: none; border-radius: 0; box-shadow: none; background-color: transparent;
+  background-position: center; background-repeat: no-repeat;
+}
+scale.vertical.marks-before:not(.marks-after) slider { background-image: -gtk-scaled(url("assets/scale-slider-left.png"), url("assets/scale-slider-left@2.png")); }
+scale.vertical.marks-before:not(.marks-after) slider:hover { background-image: -gtk-scaled(url("assets/scale-slider-left-hover.png"), url("assets/scale-slider-left-hover@2.png")); }
+scale.vertical.marks-before:not(.marks-after) slider:active { background-image: -gtk-scaled(url("assets/scale-slider-left-active.png"), url("assets/scale-slider-left-active@2.png")); }
+scale.vertical.marks-before:not(.marks-after) slider:disabled { background-image: -gtk-scaled(url("assets/scale-slider-left-insensitive.png"), url("assets/scale-slider-left-insensitive@2.png")); }
 /* the trough of the scales and the switch: pills too */
 scale trough, scale highlight, scale fill { border-radius: 999px; }
 switch { border-radius: 999px; min-width: 46px; }   /* same size as the GTK 3 switch (48x18 with the border) */
@@ -1013,11 +1038,10 @@ menubutton > button.toggle:not(.text-button):not(.image-button) {
   background-position: left center, right center, -9px -9px, left top;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
-/* scales: the slider (16px with its border) is taller than the trough (8px) and hangs 4px over it on
-   each side; with the old 2px padding it stuck 2px out of the scale and two scales stacked without
-   spacing (like the normal and disabled ones in the widget factory) overlapped; 5px leaves a 2px gap */
-scale.horizontal { padding-top: 5px; padding-bottom: 5px; }
-scale.vertical { padding-left: 5px; padding-right: 5px; }
+/* scales: the slider (24px) hangs 7px over the trough (10px) on each side; 9px leave a 2px gap, so two scales
+   stacked without spacing (like the normal and disabled ones in the widget factory) do not overlap */
+scale.horizontal { padding-top: 9px; padding-bottom: 9px; }
+scale.vertical { padding-left: 9px; padding-right: 9px; }
 
 /* ==========================================================================
    Pill-shaped progress bars and level bars

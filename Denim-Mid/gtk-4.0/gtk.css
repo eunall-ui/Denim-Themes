@@ -10,6 +10,7 @@
 @define-color text_color #14120E;
 @define-color selected_bg_color #2A86B5;
 @define-color selected_fg_color #FFFFFF;
+@define-color focus_color #123F5A;   /* keyboard focus ring: dark navy: the turquoise selection is lost on the grey */
 @define-color accent_color #B87333;
 @define-color link_color #164F70;
 @define-color accent_fg #FFC98F;   /* text of .suggested-action buttons: light copper on the indigo */
@@ -170,7 +171,6 @@ check:disabled:checked { -gtk-icon-source: -gtk-scaled(url("assets/check-mark-in
 check:disabled:indeterminate, radio:disabled:indeterminate { -gtk-icon-source: -gtk-scaled(url("assets/check-dash-ins.png"), url("assets/check-dash-ins@2.png")); }
 radio:disabled:checked { -gtk-icon-source: -gtk-scaled(url("assets/radio-mark-ins.png"), url("assets/radio-mark-ins@2.png")); }
 menuitem check, menuitem radio, modelbutton check, modelbutton radio { margin: 0 6px 0 0; }
-checkbutton:focus, radiobutton:focus { outline: 1px dotted alpha(@fg_color, 0.6); outline-offset: 0; }
 
 /* ---- entries and spin buttons (clearlooks "glossy") ------------------------------------------- */
 entry, spinbutton {
@@ -596,7 +596,6 @@ headerbar > windowhandle > box { padding: 0; }
 
 /* check / radio live in checkbutton */
 checkbutton { padding: 1px 0; border-spacing: 0; }
-checkbutton:focus-visible { outline: 1px dotted alpha(@fg_color, 0.6); outline-offset: 0; }
 check, radio { -gtk-icon-size: 16px; }
 popover.menu check, popover.menu radio { -gtk-icon-size: 16px; }
 
@@ -1172,3 +1171,22 @@ scrollbar.vertical slider:disabled {
 headerbar button.image-button { min-width: 20px; }
 /* the window controls are .image-button too in GTK 4; they keep their 26x26 circle */
 headerbar windowcontrols > button.image-button { min-width: 16px; }
+
+/* ---- motion and keyboard focus ---------------------------------------------------------------- */
+/* hover, press and check changes fade in (as in current Adwaita, Breeze, Windows and macOS)
+   instead of switching at once; pressing is quick so the click still feels direct */
+button, check, radio, switch, switch slider, entry, notebook > header > tabs > tab, row, menubar > item {
+  transition: all 150ms ease-out;
+}
+button:active, button:checked, check:active, radio:active, switch:active { transition-duration: 50ms; }
+
+/* a ring of @focus_color around what the keyboard is on (only shown after Tab or the arrow keys) */
+checkbutton:focus-visible, radiobutton:focus-visible { outline: none; }
+button:focus-visible, switch:focus-visible,
+checkbutton:focus-visible > check, checkbutton:focus-visible > radio {
+  outline: 2px solid @focus_color; outline-offset: 1px;
+}
+notebook:focus-visible > header > tabs > tab:checked,
+row:focus-visible, listview > row:focus-visible, columnview row:focus-visible {
+  outline: 2px solid @focus_color; outline-offset: -2px;
+}

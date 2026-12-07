@@ -359,10 +359,10 @@ progressbar trough, levelbar trough {
   background-color: shade(@bg_color, 0.8);
   background-image: linear-gradient(to bottom, shade(@bg_color, 0.7), shade(@bg_color, 0.9) 50%);
 }
-progressbar.horizontal trough { min-height: 14px; }
-progressbar.vertical trough { min-width: 14px; }
+progressbar.horizontal trough { min-height: 18px; }   /* 20px with the border; 16px before */
+progressbar.vertical trough { min-width: 18px; }
 progressbar progress {
-  min-height: 12px; min-width: 12px;
+  min-height: 16px; min-width: 16px;
   border: 1px solid shade(@accent_color, 0.6);
   border-radius: 2px;
   background-color: @accent_color;

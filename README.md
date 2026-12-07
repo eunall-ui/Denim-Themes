@@ -57,6 +57,21 @@ Yaru again. Select the Denim theme again afterwards:
 after `gsettings`.) The dark style is fine with all three themes. Apps made with libadwaita (Settings, Files,
 Text Editor, ...) never use GTK themes and follow only the style and accent colour.
 
+### LibreOffice looks messy
+
+LibreOffice draws much of its interface itself and does not get along with the pill buttons and the
+glass of the Denim themes. To start it with GTK's own Adwaita theme while the rest of the desktop keeps
+Denim, copy its launchers to your home folder and add `GTK_THEME=Adwaita` to them:
+
+    mkdir -p ~/.local/share/applications
+    for f in /usr/share/applications/libreoffice-*.desktop; do
+      sed 's/^Exec=libreoffice/Exec=env GTK_THEME=Adwaita libreoffice/' "$f" > ~/.local/share/applications/"$(basename "$f")"
+    done
+
+Close LibreOffice completely and open it again. To undo, delete `~/.local/share/applications/libreoffice-*.desktop`.
+(This is for LibreOffice from your distribution's packages; the Snap and Flatpak versions keep their
+launchers elsewhere.)
+
 ## License
 
 GNU General Public License version 2 or (at your option) any later version

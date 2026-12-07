@@ -896,8 +896,14 @@ spinbutton:not(.vertical) button:last-child {
   border-top-right-radius: 999px; border-bottom-right-radius: 999px;
   padding-right: 8px;
 }
-/* a vertical spin button (buttons above and below) would look odd as a pill */
-spinbutton.vertical { border-radius: 2px; }
+/* vertical spin button: a rounded rectangle (8px). GTK does not clip the buttons to it, so the + on top and the - below
+   take the round corners themselves; each is set off from the entry by a line below / above it instead of the line on
+   its left side (which doubled the left edge of the frame at the top and the bottom) */
+spinbutton.vertical { border-radius: 8px; }
+spinbutton.vertical button.up, spinbutton.vertical button.up:hover, spinbutton.vertical button.up:active,
+spinbutton.vertical button.up:checked, spinbutton.vertical button.up:disabled { border-width: 0 0 1px 0; border-radius: 7px 7px 0 0; }
+spinbutton.vertical button.down, spinbutton.vertical button.down:hover, spinbutton.vertical button.down:active,
+spinbutton.vertical button.down:checked, spinbutton.vertical button.down:disabled { border-width: 1px 0 0 0; border-radius: 0 0 7px 7px; }
 spinbutton.vertical entry, spinbutton.vertical > text { padding: 2px 4px; }
 
 /* ==========================================================================

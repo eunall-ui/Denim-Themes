@@ -899,8 +899,14 @@ spinbutton:not(.vertical) button:last-child {
   border-top-right-radius: 999px; border-bottom-right-radius: 999px;
   padding-right: 8px;
 }
-/* a vertical spin button (buttons above and below) would look odd as a pill */
-spinbutton.vertical { border-radius: 2px; }
+/* vertical spin button: a rounded rectangle (8px). GTK does not clip the buttons to it, so the + on top and the - below
+   take the round corners themselves; each is set off from the entry by a line below / above it instead of the line on
+   its left side (which doubled the left edge of the frame at the top and the bottom) */
+spinbutton.vertical { border-radius: 8px; }
+spinbutton.vertical button.up, spinbutton.vertical button.up:hover, spinbutton.vertical button.up:active,
+spinbutton.vertical button.up:checked, spinbutton.vertical button.up:disabled { border-width: 0 0 1px 0; border-radius: 7px 7px 0 0; }
+spinbutton.vertical button.down, spinbutton.vertical button.down:hover, spinbutton.vertical button.down:active,
+spinbutton.vertical button.down:checked, spinbutton.vertical button.down:disabled { border-width: 1px 0 0 0; border-radius: 0 0 7px 7px; }
 spinbutton.vertical entry, spinbutton.vertical > text { padding: 2px 4px; }
 
 /* ==========================================================================
@@ -946,6 +952,12 @@ scale slider:disabled, scale.vertical slider:disabled, switch:disabled slider {
 scale.horizontal slider { min-width: 17px; min-height: 17px; }
 scale.vertical slider { min-width: 17px; min-height: 17px; }
 switch slider { min-width: 21px; min-height: 14px; }
+/* the beads get the dark outline of the trough they run in (shade(@bg_color, 0.5)): the blue-grey one of the
+   buttons was hard to see on this background, also on disabled ones; hovered and pressed ones keep theirs */
+scale slider, scale.horizontal slider, scale.vertical slider { border-color: #282827; }
+scale slider:hover, scale.horizontal slider:hover, scale.vertical slider:hover,
+scale slider:active, scale.horizontal slider:active, scale.vertical slider:active { border-color: #1a1b1d; }
+scale slider:disabled, scale.horizontal slider:disabled, scale.vertical slider:disabled { border-color: #282827; }
 
 /* the trough of the scales and the switch: pills too */
 scale trough, scale highlight, scale fill { border-radius: 999px; }

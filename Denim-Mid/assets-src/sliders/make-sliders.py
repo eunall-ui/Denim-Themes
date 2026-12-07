@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""The pointed sliders of scales with marks: a 24px round knob (2px outline in the outline colour of the scale
-troughs, shade(@bg_color, 0.5), read from gtk-3.0/gtk.css) with a point towards the marks, like the round
-sliders that gtk.css draws. Writes scale-slider-{down,up,left,right}{,-hover,-active,-insensitive}{,@2}.png
+"""The pointed sliders of scales with marks: a 24px round knob (1px outline in shade(@bg_color, 0.62), or
+shade(@bg_color, 0.5) in Denim-Dark, with bg_color read from gtk-3.0/gtk.css) with a point towards the marks,
+like the round sliders that gtk.css draws. Writes scale-slider-{down,up,left,right}{,-hover,-active,-insensitive}{,@2}.png
 to gtk-3.0/assets and gtk-4.0/assets. The canvas has 2px around the shape for the shadow.
 Needs: rsvg-convert (librsvg2-bin). Run from anywhere: python3 make-sliders.py"""
 import colorsys, math, os, re, subprocess
 
 THEME = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 DARK = os.path.basename(THEME).endswith("Dark")
-KNOB, POINT, STROKE, PAD = 24, 7, 2, 2          # knob diameter, how far the point reaches past it, outline, margin
+KNOB, POINT, STROKE, PAD = 24, 7, 1, 2          # knob diameter, how far the point reaches past it, outline, margin
+OUTLINE = 0.5 if DARK else 0.62                 # the outline is shade(@bg_color, OUTLINE), as in gtk.css
 
 def outline_colour():
     css = open(os.path.join(THEME, "gtk-3.0", "gtk.css")).read()
     hexc = re.search(r"@define-color bg_color #([0-9A-Fa-f]{6});", css).group(1)
     r, g, b = (int(hexc[i:i + 2], 16) / 255 for i in (0, 2, 4))
-    h, l, s = colorsys.rgb_to_hls(r, g, b)                      # GTK's shade(): lightness and saturation x 0.5
-    return "#%02x%02x%02x" % tuple(round(x * 255) for x in colorsys.hls_to_rgb(h, l * 0.5, s * 0.5))
+    h, l, s = colorsys.rgb_to_hls(r, g, b)                      # GTK's shade(): lightness and saturation x OUTLINE
+    return "#%02x%02x%02x" % tuple(round(x * 255) for x in colorsys.hls_to_rgb(h, l * OUTLINE, s * OUTLINE))
 
 # the body: a light (or dark) gloss split in the middle, as in gtk.css (stops: top, middle, middle, bottom)
 FILLS = {False: {"": ("#ffffff", "#f3f3f3", "#ebebeb", "#f5f5f5"), "-hover": ("#ffffff", "#fafafa", "#f2f2f2", "#fbfbfb"),
@@ -41,7 +42,7 @@ def svg(direction, state, line):
     W, H, path, cy = shape(direction)
     top, mid1, mid2, bottom = FILLS[DARK][state]
     shadow = "" if state == "-insensitive" else (
-        '<path d="%s" fill="black" fill-opacity="0.3" transform="translate(0 1)" filter="url(#blur)"/>' % path)
+        '<path d="%s" fill="black" fill-opacity="0.22" transform="translate(0 1)" filter="url(#blur)"/>' % path)
     y0, y1 = cy - KNOB / 2, cy + KNOB / 2                         # the gloss splits at the middle of the round part
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="%g" height="%g">'
             '<defs><filter id="blur" x="-20%%" y="-20%%" width="140%%" height="140%%"><feGaussianBlur stdDeviation="0.8"/></filter>'

@@ -12,7 +12,7 @@
 @define-color selected_fg_color #FFFFFF;
 @define-color focus_color #9DB8E8;   /* keyboard focus ring: light indigo */
 @define-color check_color #2A86B5;   /* checked check and radio buttons: turquoise, as in Denim-Mid */
-@define-color accent_color #B87333;
+@define-color accent_color #99602E;
 @define-color link_color #9DB8E8;
 @define-color accent_fg #F2B98A;   /* text of .suggested-action buttons: light copper */
 @define-color denim_color #1E2B45;
@@ -1181,6 +1181,9 @@ button, check, radio, switch, switch slider, scale slider, scrollbar slider, ent
   transition: all 150ms ease-out;
 }
 button:active, button:checked, check:active, radio:active, switch:active, scale slider:active, scrollbar slider:active { transition-duration: 50ms; }
+/* a pressed slider knob turns a little see-through and grows by a tenth, after the knobs of macOS that
+   turn to glass while dragged (transform only scales the drawing; the layout stays put) */
+scale slider:active { opacity: 0.85; transform: scale(1.1); }
 
 /* a soft ring of @focus_color around what the keyboard is on (only shown after Tab or the arrow keys).
    An outline cannot be blurred, so the ring is a box-shadow: 3px of @focus_color blurred by 1px, with a

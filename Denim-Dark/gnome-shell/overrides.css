@@ -4,7 +4,7 @@
    install-shell-theme.sh, so every element keeps its normal shape and only
    the colours change. Palette of the GTK theme:
      warm dark grey #52514C, base #3E3D39, text #EBE9DC,
-     light indigo #5B7DB8 (selection), copper #B87333 (accents),
+     light indigo #5B7DB8 (selection), copper #99602E (accents),
      raw denim #1E2B45 (top bar and dialog buttons, like the GTK buttons, with white text)
    License: GNU GPL version 2 or (at your option) any later version (GPL-2.0-or-later).
    ========================================================================== */
@@ -105,20 +105,20 @@
 .slider {
   color: #5B7DB8;                                  /* the handle: the selection colour (was the menu colour, so it vanished) */
   -barlevel-background-color: rgba(235, 233, 220, 0.16);    /* GNOME 4x-5x names */
-  -barlevel-active-background-color: #B87333;
+  -barlevel-active-background-color: #99602E;
   -slider-background-color: rgba(235, 233, 220, 0.16);      /* older GNOME */
-  -slider-active-background-color: #B87333;
+  -slider-active-background-color: #99602E;
   -slider-handle-border-color: rgba(235, 233, 220, 0.25);
 }
 .slider:hover { color: #6A8CC4; }
 .level, .osd-window .level {
   -barlevel-background-color: rgba(235, 233, 220, 0.16);
-  -barlevel-active-background-color: #B87333;
+  -barlevel-active-background-color: #99602E;
   -barlevel-overdrive-color: #E0533A;
 }
 /* switches */
 .toggle-switch { background-color: rgba(235, 233, 220, 0.2); }
-.toggle-switch:checked { background-color: #B87333; }
+.toggle-switch:checked { background-color: #99602E; }
 
 /* ---- calendar and notifications ----------------------------------------- */
 .calendar, .datemenu-today-button, .events-button, .world-clocks-button, .weather-button, .message {
@@ -130,7 +130,7 @@
 .calendar-day { color: #EBE9DC; }
 .calendar-day:hover, .calendar-day:focus { background-color: #4F4E49; }
 .calendar-day:selected, .calendar-day:selected:hover { background-color: #5B7DB8; color: #FFFFFF; }
-.calendar-today, .calendar-today:hover, .calendar-today:focus { background-color: #B87333; color: #FFFFFF; font-weight: bold; }
+.calendar-today, .calendar-today:hover, .calendar-today:focus { background-color: #99602E; color: #FFFFFF; font-weight: bold; }
 .calendar-today:selected { background-color: #A3642A; color: #FFFFFF; }
 .calendar-weekend, .calendar-other-month { color: rgba(235, 233, 220, 0.55); }
 .calendar-day-with-events { color: #9DB8E8; font-weight: bold; }
@@ -198,7 +198,7 @@
   color: #EBE9DC;
   border: 1px solid rgba(235, 233, 220, 0.2);
 }
-.app-well-app-running-dot, .app-grid-running-dot { background-color: #B87333; }
+.app-well-app-running-dot, .app-grid-running-dot { background-color: #99602E; }
 .overview-tile:hover, .overview-tile:focus, .app-well-app:hover .overview-icon, .show-apps:hover .overview-icon {
   background-color: rgba(91, 125, 184, 0.28);
 }
@@ -284,7 +284,7 @@
 /* the dock draws its running dots itself, with the colour and border of this node: a thin black ring
    (1px shows outside the dot) sets the copper off from the dark dock */
 #dashtodockContainer .app-well-app-running-dot, #dashtodockContainer .app-grid-running-dot {
-  background-color: #B87333; border: 2px solid #000000; }
+  background-color: #99602E; border: 2px solid #000000; }
 /* the show-apps button (Ubuntu logo) is an overview-icon that Ubuntu Dock keeps :insensitive;
    the default stylesheet gives that state a dark tile */
 #dashtodockContainer .overview-icon:insensitive,

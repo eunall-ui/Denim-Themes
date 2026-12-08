@@ -12,7 +12,7 @@
 @define-color selected_fg_color #FFFFFF;
 @define-color focus_color #9DB8E8;   /* keyboard focus ring: light indigo */
 @define-color check_color #2A86B5;   /* checked check and radio buttons: turquoise, as in Denim-Mid */
-@define-color accent_color #B87333;
+@define-color accent_color #99602E;
 @define-color link_color #9DB8E8;
 @define-color accent_fg #F2B98A;   /* text of .suggested-action buttons: light copper */
 @define-color denim_color #1E2B45;

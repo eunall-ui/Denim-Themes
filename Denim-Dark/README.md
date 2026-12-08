@@ -2,7 +2,7 @@
 
 The dark variant of Denim-Beach (Carbonfibre by Emrah Ünal, 2008, with a denim pattern in the buttons):
 a warm dark grey (#52514C, the sand of Denim-Beach at 32% value), raw / selvedge indigo denim buttons with white
-text, copper accents (#B87333, like the rivets of a pair of jeans) and a light indigo selection (#5B7DB8).
+text, copper accents (#99602E, like the rivets of a pair of jeans) and a light indigo selection (#5B7DB8).
 
 ## Trying colours and pattern scale
 

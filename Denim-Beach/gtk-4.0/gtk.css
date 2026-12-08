@@ -219,7 +219,7 @@ combobox entry + button:disabled {
 
 spinbutton { padding: 0; }
 spinbutton entry { min-width: 28px; padding: 2px 4px; border: none; box-shadow: none; background: none; }
-spinbutton button, spinbutton button:hover, spinbutton button:active, spinbutton button:disabled {
+spinbutton button, spinbutton button:hover, spinbutton button:active, spinbutton button:hover:active, spinbutton button:disabled {
   padding: 0 4px; min-width: 14px;
   border-image: none; border-style: solid; border-width: 0 0 0 1px; border-color: shade(@bg_color, 0.5); border-radius: 0;
   background-color: @bg_color;
@@ -227,7 +227,7 @@ spinbutton button, spinbutton button:hover, spinbutton button:active, spinbutton
   color: @fg_color; text-shadow: none;
 }
 spinbutton button:hover { background-image: linear-gradient(to bottom, shade(@bg_color, 1.5), shade(@bg_color, 1.2) 50%, shade(@bg_color, 1.08) 50%, @bg_color); }
-spinbutton button:active { background-image: none; background-color: shade(@bg_color, 0.85); }
+spinbutton button:active, spinbutton button:hover:active { background-image: none; background-color: shade(@bg_color, 0.85); }
 spinbutton button:disabled { color: @fg_insensitive; background-image: none; }
 
 /* ---- combo boxes (option menu: the same glass, comboarrow overlay) ----------------------------------- */

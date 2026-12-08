@@ -314,3 +314,13 @@
   padding-top: 4px;
   padding-bottom: 4px;
 }
+
+/* ---- motion ---------------------------------------------------------------------------------
+   hover and press fade in over 150ms, as in the GTK theme (GNOME already does this for the top bar,
+   menus, switches and icons; these are the ones it leaves out). GNOME Shell knows only
+   transition-duration: it cross-fades the whole look of the element. */
+.button, .icon-button, .quick-toggle, .quick-toggle-menu-button,
+.calendar .calendar-day, .calendar .calendar-day-heading, .calendar .pager-button,
+.message, .events-button, .world-clocks-button, .weather-button {
+  transition-duration: 150ms;
+}

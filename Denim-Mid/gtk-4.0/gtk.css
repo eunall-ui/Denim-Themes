@@ -1180,6 +1180,9 @@ button, check, radio, switch, switch slider, scale slider, scrollbar slider, ent
   transition: all 150ms ease-out;
 }
 button:active, button:checked, check:active, radio:active, switch:active, scale slider:active, scrollbar slider:active { transition-duration: 50ms; }
+/* a pressed slider knob turns a little see-through and grows by a tenth, after the knobs of macOS that
+   turn to glass while dragged (transform only scales the drawing; the layout stays put) */
+scale slider:active { opacity: 0.85; transform: scale(1.1); }
 
 /* a soft ring of @focus_color around what the keyboard is on (only shown after Tab or the arrow keys).
    An outline cannot be blurred, so the ring is a box-shadow: 3px of @focus_color blurred by 1px, with a

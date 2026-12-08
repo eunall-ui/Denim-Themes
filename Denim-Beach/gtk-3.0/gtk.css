@@ -159,7 +159,8 @@ check:checked, check:indeterminate, radio:checked, radio:indeterminate {
   box-shadow: inset 0 1px alpha(white, 0.25);
 }
 check:checked:hover, check:indeterminate:hover, radio:checked:hover, radio:indeterminate:hover {
-  background-image: linear-gradient(to bottom, shade(@selected_bg_color, 1.22), @selected_bg_color);
+  border-color: shade(@selected_bg_color, 0.45);   /* on the checked box the hover needs a darker rim and a lighter fill to show */
+  background-image: linear-gradient(to bottom, shade(@selected_bg_color, 1.38), shade(@selected_bg_color, 1.12));
 }
 check:checked:active, check:indeterminate:active, radio:checked:active, radio:indeterminate:active {
   background-image: none; background-color: shade(@selected_bg_color, 0.82); box-shadow: none;
@@ -1046,10 +1047,10 @@ headerbar button:not(.titlebutton):not(.text-button) { min-width: 20px; }   /* 3
 /* ---- motion and keyboard focus ---------------------------------------------------------------- */
 /* hover, press and check changes fade in (as in current Adwaita, Breeze, Windows and macOS)
    instead of switching at once; pressing is quick so the click still feels direct */
-button, check, radio, switch, entry, notebook > header > tabs > tab, row, menubar > menuitem {
+button, check, radio, switch, scale slider, scrollbar slider, entry, notebook > header > tabs > tab, row, menubar > menuitem {
   transition: all 150ms ease-out;
 }
-button:active, button:checked, check:active, radio:active, switch:active { transition-duration: 50ms; }
+button:active, button:checked, check:active, radio:active, switch:active, scale slider:active, scrollbar slider:active { transition-duration: 50ms; }
 
 /* a ring of @focus_color around what the keyboard is on (GTK 3 draws it only after Tab or the arrow keys).
    GTK 3 rings the whole check button (box and label) and draws no ring on switches and tabs. */

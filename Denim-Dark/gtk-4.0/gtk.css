@@ -156,7 +156,8 @@ check:checked, check:indeterminate, radio:checked, radio:indeterminate {
   box-shadow: inset 0 1px alpha(white, 0.25);
 }
 check:checked:hover, check:indeterminate:hover, radio:checked:hover, radio:indeterminate:hover {
-  background-image: linear-gradient(to bottom, shade(@check_color, 1.22), @check_color);
+  border-color: shade(@check_color, 0.45);   /* on the checked box the hover needs a darker rim and a lighter fill to show */
+  background-image: linear-gradient(to bottom, shade(@check_color, 1.38), shade(@check_color, 1.12));
 }
 check:checked:active, check:indeterminate:active, radio:checked:active, radio:indeterminate:active {
   background-image: none; background-color: shade(@check_color, 0.82); box-shadow: none;
@@ -1176,18 +1177,25 @@ headerbar windowcontrols > button.image-button { min-width: 16px; }
 /* ---- motion and keyboard focus ---------------------------------------------------------------- */
 /* hover, press and check changes fade in (as in current Adwaita, Breeze, Windows and macOS)
    instead of switching at once; pressing is quick so the click still feels direct */
-button, check, radio, switch, switch slider, entry, notebook > header > tabs > tab, row, menubar > item {
+button, check, radio, switch, switch slider, scale slider, scrollbar slider, entry, notebook > header > tabs > tab, row, menubar > item {
   transition: all 150ms ease-out;
 }
-button:active, button:checked, check:active, radio:active, switch:active { transition-duration: 50ms; }
+button:active, button:checked, check:active, radio:active, switch:active, scale slider:active, scrollbar slider:active { transition-duration: 50ms; }
 
-/* a ring of @focus_color around what the keyboard is on (only shown after Tab or the arrow keys) */
+/* a soft ring of @focus_color around what the keyboard is on (only shown after Tab or the arrow keys).
+   An outline cannot be blurred, so the ring is a box-shadow: 3px of @focus_color blurred by 1px, with a
+   1px gap in the window colour over its inner edge (GTK 4 paints the first shadow of a list at the
+   bottom, so the gap comes last). Check boxes keep their own inner shadows. */
 checkbutton:focus-visible, radiobutton:focus-visible { outline: none; }
-button:focus-visible, switch:focus-visible,
+button:focus-visible, switch:focus-visible { box-shadow: 0 0 1px 3px @focus_color, 0 0 0 1px @bg_color; }
 checkbutton:focus-visible > check, checkbutton:focus-visible > radio {
-  outline: 2px solid @focus_color; outline-offset: 1px;
+  box-shadow: inset 0 1px 1px alpha(black, 0.1), 0 0 1px 3px @focus_color, 0 0 0 1px @bg_color;
+}
+checkbutton:focus-visible > check:checked, checkbutton:focus-visible > check:indeterminate,
+checkbutton:focus-visible > radio:checked, checkbutton:focus-visible > radio:indeterminate {
+  box-shadow: inset 0 1px alpha(white, 0.25), 0 0 1px 3px @focus_color, 0 0 0 1px @bg_color;
 }
 notebook:focus-visible > header > tabs > tab:checked,
 row:focus-visible, listview > row:focus-visible, columnview row:focus-visible {
-  outline: 2px solid @focus_color; outline-offset: -2px;
+  box-shadow: inset 0 0 1px 2px @focus_color;
 }

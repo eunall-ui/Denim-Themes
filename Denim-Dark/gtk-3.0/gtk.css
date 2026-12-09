@@ -1067,3 +1067,22 @@ button:active, button:checked, check:active, radio:active, switch:active, scale 
 button:focus { outline: 2px solid @focus_color; outline-offset: 1px; -gtk-outline-radius: 999px; }
 checkbutton:focus, radiobutton:focus { outline: 2px solid @focus_color; outline-offset: 1px; -gtk-outline-radius: 4px; }
 row:focus { outline: 2px solid @focus_color; outline-offset: -2px; -gtk-outline-radius: 3px; }
+
+/* ---- finer details: menus and the header bar ------------------------------------------------- */
+/* popovers and menus: a softer, wider shadow (a close one for the edge, a wide faint one for the lift) */
+popover, popover.background { box-shadow: 0 1px 3px alpha(black, 0.18), 0 3px 8px alpha(black, 0.2); }   /* GTK 3 leaves a popover little room for its shadow */
+.csd.popup decoration {
+  border-radius: 6px;
+  box-shadow: 0 1px 3px alpha(black, 0.18), 0 6px 18px alpha(black, 0.22), 0 0 0 1px shade(@bg_color, 0.45);
+}
+/* menus: rounded, with a little more room around and in the rows (the decoration draws the frame) */
+.csd.popup { background-color: transparent; }   /* the menu window: its square background would fill the round corners */
+.csd.popup menu, .csd.popup .context-menu { border: none; border-radius: 6px; padding: 4px; }
+popover.menu { padding: 4px; border-radius: 6px; }
+menu menuitem, .menu menuitem, popover.menu modelbutton { padding: 5px 12px; border-radius: 4px; }
+menu separator, .menu separator, popover.menu separator { margin: 4px 6px; }
+/* header bar icon buttons (search, main menu, ...) stay plain until hovered, pressed or open; text buttons
+   keep the denim */
+headerbar button.image-button:not(:hover):not(:active):not(:checked) {
+  border-color: transparent; background-image: none; background-color: transparent; box-shadow: none;
+}

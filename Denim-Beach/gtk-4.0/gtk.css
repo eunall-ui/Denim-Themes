@@ -1203,3 +1203,22 @@ notebook:focus-visible > header > tabs > tab:checked,
 row:focus-visible, listview > row:focus-visible, columnview row:focus-visible {
   box-shadow: inset 0 0 1px 2px @focus_color;
 }
+
+/* ---- finer details: menus and the header bar ------------------------------------------------- */
+/* popovers: a softer, wider shadow (a close one for the edge, a wide faint one for the lift) */
+popover > contents { box-shadow: 0 1px 3px alpha(black, 0.18), 0 6px 18px alpha(black, 0.22); }
+/* popover menus: rounded, with a little more room around and in the rows */
+popover.menu > contents { padding: 4px; border-radius: 6px; }
+popover.menu modelbutton { padding: 5px 12px; min-height: 20px; border-radius: 4px; }
+popover.menu separator { margin: 4px 6px; }
+/* header bar icon buttons (search, main menu, ...) stay plain until hovered, pressed or open; text buttons
+   keep the denim */
+headerbar button.image-button:not(:hover):not(:active):not(:checked),
+headerbar menubutton > button.toggle:not(.text-button):not(:hover):not(:active):not(:checked) {
+  border-color: transparent; background-image: none; background-color: transparent; box-shadow: none;
+}
+/* Denim-Beach: the white arrow of a submenu is lost on the light menu, so it is drawn in the text colour
+   until hovered (assets/arrow-*-dark.png: the same arrows, recoloured) */
+popover.menu modelbutton arrow { background-image: -gtk-scaled(url("assets/arrow-right-dark.png"), url("assets/arrow-right-dark@2.png")); }
+popover.menu modelbutton arrow.left { background-image: -gtk-scaled(url("assets/arrow-left-dark.png"), url("assets/arrow-left-dark@2.png")); }
+popover.menu modelbutton:hover arrow, popover.menu modelbutton:selected arrow { background-image: -gtk-scaled(url("assets/arrow-right-pre.png"), url("assets/arrow-right-pre@2.png")); }

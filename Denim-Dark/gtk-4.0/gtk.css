@@ -180,7 +180,8 @@ menuitem check, menuitem radio, modelbutton check, modelbutton radio { margin: 0
 entry, spinbutton {
   min-height: 16px;
   padding: 2px 4px;
-  border: 1px solid shade(@bg_color, 0.5);
+  border: 1px solid #474C55;   /* the colour of the rims of the glass buttons, so an entry and the button of a
+                                 combo box meet in one line (shade(@bg_color, 0.5) was darker than the rims) */
   border-radius: 2px;
   background-color: @base_color;
   background-image: none;
@@ -190,7 +191,7 @@ entry, spinbutton {
   box-shadow: inset 0 1px 0 alpha(black, 0.2), 0 1px alpha(white, 0.3), 0 2px alpha(white, 0.07);
 }
 entry:focus, spinbutton:focus { border-color: shade(@selected_bg_color, 0.7); box-shadow: inset 0 0 0 1px alpha(@selected_bg_color, 0.7), 0 1px alpha(white, 0.3), 0 2px alpha(white, 0.07); }
-entry:disabled, spinbutton:disabled { color: @text_insensitive; background-color: @base_insensitive; box-shadow: 0 1px alpha(white, 0.3), 0 2px alpha(white, 0.07); }
+entry:disabled, spinbutton:disabled { color: @text_insensitive; background-color: @base_insensitive; border-color: #3E4045; box-shadow: 0 1px alpha(white, 0.3), 0 2px alpha(white, 0.07); }
 entry.error { color: @destructive_color; }
 entry image { color: alpha(@text_color, 0.75); }
 entry progress { background-color: @accent_color; margin: 0; }

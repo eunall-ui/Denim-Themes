@@ -187,10 +187,12 @@ entry, spinbutton {
   background-color: @base_color;
   background-image: none;
   color: @text_color;
-  box-shadow: inset 0 1px 0 alpha(black, 0.2);
+  /* the light line under the frame is the one under the glass buttons (the bottom of their PNGs), so an entry
+     and the button of a combo box end alike */
+  box-shadow: inset 0 1px 0 alpha(black, 0.2), 0 1px alpha(white, 0.41), 0 2px alpha(white, 0.09);
 }
-entry:focus, spinbutton:focus { border-color: shade(@selected_bg_color, 0.7); box-shadow: inset 0 0 0 1px alpha(@selected_bg_color, 0.7); }
-entry:disabled, spinbutton:disabled { color: @text_insensitive; background-color: @base_insensitive; box-shadow: none; }
+entry:focus, spinbutton:focus { border-color: shade(@selected_bg_color, 0.7); box-shadow: inset 0 0 0 1px alpha(@selected_bg_color, 0.7), 0 1px alpha(white, 0.41), 0 2px alpha(white, 0.09); }
+entry:disabled, spinbutton:disabled { color: @text_insensitive; background-color: @base_insensitive; box-shadow: 0 1px alpha(white, 0.41), 0 2px alpha(white, 0.09); }
 entry.error { color: @destructive_color; }
 entry image { color: alpha(@text_color, 0.75); }
 entry progress { background-color: @accent_color; margin: 0; }
@@ -758,6 +760,8 @@ entry, spinbutton {
 }
 /* entries in lists (editing a cell) stay small rectangles */
 treeview entry, .view entry { border-radius: 2px; padding: 2px 4px; }
+treeview entry, .view entry { box-shadow: inset 0 1px 0 alpha(black, 0.2); }   /* no light line in a list */
+treeview entry:focus, .view entry:focus { box-shadow: inset 0 0 0 1px alpha(@selected_bg_color, 0.7); }
 
 /* entries in a .linked group (also the combo box with entry): always a square right side, running 1px
    under the next widget so the two borders make one line. Not ":not(:last-child)": GTK 3 does not

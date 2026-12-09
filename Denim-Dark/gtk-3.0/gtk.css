@@ -66,7 +66,9 @@ decoration:backdrop { box-shadow: 0 2px 6px 2px rgba(0, 0, 0, 0.3), 0 0 0 1px @e
    In the gtkrc the button is a tiled pattern (file, stretch = FALSE) with a translucent glass on
    top (overlay_file, overlay_border 6). Here the pattern is a background-image (repeat), the
    rim of the glass is the border-image and, because GTK never paints the middle piece of a
-   border-image, the middle of the glass is a strip stretched over the pattern. */
+   border-image, the middle of the glass is a strip stretched over the pattern.
+   Denim-Dark: every glass image (assets/button-*.png) is drawn at 85% (cross-fade), so the carbon
+   pattern shows a little more through the shine; the pattern, the text and the icons stay opaque. */
 button {
   padding: 2px 4px;
   border: 4px solid transparent;
@@ -76,28 +78,28 @@ button {
   -gtk-icon-shadow: none;
   color: @button_fg;
   background-color: @denim_color;
-  background-image: -gtk-scaled(url("assets/button-normal-mid.png"), url("assets/button-normal-mid@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-normal-mid.png")), cross-fade(85% url("assets/button-normal-mid@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
   background-size: 100% 100%, auto;
   background-repeat: no-repeat, repeat;
   background-clip: padding-box, border-box;
-  border-image: -gtk-scaled(url("assets/button-normal.png"), url("assets/button-normal@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+  border-image: -gtk-scaled(cross-fade(85% url("assets/button-normal.png")), cross-fade(85% url("assets/button-normal@2.png"))) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 button:hover {
-  background-image: -gtk-scaled(url("assets/button-prelight-mid.png"), url("assets/button-prelight-mid@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight-mid.png")), cross-fade(85% url("assets/button-prelight-mid@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  border-image: -gtk-scaled(url("assets/button-prelight.png"), url("assets/button-prelight@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+  border-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight.png")), cross-fade(85% url("assets/button-prelight@2.png"))) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 button:active, button:checked, button:hover:active, button:hover:checked {
-  background-image: -gtk-scaled(url("assets/button-pressed-mid.png"), url("assets/button-pressed-mid@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-pressed-mid.png")), cross-fade(85% url("assets/button-pressed-mid@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  border-image: -gtk-scaled(url("assets/button-pressed.png"), url("assets/button-pressed@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+  border-image: -gtk-scaled(cross-fade(85% url("assets/button-pressed.png")), cross-fade(85% url("assets/button-pressed@2.png"))) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 button:disabled, button:disabled:checked {
   color: alpha(@button_fg, 0.72); text-shadow: 0 1px alpha(black, 0.35);
-  background-image: -gtk-scaled(url("assets/button-insensitive-mid.png"), url("assets/button-insensitive-mid@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-insensitive-mid.png")), cross-fade(85% url("assets/button-insensitive-mid@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  border-image: -gtk-scaled(url("assets/button-insensitive.png"), url("assets/button-insensitive@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+  border-image: -gtk-scaled(cross-fade(85% url("assets/button-insensitive.png")), cross-fade(85% url("assets/button-insensitive@2.png"))) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 
 /* flat buttons: no denim until hovered */
@@ -107,16 +109,16 @@ button.flat, toolbar button, .toolbar button, button.flat:disabled, toolbar butt
 button.flat:disabled, toolbar button:disabled, .toolbar button:disabled { color: @fg_insensitive; }
 button.flat:hover, toolbar button:hover, .toolbar button:hover {
   background-color: @denim_color;
-  background-image: -gtk-scaled(url("assets/button-prelight-mid.png"), url("assets/button-prelight-mid@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight-mid.png")), cross-fade(85% url("assets/button-prelight-mid@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  border-image: -gtk-scaled(url("assets/button-prelight.png"), url("assets/button-prelight@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+  border-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight.png")), cross-fade(85% url("assets/button-prelight@2.png"))) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 button.flat:checked, toolbar button:checked, .toolbar button:checked,
 button.flat:active, toolbar button:active, .toolbar button:active {
   background-color: @denim_color;
-  background-image: -gtk-scaled(url("assets/button-pressed-mid.png"), url("assets/button-pressed-mid@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-pressed-mid.png")), cross-fade(85% url("assets/button-pressed-mid@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  border-image: -gtk-scaled(url("assets/button-pressed.png"), url("assets/button-pressed@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+  border-image: -gtk-scaled(cross-fade(85% url("assets/button-pressed.png")), cross-fade(85% url("assets/button-pressed@2.png"))) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 
 /* the label of a disabled button would take the *:disabled colour of the window */
@@ -188,10 +190,12 @@ entry, spinbutton {
   background-color: @base_color;
   background-image: none;
   color: @text_color;
-  box-shadow: inset 0 1px 0 alpha(black, 0.2);
+  /* the light line under the frame is the one under the glass buttons (the bottom of their PNGs), so an entry
+     and the button of a combo box end alike */
+  box-shadow: inset 0 1px 0 alpha(black, 0.2), 0 1px alpha(white, 0.3), 0 2px alpha(white, 0.07);
 }
-entry:focus, spinbutton:focus { border-color: shade(@selected_bg_color, 0.7); box-shadow: inset 0 0 0 1px alpha(@selected_bg_color, 0.7); }
-entry:disabled, spinbutton:disabled { color: @text_insensitive; background-color: @base_insensitive; box-shadow: none; }
+entry:focus, spinbutton:focus { border-color: shade(@selected_bg_color, 0.7); box-shadow: inset 0 0 0 1px alpha(@selected_bg_color, 0.7), 0 1px alpha(white, 0.3), 0 2px alpha(white, 0.07); }
+entry:disabled, spinbutton:disabled { color: @text_insensitive; background-color: @base_insensitive; box-shadow: 0 1px alpha(white, 0.3), 0 2px alpha(white, 0.07); }
 entry.error { color: @destructive_color; }
 entry image { color: alpha(@text_color, 0.75); }
 entry progress { background-color: @accent_color; margin: 0; }
@@ -212,16 +216,16 @@ combobox entry + button, .linked > entry + button { margin-left: 0; }
 combobox entry + button, combobox entry + button:hover, combobox entry + button:active,
 combobox entry + button:checked, combobox entry + button:disabled { border-radius: 0 5px 5px 0; }
 combobox entry + button {
-  border-image: -gtk-scaled(url("assets/button-normal-combo.png"), url("assets/button-normal-combo@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+  border-image: -gtk-scaled(cross-fade(85% url("assets/button-normal-combo.png")), cross-fade(85% url("assets/button-normal-combo@2.png"))) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 combobox entry + button:hover {
-  border-image: -gtk-scaled(url("assets/button-prelight-combo.png"), url("assets/button-prelight-combo@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+  border-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight-combo.png")), cross-fade(85% url("assets/button-prelight-combo@2.png"))) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 combobox entry + button:active, combobox entry + button:checked, combobox entry + button:hover:active, combobox entry + button:hover:checked {
-  border-image: -gtk-scaled(url("assets/button-pressed-combo.png"), url("assets/button-pressed-combo@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+  border-image: -gtk-scaled(cross-fade(85% url("assets/button-pressed-combo.png")), cross-fade(85% url("assets/button-pressed-combo@2.png"))) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 combobox entry + button:disabled {
-  border-image: -gtk-scaled(url("assets/button-insensitive-combo.png"), url("assets/button-insensitive-combo@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+  border-image: -gtk-scaled(cross-fade(85% url("assets/button-insensitive-combo.png")), cross-fade(85% url("assets/button-insensitive-combo@2.png"))) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 
 spinbutton { padding: 0; }
@@ -476,8 +480,8 @@ headerbar button { margin: 0 2px; }
 headerbar button.titlebutton { min-width: 16px; min-height: 16px; padding: 1px; margin: 0 1px; border-image: none; background: none; color: @fg_color; }
 headerbar button.titlebutton:hover {
   background-color: @denim_color;
-  background-image: -gtk-scaled(url("assets/button-prelight-mid.png"), url("assets/button-prelight-mid@2.png")), -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  border-image: -gtk-scaled(url("assets/button-prelight.png"), url("assets/button-prelight@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight-mid.png")), cross-fade(85% url("assets/button-prelight-mid@2.png"))), -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+  border-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight.png")), cross-fade(85% url("assets/button-prelight@2.png"))) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 headerbar separator { margin: 4px 2px; }
 
@@ -606,9 +610,9 @@ button {
   background-repeat: no-repeat, no-repeat, repeat-x, repeat;
   background-origin: padding-box, padding-box, content-box, padding-box;
   background-clip: padding-box, padding-box, content-box, padding-box;
-  background-image: -gtk-scaled(url("assets/button-normal-pill-l.png"), url("assets/button-normal-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-normal-pill-r.png"), url("assets/button-normal-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-normal-pill-m.png"), url("assets/button-normal-pill-m@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-l.png")), cross-fade(85% url("assets/button-normal-pill-l@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-r.png")), cross-fade(85% url("assets/button-normal-pill-r@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-m.png")), cross-fade(85% url("assets/button-normal-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
   box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42);
 }
@@ -635,27 +639,27 @@ GimpColorSelection > box > box > box > button:first-child:not(:last-child) { pad
 button:hover {
   border-color: #1a1b1d;
   border-image: none;
-  background-image: -gtk-scaled(url("assets/button-prelight-pill-l.png"), url("assets/button-prelight-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-r.png"), url("assets/button-prelight-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-m.png"), url("assets/button-prelight-pill-m@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-l.png")), cross-fade(85% url("assets/button-prelight-pill-l@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-r.png")), cross-fade(85% url("assets/button-prelight-pill-r@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-m.png")), cross-fade(85% url("assets/button-prelight-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
   box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42);
 }
 button:active, button:checked, button:hover:active, button:hover:checked {
   border-color: #1a1b1d;
   border-image: none;
-  background-image: -gtk-scaled(url("assets/button-pressed-pill-l.png"), url("assets/button-pressed-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-pill-r.png"), url("assets/button-pressed-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-pill-m.png"), url("assets/button-pressed-pill-m@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-l.png")), cross-fade(85% url("assets/button-pressed-pill-l@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-r.png")), cross-fade(85% url("assets/button-pressed-pill-r@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-m.png")), cross-fade(85% url("assets/button-pressed-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
   box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 1px 1px alpha(white, 0.42);
 }
 button:disabled, button:disabled:checked {
   border-color: #3e4045;
   border-image: none;
-  background-image: -gtk-scaled(url("assets/button-insensitive-pill-l.png"), url("assets/button-insensitive-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-insensitive-pill-r.png"), url("assets/button-insensitive-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-insensitive-pill-m.png"), url("assets/button-insensitive-pill-m@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-l.png")), cross-fade(85% url("assets/button-insensitive-pill-l@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-r.png")), cross-fade(85% url("assets/button-insensitive-pill-r@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-m.png")), cross-fade(85% url("assets/button-insensitive-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
   box-shadow: inset 2px 0 2px -1px alpha(white, 0.25), inset -2px 0 2px -1px alpha(white, 0.25), 0 1px 1px alpha(white, 0.42);
 }
@@ -670,9 +674,9 @@ button.flat, toolbar button, .toolbar button, button.flat:disabled, toolbar butt
 button.flat:hover, toolbar button:hover, .toolbar button:hover {
   border-image: none;
   border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-prelight-pill-l.png"), url("assets/button-prelight-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-r.png"), url("assets/button-prelight-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-m.png"), url("assets/button-prelight-pill-m@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-l.png")), cross-fade(85% url("assets/button-prelight-pill-l@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-r.png")), cross-fade(85% url("assets/button-prelight-pill-r@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-m.png")), cross-fade(85% url("assets/button-prelight-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
   box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45);
 }
@@ -680,9 +684,9 @@ button.flat:checked, toolbar button:checked, .toolbar button:checked,
 button.flat:active, toolbar button:active, .toolbar button:active {
   border-image: none;
   border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-pressed-pill-l.png"), url("assets/button-pressed-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-pill-r.png"), url("assets/button-pressed-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-pill-m.png"), url("assets/button-pressed-pill-m@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-l.png")), cross-fade(85% url("assets/button-pressed-pill-l@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-r.png")), cross-fade(85% url("assets/button-pressed-pill-r@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-m.png")), cross-fade(85% url("assets/button-pressed-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
   box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3);
 }
@@ -712,9 +716,9 @@ headerbar button.titlebutton, windowcontrols > button { padding: 4px; }
 calendar > header > button { padding: 3px 5px; }
 headerbar button.titlebutton:hover, windowcontrols > button:hover {
   border-image: none;
-  background-image: -gtk-scaled(url("assets/button-prelight-pill-l.png"), url("assets/button-prelight-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-r.png"), url("assets/button-prelight-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-m.png"), url("assets/button-prelight-pill-m@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-l.png")), cross-fade(85% url("assets/button-prelight-pill-l@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-r.png")), cross-fade(85% url("assets/button-prelight-pill-r@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-m.png")), cross-fade(85% url("assets/button-prelight-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
 
@@ -759,6 +763,8 @@ entry, spinbutton {
 }
 /* entries in lists (editing a cell) stay small rectangles */
 treeview entry, .view entry { border-radius: 2px; padding: 2px 4px; }
+treeview entry, .view entry { box-shadow: inset 0 1px 0 alpha(black, 0.2); }   /* no light line in a list */
+treeview entry:focus, .view entry:focus { box-shadow: inset 0 0 0 1px alpha(@selected_bg_color, 0.7); }
 
 /* entries in a .linked group (also the combo box with entry): always a square right side, running 1px
    under the next widget so the two borders make one line. Not ":not(:last-child)": GTK 3 does not
@@ -802,7 +808,7 @@ scale slider, scale.horizontal slider, scale.vertical slider, switch slider {
   border-radius: 999px;
   border-image: none;
   background-color: @denim_color;
-  background-image: -gtk-scaled(url("assets/button-normal-pill-full.png"), url("assets/button-normal-pill-full@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-full.png")), cross-fade(85% url("assets/button-normal-pill-full@2.png"))),
                                         -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
   background-size: 100% 100%, auto;
   background-position: left top, left top;
@@ -814,19 +820,19 @@ scale slider, scale.horizontal slider, scale.vertical slider, switch slider {
 scale slider:hover, scale.vertical slider:hover, switch:hover slider {
   border-image: none;
   border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-prelight-pill-full.png"), url("assets/button-prelight-pill-full@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-full.png")), cross-fade(85% url("assets/button-prelight-pill-full@2.png"))),
                                         -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
 scale slider:active, scale.vertical slider:active, switch slider:active {
   border-image: none;
   border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-pressed-pill-full.png"), url("assets/button-pressed-pill-full@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-full.png")), cross-fade(85% url("assets/button-pressed-pill-full@2.png"))),
                                         -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
 }
 scale slider:disabled, scale.vertical slider:disabled, switch:disabled slider {
   border-image: none;
   border-color: #3e4045;
-  background-image: -gtk-scaled(url("assets/button-insensitive-pill-full.png"), url("assets/button-insensitive-pill-full@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-full.png")), cross-fade(85% url("assets/button-insensitive-pill-full@2.png"))),
                                         -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
   box-shadow: none;
 }
@@ -987,57 +993,57 @@ scrollbar.vertical slider, scrollbar.vertical slider:hover, scrollbar.vertical s
   background-clip: padding-box, padding-box, content-box, padding-box;
 }
 scrollbar.horizontal slider {
-  background-image: -gtk-scaled(url("assets/button-normal-pill-l.png"), url("assets/button-normal-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-normal-pill-r.png"), url("assets/button-normal-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-normal-pill-m.png"), url("assets/button-normal-pill-m@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-l.png")), cross-fade(85% url("assets/button-normal-pill-l@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-r.png")), cross-fade(85% url("assets/button-normal-pill-r@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-m.png")), cross-fade(85% url("assets/button-normal-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
 scrollbar.horizontal slider:hover {
   border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-prelight-pill-l.png"), url("assets/button-prelight-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-r.png"), url("assets/button-prelight-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-m.png"), url("assets/button-prelight-pill-m@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-l.png")), cross-fade(85% url("assets/button-prelight-pill-l@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-r.png")), cross-fade(85% url("assets/button-prelight-pill-r@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-m.png")), cross-fade(85% url("assets/button-prelight-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
 scrollbar.horizontal slider:active {
   border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-pressed-pill-l.png"), url("assets/button-pressed-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-pill-r.png"), url("assets/button-pressed-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-pill-m.png"), url("assets/button-pressed-pill-m@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-l.png")), cross-fade(85% url("assets/button-pressed-pill-l@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-r.png")), cross-fade(85% url("assets/button-pressed-pill-r@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-m.png")), cross-fade(85% url("assets/button-pressed-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
 }
 scrollbar.horizontal slider:disabled {
   border-color: #3e4045;
-  background-image: -gtk-scaled(url("assets/button-insensitive-pill-l.png"), url("assets/button-insensitive-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-insensitive-pill-r.png"), url("assets/button-insensitive-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-insensitive-pill-m.png"), url("assets/button-insensitive-pill-m@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-l.png")), cross-fade(85% url("assets/button-insensitive-pill-l@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-r.png")), cross-fade(85% url("assets/button-insensitive-pill-r@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-m.png")), cross-fade(85% url("assets/button-insensitive-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
 }
 scrollbar.vertical slider {
-  background-image: -gtk-scaled(url("assets/button-normal-pill-t.png"), url("assets/button-normal-pill-t@2.png")),
-                    -gtk-scaled(url("assets/button-normal-pill-b.png"), url("assets/button-normal-pill-b@2.png")),
-                    -gtk-scaled(url("assets/button-normal-pill-mv.png"), url("assets/button-normal-pill-mv@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-t.png")), cross-fade(85% url("assets/button-normal-pill-t@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-b.png")), cross-fade(85% url("assets/button-normal-pill-b@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-mv.png")), cross-fade(85% url("assets/button-normal-pill-mv@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
 scrollbar.vertical slider:hover {
   border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-prelight-pill-t.png"), url("assets/button-prelight-pill-t@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-b.png"), url("assets/button-prelight-pill-b@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-mv.png"), url("assets/button-prelight-pill-mv@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-t.png")), cross-fade(85% url("assets/button-prelight-pill-t@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-b.png")), cross-fade(85% url("assets/button-prelight-pill-b@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-mv.png")), cross-fade(85% url("assets/button-prelight-pill-mv@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
 scrollbar.vertical slider:active {
   border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-pressed-pill-t.png"), url("assets/button-pressed-pill-t@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-pill-b.png"), url("assets/button-pressed-pill-b@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-pill-mv.png"), url("assets/button-pressed-pill-mv@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-t.png")), cross-fade(85% url("assets/button-pressed-pill-t@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-b.png")), cross-fade(85% url("assets/button-pressed-pill-b@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-mv.png")), cross-fade(85% url("assets/button-pressed-pill-mv@2.png"))),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
 }
 scrollbar.vertical slider:disabled {
   border-color: #3e4045;
-  background-image: -gtk-scaled(url("assets/button-insensitive-pill-t.png"), url("assets/button-insensitive-pill-t@2.png")),
-                    -gtk-scaled(url("assets/button-insensitive-pill-b.png"), url("assets/button-insensitive-pill-b@2.png")),
-                    -gtk-scaled(url("assets/button-insensitive-pill-mv.png"), url("assets/button-insensitive-pill-mv@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-t.png")), cross-fade(85% url("assets/button-insensitive-pill-t@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-b.png")), cross-fade(85% url("assets/button-insensitive-pill-b@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-mv.png")), cross-fade(85% url("assets/button-insensitive-pill-mv@2.png"))),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
 }
 

@@ -54,8 +54,27 @@ Yaru again. Select the Denim theme again afterwards:
 
 (If the second command says the schema is missing, add
 `--schemadir ~/.local/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com/schemas`
-after `gsettings`.) The dark style is fine with all three themes. Apps made with libadwaita (Settings, Files,
-Text Editor, ...) never use GTK themes and follow only the style and accent colour.
+after `gsettings`.) The dark style is fine with all three themes. For libadwaita apps, see below.
+
+### Matching colours in libadwaita apps
+
+Apps made with libadwaita (Settings, Files, Text Editor, ...) never use GTK themes, but they follow the
+system style and accent colour. These come closest to each Denim theme: the first accent matches the
+selection and the check boxes, the second the warm colour of the sliders, switches and progress bars.
+
+| Theme       | Style         | Accent (selection) | Accent (warm) |
+|-------------|---------------|--------------------|---------------|
+| Denim-Beach | light         | `teal`             | `yellow`      |
+| Denim-Mid   | light or dark | `teal`             | `yellow`      |
+| Denim-Dark  | dark          | `blue`             | `brown`       |
+
+Set them with `gsettings` (on Ubuntu, changing them in Settings → Appearance switches the GTK theme back
+to Yaru, see above):
+
+    gsettings set org.gnome.desktop.interface color-scheme 'default'    # light; 'prefer-dark' for dark
+    gsettings set org.gnome.desktop.interface accent-color 'teal'
+
+(`brown` is only offered on Ubuntu; elsewhere, use `yellow`.)
 
 ### LibreOffice looks messy
 

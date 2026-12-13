@@ -51,7 +51,9 @@ After copying the themes as above, choose them in Settings → Appearance (GTK) 
     xfconf-query -c xsettings -p /Net/ThemeName -s 'Denim-Mid'
     xfconf-query -c xfwm4 -p /general/theme -s 'Denim-Mid'
 
-A bold title font (Settings → Window Manager → Title font) looks like the header bars. The title bar is 36px
+For HiDPI screens (Settings → Appearance → Window Scaling 2x) choose `Denim-Beach-xhdpi`, `Denim-Mid-xhdpi`
+or `Denim-Dark-xhdpi` in Settings → Window Manager: the same frames drawn at twice the size (only Xfwm4; the
+GTK part stays `Denim-Beach` etc.). A bold title font (Settings → Window Manager → Title font) looks like the header bars. The title bar is 36px
 high, as high as the header bars; for a lower one, run `assets-src/xfwm4/make-xfwm4.py --height 30` in the
 theme's folder (see the theme's README).
 

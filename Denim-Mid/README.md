@@ -44,6 +44,20 @@ The same as in Denim-Beach: `assets-src/buttons/*.svg` (rebuild with `python3 as
 and the "Pill-shaped ..." blocks plus the "Fixes from the widget factory review" block at the end of the
 `gtk.css` files. Changes made there in one theme have to be copied to the other two.
 
+## Xfce window frames (Xfwm4)
+
+`xfwm4/` (the `themerc` and the PNG images) is made by `assets-src/xfwm4/make-xfwm4.py` from this theme's
+GTK 3 part: the colours of the `@define-color` lines in `gtk-3.0/gtk.css`, the header bar (gradient,
+`menubar-mid.png`, the light top line and the dark bottom line), and for the hovered and pressed buttons
+`denim.png` / `denim-pressed.png` with the glass of the pill buttons. So after a change of colours or
+glass, run it again instead of editing the images:
+
+    python3 assets-src/xfwm4/make-xfwm4.py              # needs Pillow
+    python3 assets-src/xfwm4/make-xfwm4.py --height 30  # a lower title bar (default 36px, as the header bar)
+
+The button icons are drawn in the script (`icon()`); the script is the same in all three themes.
+Choose the frames in Settings → Window Manager, or `xfconf-query -c xfwm4 -p /general/theme -s 'Denim-Mid'`.
+
 ## License
 
 GNU GPL version 2 or (at your option) any later version, see [LICENSE](LICENSE).

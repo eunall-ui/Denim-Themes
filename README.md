@@ -6,7 +6,7 @@ Three GTK themes with denim pill buttons, derived from Carbonfibre (Emrah Ünal,
 * **[Denim-Mid](Denim-Mid/README.md)** — middle: stone grey, turquoise selection, copper accents, classic indigo denim buttons with white text.
 * **[Denim-Dark](Denim-Dark/README.md)** — dark: warm dark grey, light indigo selection, copper accents, raw denim buttons with white text.
 
-All three cover GTK 2, GTK 3, GTK 4 and GNOME Shell.
+All three cover GTK 2, GTK 3, GTK 4, GNOME Shell and the Xfce window manager (Xfwm4).
 
 ![Denim-Dark, Denim-Mid and Denim-Beach](screenshots/denim-themes-overview.png)
 
@@ -38,9 +38,26 @@ The GNOME Shell part is built on your computer (see the README of each theme):
     ~/.local/share/themes/Denim-Beach/gnome-shell/install-shell-theme.sh
     gsettings set org.gnome.shell.extensions.user-theme name 'Denim-Beach'
 
+### Xfce
+
+The window frames of Xfce (Xfwm4) are in the `xfwm4` folder of each theme, with the title bar of the GTK
+header bars: the same gradient, the same flat title buttons, and a denim circle under the button you point at.
+
+![Denim-Beach, Denim-Mid and Denim-Dark in Xfwm4](screenshots/xfwm4.png)
+
+After copying the themes as above, choose them in Settings → Appearance (GTK) and Settings → Window Manager
+(frames), or:
+
+    xfconf-query -c xsettings -p /Net/ThemeName -s 'Denim-Mid'
+    xfconf-query -c xfwm4 -p /general/theme -s 'Denim-Mid'
+
+A bold title font (Settings → Window Manager → Title font) looks like the header bars. The title bar is 36px
+high, as high as the header bars; for a lower one, run `assets-src/xfwm4/make-xfwm4.py --height 30` in the
+theme's folder (see the theme's README).
+
 ## Tested on
 
-GNOME Shell 51 with GTK 3 and GTK 4 on Ubuntu. Other GNOME versions should work (the shell part is built
+GNOME Shell 51 with GTK 3 and GTK 4 on Ubuntu; the Xfwm4 frames with Xfwm4 4.18 (so far without its compositor). Other GNOME versions should work (the shell part is built
 from the stylesheet of the GNOME Shell you have installed), but are not tested yet: if something looks
 wrong, please open an issue with a screenshot.
 

@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Builds the Xfwm4 (Xfce window manager) theme of this Denim theme into ../../xfwm4.
+
+  python3 make-xfwm4.py                 (needs Pillow)
+  python3 make-xfwm4.py --height 30     a lower title bar (default 36, as high as the GTK header bar)
+
+Everything is taken from the GTK 3 theme next to it, so the window frames of Xfce look like the
+header bars of the GTK 3 / 4 apps (CSD) and change with them:
+  * the colours: the @define-color lines at the top of ../../gtk-3.0/gtk.css (bg_color, fg_color,
+    button_fg, denim_color, edge_dark, ... and the shade() / mix() formulas of the derived colours);
+  * the title bar: the header bar of gtk.css (a gradient from shade(bg, 1.12) to shade(bg, 0.97) under
+    assets/menubar-mid.png, a light line at the top, a shade(bg, 0.5) line at the bottom), with the
+    5px rounded top corners and the 1px edge_dark outline of the window decoration;
+  * the buttons: flat icons as the title buttons of the header bar; hovered, a denim circle with the
+    glass of the pill buttons (assets/denim.png, button-prelight-pill-l/-r.png, a #1a1b1d rim),
+    pressed, the darker denim (denim-pressed.png) with the pressed glass.
+The icons are drawn here (ICONS below), in a 16px box like the symbolic icons of GTK.
+The title text is drawn by xfwm4 with the font chosen in Settings > Window Manager (bold looks
+like the header bar).
+"""
+import argparse, colorsys, os, re
+from PIL import Image, ImageDraw, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+THEME = os.path.normpath(os.path.join(HERE, "..", ".."))
+GTK3 = os.path.join(THEME, "gtk-3.0")
+OUT = os.path.join(THEME, "xfwm4")
+SS = 8            # supersampling of the shapes (corners, circles, icons)
+RADIUS = 5        # rounded top corners: border-radius of "decoration" in gtk.css
+BORDER = 4        # left, right and bottom frame: 1px outline + 3px of the window colour
+CORNER = 7        # width of the top corner pieces
+BUTTON_W = 28     # a 26px circle (16px icon + 4px padding + 1px rim, as the title buttons of GTK) + 1px each side
+CIRCLE = 26
+
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument("--height", type=int, default=36, help="height of the title bar in px, outline included (default 36)")
+args = ap.parse_args()
+H = args.height
+
+
+# ---- colours, read from gtk.css ------------------------------------------------------------------
+def parse_colors(path):
+    defs = {}
+    for name, value in re.findall(r"@define-color\s+(\w+)\s+([^;]+);", open(path, encoding="utf-8").read()):
+        defs[name] = value.strip()
+    cache = {}
+
+    def ev(expr):
+        expr = expr.strip()
+        if expr.startswith("@"):
+            name = expr[1:]
+            if name not in cache:
+                cache[name] = ev(defs[name])
+            return cache[name]
+        if expr.startswith("#"):
+            h = expr[1:]
+            return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        m = re.match(r"(\w+)\((.*)\)$", expr)
+        fn, inner = m.group(1), m.group(2)
+        parts, depth, cur = [], 0, ""
+        for ch in inner:
+            if ch == "," and depth == 0:
+                parts.append(cur); cur = ""; continue
+            depth += ch == "("; depth -= ch == ")"; cur += ch
+        parts.append(cur)
+        if fn == "shade":         # as GTK: lightness and saturation times the factor
+            c, f = ev(parts[0]), float(parts[1])
+            hh, l, s = colorsys.rgb_to_hls(*c)
+            return colorsys.hls_to_rgb(hh, min(1, max(0, l * f)), min(1, max(0, s * f)))
+        if fn == "mix":           # GTK 3: mix(a, b, f) gives f to b
+            a, b, f = ev(parts[0]), ev(parts[1]), float(parts[2])
+            return tuple(x * (1 - f) + y * f for x, y in zip(a, b))
+        if fn == "alpha":
+            return ev(parts[0])
+        raise ValueError("unknown colour function: " + expr)
+
+    return lambda name: ev("@" + name)
+
+
+color = parse_colors(os.path.join(GTK3, "gtk.css"))
+
+
+def rgb(c, a=255):
+    return tuple(int(round(v * 255)) for v in c) + (a,)
+
+
+def hexc(c):
+    return "#%02X%02X%02X" % rgb(c)[:3]
+
+
+def shade(c, f):
+    hh, l, s = colorsys.rgb_to_hls(*c)
+    return colorsys.hls_to_rgb(hh, min(1, max(0, l * f)), min(1, max(0, s * f)))
+
+
+BG = color("bg_color")
+FG = color("fg_color")
+FG_INS = color("fg_insensitive")
+EDGE = color("edge_dark")
+BUTTON_FG = color("button_fg")
+DARK_BUTTON_TEXT = sum(BUTTON_FG) / 3 > 0.5      # white icons on the denim get a dark shadow, black ones a light one
+
+
+def asset(name):
+    return Image.open(os.path.join(GTK3, "assets", name)).convert("RGBA")
+
+
+# ---- the title bar ----------------------------------------------------------------------------------
+def title_column(active):
+    """One column of the title bar: row 0 the outline, then the header bar of gtk.css."""
+    col = Image.new("RGBA", (1, H))
+    hb = H - 1                      # the header bar: rows 1 .. H-1, its bottom border included
+    top, bottom = (shade(BG, 1.12), shade(BG, 0.97)) if active else (shade(BG, 1.06), shade(BG, 0.99))
+    for y in range(hb):
+        f = (y + 0.5) / hb
+        col.putpixel((0, y + 1), rgb(tuple(a * (1 - f) + b * f for a, b in zip(top, bottom))))
+    over = asset("menubar-mid.png").resize((1, hb), Image.BILINEAR)
+    if not active:                  # the backdrop: the same, a little flatter
+        over.putalpha(over.getchannel("A").point(lambda v: v // 2))
+    strip = col.crop((0, 1, 1, H)); strip.alpha_composite(over); col.paste(strip, (0, 1))
+    hl = Image.new("RGBA", (1, 1), (255, 255, 255, 38 if active else 25))   # inset 0 1px alpha(white, 0.15)
+    px = col.crop((0, 1, 1, 2)); px.alpha_composite(hl); col.paste(px, (0, 1))
+    col.putpixel((0, H - 1), rgb(shade(BG, 0.5)))
+    col.putpixel((0, 0), rgb(EDGE))
+    return col
+
+
+def top_corner(active, right):
+    """The rounded top-left corner (mirrored for the right): title bar, clipped to a radius of RADIUS,
+    with the outline following the curve and running down the side."""
+    w = CORNER
+    im = title_column(active).resize((w, H), Image.NEAREST)
+    # mask and outline at SS times the size, then scaled down: antialiased edges
+    big = (w * SS, H * SS)
+    shape = Image.new("L", big, 0)
+    d = ImageDraw.Draw(shape)
+    d.rounded_rectangle((0, 0, (w + RADIUS + 2) * SS, (H + RADIUS + 2) * SS), radius=RADIUS * SS, fill=255)
+    inner = Image.new("L", big, 0)
+    ImageDraw.Draw(inner).rounded_rectangle((SS, SS, (w + RADIUS + 2) * SS, (H + RADIUS + 2) * SS),
+                                            radius=(RADIUS - 1) * SS, fill=255)
+    shape = shape.resize((w, H), Image.BOX)
+    inner = inner.resize((w, H), Image.BOX)
+    outline = Image.new("RGBA", (w, H), rgb(EDGE))
+    out = Image.composite(im, outline, inner)          # inside the outline: the title bar
+    out.putalpha(shape)                                 # outside the curve: transparent
+    if right:
+        out = out.transpose(Image.FLIP_LEFT_RIGHT)
+    return out
+
+
+# ---- the sides and the bottom -----------------------------------------------------------------------
+def side_piece(active, where):
+    if where in ("left", "right"):
+        im = Image.new("RGBA", (BORDER, 1), rgb(BG))
+        im.putpixel((0, 0), rgb(EDGE))
+        return im if where == "left" else im.transpose(Image.FLIP_LEFT_RIGHT)
+    if where == "bottom":
+        im = Image.new("RGBA", (1, BORDER), rgb(BG))
+        im.putpixel((0, BORDER - 1), rgb(EDGE))
+        return im
+    im = Image.new("RGBA", (BORDER, BORDER), rgb(BG))   # bottom corners: square, as in GTK
+    for i in range(BORDER):
+        im.putpixel((0, i), rgb(EDGE)); im.putpixel((i, BORDER - 1), rgb(EDGE))
+    return im if where == "bottom-left" else im.transpose(Image.FLIP_LEFT_RIGHT)
+
+
+# ---- the button icons (16px box, drawn at SS times the size) -----------------------------------------
+STROKE = 1.75     # the lines of the icons; a bit heavier than 1px, as the symbolic icons of GTK
+
+
+def icon(name, toggled):
+    s = SS
+    im = Image.new("L", (16 * s, 16 * s), 0)
+    d = ImageDraw.Draw(im)
+    w = int(STROKE * s)
+
+    def line(*pts):
+        d.line([(x * s, y * s) for x, y in pts], fill=255, width=w, joint="curve")
+        for x, y in (pts[0], pts[-1]):       # round caps
+            d.ellipse((x * s - w / 2, y * s - w / 2, x * s + w / 2, y * s + w / 2), fill=255)
+
+    def box(x0, y0, x1, y1, width=1.0):
+        ww = int(width * s)
+        d.rectangle((x0 * s, y0 * s, x1 * s, y1 * s), outline=255, width=ww)
+
+    if name == "close":
+        line((4.5, 4.5), (11.5, 11.5)); line((11.5, 4.5), (4.5, 11.5))
+    elif name == "hide":
+        d.rectangle((4.5 * s, 10.5 * s, 11.5 * s, 12.25 * s), fill=255)
+    elif name == "maximize" and not toggled:
+        box(4.5, 4.5, 11.5, 11.5, 1.5)
+    elif name == "maximize":               # restore: two windows
+        box(6.5, 3.5, 12.5, 9.5, 1.5)
+        d.rectangle((3.5 * s, 6.5 * s, 9.5 * s, 12.5 * s), fill=0)
+        box(3.5, 6.5, 9.5, 12.5, 1.5)
+    elif name == "menu":                   # as the menu button of the header bar
+        for y in (5, 8, 11):
+            d.rectangle((4 * s, (y - 0.25) * s, 12 * s, (y + 1.25) * s), fill=255)
+    elif name == "shade":                  # roll up / (toggled) roll down
+        if toggled:
+            line((4.5, 6.5), (8, 10), (11.5, 6.5))
+        else:
+            line((4.5, 9.5), (8, 6), (11.5, 9.5))
+    elif name == "stick":                  # on all workspaces: a ring, filled when on
+        if toggled:
+            d.ellipse((4 * s, 4 * s, 12 * s, 12 * s), fill=255)
+        else:
+            d.ellipse((4 * s, 4 * s, 12 * s, 12 * s), outline=255, width=int(1.25 * s))
+    return im.resize((16, 16), Image.BOX)
+
+
+def paint(mask, c, alpha=1.0):
+    im = Image.new("RGBA", mask.size, rgb(c))
+    im.putalpha(mask.point(lambda v: int(v * alpha)))
+    return im
+
+
+# ---- the denim circle behind a hovered or pressed button ---------------------------------------------
+def circle_mask(d, inset=0.0):
+    big = Image.new("L", (d * SS, d * SS), 0)
+    ImageDraw.Draw(big).ellipse((inset * SS, inset * SS, (d - inset) * SS - 1, (d - inset) * SS - 1), fill=255)
+    return big.resize((d, d), Image.BOX)
+
+
+def denim_circle(state):
+    d = CIRCLE
+    tile = asset("denim.png" if state == "prelight" else "denim-pressed.png")
+    face = Image.new("RGBA", (d, d))
+    for y in range(0, d, tile.height):
+        for x in range(0, d, tile.width):
+            face.paste(tile, (x, y))
+    # the glass: the two halves of the pill glass side by side over the inside of the rim, as GTK
+    # does for the round title buttons (background-size: 50% 100%)
+    inside = d - 2
+    half_l = asset("button-%s-pill-l.png" % state).resize((inside // 2, inside), Image.LANCZOS)
+    half_r = asset("button-%s-pill-r.png" % state).resize((inside - inside // 2, inside), Image.LANCZOS)
+    glass = Image.new("RGBA", (d, d))
+    glass.paste(half_l, (1, 1)); glass.paste(half_r, (1 + inside // 2, 1))
+    face.alpha_composite(glass)
+    # inset 3px 0 3px -2px alpha(black, 0.45 / pressed 0.3): a soft dark band at the left and right
+    shadow_a = 0.45 if state == "prelight" else 0.3
+    band = Image.new("L", (d, d), 0)
+    for x in range(d):
+        dist = min(x, d - 1 - x) - 1
+        band.paste(int(255 * shadow_a * max(0.0, 1 - dist / 2.0)) if dist < 2 else 0, (x, 0, x + 1, d))
+    face.alpha_composite(paint(band, (0, 0, 0)))
+    # the 1px rim (#1a1b1d)
+    rim = Image.new("RGBA", (d, d), (0x1a, 0x1b, 0x1d, 255))
+    out = Image.composite(face, rim, circle_mask(d, 1))
+    out.putalpha(circle_mask(d))
+    return out
+
+
+def button(name, state, toggled):
+    """A button image as high as the title bar, its background the title bar itself (xfwm4 shows
+    buttons as small windows of their own, so it is baked in)."""
+    active = state != "inactive"
+    im = title_column(active).resize((BUTTON_W, H), Image.NEAREST)
+    cy = (H + 1) // 2                   # the middle of the header bar (rows 1 .. H-1)
+    glyph = icon(name, toggled)
+    gx, gy = (BUTTON_W - 16) // 2, cy - 8
+    if state in ("prelight", "pressed"):
+        cx0, cy0 = (BUTTON_W - CIRCLE) // 2, cy - CIRCLE // 2
+        # the white line under the button: 0 1px 1px alpha(white, ...) (the slot)
+        slot = Image.new("RGBA", im.size)
+        ring = Image.new("L", im.size, 0)
+        ring.paste(circle_mask(CIRCLE), (cx0, cy0 + 1))
+        slot_a = {"Denim-Beach": 0.7, "Denim-Dark": 0.42}.get(os.path.basename(THEME), 0.55)
+        slot.alpha_composite(paint(ring.filter(ImageFilter.GaussianBlur(0.5)), (1, 1, 1), slot_a))
+        im.alpha_composite(slot)
+        im.alpha_composite(denim_circle(state), (cx0, cy0))
+        shadow_c, shadow_a = ((0, 0, 0), 0.35) if DARK_BUTTON_TEXT else ((1, 1, 1), 0.45)
+        sh = Image.new("L", im.size, 0); sh.paste(glyph, (gx, gy + 1))
+        im.alpha_composite(paint(sh, shadow_c, shadow_a))
+        fg = BUTTON_FG
+    else:
+        fg = FG if active else FG_INS
+    g = Image.new("L", im.size, 0); g.paste(glyph, (gx, gy))
+    im.alpha_composite(paint(g, fg))
+    return im
+
+
+# ---- write everything -------------------------------------------------------------------------------
+os.makedirs(OUT, exist_ok=True)
+for f in os.listdir(OUT):
+    if f.endswith(".png"):
+        os.remove(os.path.join(OUT, f))
+
+for state in ("active", "inactive"):
+    active = state == "active"
+    col = title_column(active)
+    for i in range(1, 6):
+        col.resize((2, H), Image.NEAREST).save(os.path.join(OUT, "title-%d-%s.png" % (i, state)))
+    top_corner(active, False).save(os.path.join(OUT, "top-left-%s.png" % state))
+    top_corner(active, True).save(os.path.join(OUT, "top-right-%s.png" % state))
+    for where in ("left", "right", "bottom", "bottom-left", "bottom-right"):
+        p = side_piece(active, where)
+        if where in ("left", "right"):
+            p = p.resize((BORDER, 8), Image.NEAREST)
+        elif where == "bottom":
+            p = p.resize((8, BORDER), Image.NEAREST)
+        p.save(os.path.join(OUT, "%s-%s.png" % (where, state)))
+
+for name in ("close", "hide", "maximize", "menu", "shade", "stick"):
+    for toggled in ((False, True) if name in ("maximize", "shade", "stick") else (False,)):
+        for state in ("active", "inactive", "prelight", "pressed"):
+            fn = "%s%s-%s.png" % (name, "-toggled" if toggled else "", state)
+            button(name, state, toggled).save(os.path.join(OUT, fn))
+
+theme = os.path.basename(THEME)
+with open(os.path.join(OUT, "themerc"), "w", encoding="utf-8") as f:
+    f.write("""# %(theme)s for Xfwm4, made by ../assets-src/xfwm4/make-xfwm4.py from the colours of gtk-3.0/gtk.css
+# (edit the colours there, or the script, and run it again rather than editing the images)
+active_text_color=%(fg)s
+inactive_text_color=%(fg_ins)s
+title_shadow_active=false
+title_shadow_inactive=false
+title_alignment=center
+full_width_title=true
+title_horizontal_offset=0
+title_vertical_offset_active=1
+title_vertical_offset_inactive=1
+button_offset=%(boff)d
+button_spacing=0
+show_app_icon=true
+frame_border_top=1
+maximized_offset=0
+# a shadow like the one of the GTK windows (0 3px 9px 1px rgba(0, 0, 0, 0.55)), shown with the compositor
+shadow_delta_x=0
+shadow_delta_y=-3
+shadow_delta_width=0
+shadow_delta_height=0
+shadow_opacity=45
+""" % dict(theme=theme, fg=hexc(FG), fg_ins=hexc(FG_INS), boff=CORNER - BORDER + 4))
+print("%s: xfwm4 theme written to %s (title bar %dpx)" % (theme, OUT, H))

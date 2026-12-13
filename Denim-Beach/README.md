@@ -56,6 +56,20 @@ after that the dock is light sand with a faint twill (the diagonal ribs of denim
 * `gtk-2.0/button-*.svg` — the GTK 2 versions; they keep the mask in the background colour (#EBE9DC),
   because the GTK 2 pixmap engine cannot clip the denim at the corners.
 
+## Xfce window frames (Xfwm4)
+
+`xfwm4/` (the `themerc` and the PNG images) is made by `assets-src/xfwm4/make-xfwm4.py` from this theme's
+GTK 3 part: the colours of the `@define-color` lines in `gtk-3.0/gtk.css`, the header bar (gradient,
+`menubar-mid.png`, the light top line and the dark bottom line), and for the hovered and pressed buttons
+`denim.png` / `denim-pressed.png` with the glass of the pill buttons. So after a change of colours or
+glass, run it again instead of editing the images:
+
+    python3 assets-src/xfwm4/make-xfwm4.py              # needs Pillow
+    python3 assets-src/xfwm4/make-xfwm4.py --height 30  # a lower title bar (default 36px, as the header bar)
+
+The button icons are drawn in the script (`icon()`); the script is the same in all three themes.
+Choose the frames in Settings → Window Manager, or `xfconf-query -c xfwm4 -p /general/theme -s 'Denim-Beach'`.
+
 ## License
 
 GNU GPL version 2 or (at your option) any later version, see [LICENSE](LICENSE).

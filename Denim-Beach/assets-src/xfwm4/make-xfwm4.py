@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 THEME = os.path.normpath(os.path.join(HERE, "..", ".."))
 GTK3 = os.path.join(THEME, "gtk-3.0")
 OUT = os.path.join(THEME, "xfwm4")
-SS = 8            # supersampling of the shapes (corners, circles, icons)
+SS = 16           # supersampling of the shapes (corners, circles, icons)
 RADIUS = 5        # rounded top corners: border-radius of "decoration" in gtk.css
 BORDER = 4        # left, right and bottom frame: 1px outline + 3px of the window colour
 CORNER = 7        # width of the top corner pieces
@@ -174,47 +174,51 @@ def side_piece(active, where):
 
 
 # ---- the button icons (16px box, drawn at SS times the size) -----------------------------------------
-STROKE = 1.75     # the lines of the icons; a bit heavier than 1px, as the symbolic icons of GTK
+# As the symbolic icons of GTK (Adwaita): 8px glyphs with 2px lines on whole pixels. Straight lines that
+# fall on half pixels are smeared over two rows by the antialiasing and look soft or stepped, so only
+# the diagonals and curves are antialiased.
 
 
 def icon(name, toggled):
     s = SS
     im = Image.new("L", (16 * s, 16 * s), 0)
     d = ImageDraw.Draw(im)
-    w = int(STROKE * s)
 
-    def line(*pts):
-        d.line([(x * s, y * s) for x, y in pts], fill=255, width=w, joint="curve")
-        for x, y in (pts[0], pts[-1]):       # round caps
-            d.ellipse((x * s - w / 2, y * s - w / 2, x * s + w / 2, y * s + w / 2), fill=255)
+    def rect(x0, y0, x1, y1, fill=255):          # whole pixels x0 .. x1-1, y0 .. y1-1
+        d.rectangle((x0 * s, y0 * s, x1 * s - 1, y1 * s - 1), fill=fill)
 
-    def box(x0, y0, x1, y1, width=1.0):
-        ww = int(width * s)
-        d.rectangle((x0 * s, y0 * s, x1 * s, y1 * s), outline=255, width=ww)
+    def frame(x0, y0, x1, y1, w=2):
+        rect(x0, y0, x1, y1); rect(x0 + w, y0 + w, x1 - w, y1 - w, 0)
 
-    if name == "close":
-        line((4.5, 4.5), (11.5, 11.5)); line((11.5, 4.5), (4.5, 11.5))
+    def stroke(pts, w=2.0):                      # a polyline of width w with square ends
+        d.line([(x * s, y * s) for x, y in pts], fill=255, width=int(w * s), joint="curve")
+
+    if name == "close":                          # the arms run past the 8px box and are cut at its edges
+        stroke([(3, 3), (13, 13)]); stroke([(13, 3), (3, 13)])
+        cut = Image.new("L", im.size, 0)
+        ImageDraw.Draw(cut).rectangle((4 * s, 4 * s, 12 * s - 1, 12 * s - 1), fill=255)
+        im = Image.composite(im, cut, cut)
     elif name == "hide":
-        d.rectangle((4.5 * s, 10.5 * s, 11.5 * s, 12.25 * s), fill=255)
+        rect(4, 10, 12, 12)
     elif name == "maximize" and not toggled:
-        box(4.5, 4.5, 11.5, 11.5, 1.5)
-    elif name == "maximize":               # restore: two windows
-        box(6.5, 3.5, 12.5, 9.5, 1.5)
-        d.rectangle((3.5 * s, 6.5 * s, 9.5 * s, 12.5 * s), fill=0)
-        box(3.5, 6.5, 9.5, 12.5, 1.5)
-    elif name == "menu":                   # as the menu button of the header bar
-        for y in (5, 8, 11):
-            d.rectangle((4 * s, (y - 0.25) * s, 12 * s, (y + 1.25) * s), fill=255)
-    elif name == "shade":                  # roll up / (toggled) roll down
+        frame(4, 4, 12, 12)
+    elif name == "maximize":                     # restore: two windows, the front one cut out of the back one
+        frame(6, 3, 13, 10)
+        rect(3, 6, 10, 13, 0)
+        frame(3, 6, 10, 13)
+    elif name == "menu":                         # as the menu button of the header bar
+        for y in (4, 7, 10):
+            rect(4, y, 12, y + 2)
+    elif name == "shade":                        # roll up / (toggled) roll down
         if toggled:
-            line((4.5, 6.5), (8, 10), (11.5, 6.5))
+            stroke([(4, 6), (8, 10), (12, 6)])
         else:
-            line((4.5, 9.5), (8, 6), (11.5, 9.5))
-    elif name == "stick":                  # on all workspaces: a ring, filled when on
+            stroke([(4, 10), (8, 6), (12, 10)])
+    elif name == "stick":                        # on all workspaces: a ring, filled when on
         if toggled:
-            d.ellipse((4 * s, 4 * s, 12 * s, 12 * s), fill=255)
+            d.ellipse((4 * s, 4 * s, 12 * s - 1, 12 * s - 1), fill=255)
         else:
-            d.ellipse((4 * s, 4 * s, 12 * s, 12 * s), outline=255, width=int(1.25 * s))
+            d.ellipse((4 * s, 4 * s, 12 * s - 1, 12 * s - 1), outline=255, width=2 * s)
     return im.resize((16, 16), Image.BOX)
 
 

@@ -480,6 +480,14 @@ headerbar button.titlebutton:hover {
   border-image: -gtk-scaled(url("assets/button-prelight.png"), url("assets/button-prelight@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 headerbar separator { margin: 4px 2px; }
+/* the title bar takes the rounded top corners of the window ("decoration" above): with square corners
+   it stuck out of the rounded outline, and the corners of CSD windows (gnome-terminal, ...) looked jagged */
+window.csd:not(.solid-csd):not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-left):not(.tiled-right):not(.tiled-bottom) > .titlebar {
+  border-top-left-radius: 5px; border-top-right-radius: 5px;
+}
+/* split header bars (a box of header bars as the title bar): the outer corners of the first and the last */
+window.csd:not(.solid-csd):not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-left):not(.tiled-right):not(.tiled-bottom) > .titlebar:not(headerbar) > headerbar:first-child { border-top-left-radius: 5px; }
+window.csd:not(.solid-csd):not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-left):not(.tiled-right):not(.tiled-bottom) > .titlebar:not(headerbar) > headerbar:last-child { border-top-right-radius: 5px; }
 
 statusbar { padding: 2px 4px; border-top: 1px solid @edge_dark; }
 actionbar { padding: 3px; border-top: 1px solid @edge_dark; }

@@ -127,22 +127,31 @@ def title_column(active):
 
 def top_corner(active, right):
     """The rounded top-left corner (mirrored for the right): title bar, clipped to a radius of RADIUS,
-    with the outline following the curve and running down the side."""
+    with the outline following the curve and running down the side.
+    Xfwm4 cuts the frame with a 1-bit shape (with or without its compositor), so the edge of the corner
+    cannot be antialiased: a half transparent pixel is either dropped or drawn in full, and then the
+    light title bar colour broke up the outline. So the shape is a clean staircase (the pixels that a
+    circle of RADIUS covers at least halfway), the outline follows that staircase without gaps, and only
+    its inner side is smoothed: pixels that touch the outside only at a corner get half of the outline."""
     w = CORNER
     im = title_column(active).resize((w, H), Image.NEAREST)
-    # mask and outline at SS times the size, then scaled down: antialiased edges
-    big = (w * SS, H * SS)
-    shape = Image.new("L", big, 0)
-    d = ImageDraw.Draw(shape)
-    d.rounded_rectangle((0, 0, (w + RADIUS + 2) * SS, (H + RADIUS + 2) * SS), radius=RADIUS * SS, fill=255)
-    inner = Image.new("L", big, 0)
-    ImageDraw.Draw(inner).rounded_rectangle((SS, SS, (w + RADIUS + 2) * SS, (H + RADIUS + 2) * SS),
-                                            radius=(RADIUS - 1) * SS, fill=255)
-    shape = shape.resize((w, H), Image.BOX)
-    inner = inner.resize((w, H), Image.BOX)
-    outline = Image.new("RGBA", (w, H), rgb(EDGE))
-    out = Image.composite(im, outline, inner)          # inside the outline: the title bar
-    out.putalpha(shape)                                 # outside the curve: transparent
+    big = Image.new("L", (w * SS, H * SS), 0)
+    ImageDraw.Draw(big).rounded_rectangle((0, 0, (w + RADIUS + 2) * SS, (H + RADIUS + 2) * SS),
+                                          radius=RADIUS * SS, fill=255)
+    cover = big.resize((w, H), Image.BOX).load()
+    inside = lambda x, y: 0 <= x < w and 0 <= y < H and cover[x, y] >= 128
+    out = Image.new("RGBA", (w, H), (0, 0, 0, 0))
+    edge = rgb(EDGE)
+    for y in range(H):
+        for x in range(w):
+            if not inside(x, y):
+                continue
+            c = im.getpixel((x, y))
+            if x == 0 or y == 0 or not all(inside(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                c = edge
+            elif not all(inside(x + dx, y + dy) for dx, dy in ((1, 1), (-1, 1), (1, -1), (-1, -1))):
+                c = tuple((a + b) // 2 for a, b in zip(c[:3], edge[:3])) + (255,)
+            out.putpixel((x, y), c)
     if right:
         out = out.transpose(Image.FLIP_LEFT_RIGHT)
     return out

@@ -53,7 +53,8 @@ glass, run it again instead of editing the images:
     python3 assets-src/xfwm4/make-xfwm4.py              # needs Pillow
     python3 assets-src/xfwm4/make-xfwm4.py --height 30  # a lower title bar (default 36px, as the header bar)
 
-The button icons are drawn in the script (`icon()`); the script is the same in all three themes.
+It also writes `../Denim-Dark-xhdpi/xfwm4`, the same frames at twice the size for HiDPI screens (Xfce's window
+scaling 2x), drawn from the `@2` images of `gtk-3.0/assets`. The button icons are drawn in the script (`icon()`); the script is the same in all three themes.
 Choose the frames in Settings → Window Manager, or `xfconf-query -c xfwm4 -p /general/theme -s 'Denim-Dark'`.
 
 ## License

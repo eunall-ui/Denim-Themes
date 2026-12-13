@@ -867,6 +867,32 @@ combobox entry + button:checked, combobox entry + button:disabled,
 .linked:not(.vertical) > button:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-width: 0; }
 .linked.vertical > button:not(:first-child) { border-top-left-radius: 0; border-top-right-radius: 0; }
 .linked.vertical > button:not(:last-child) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-width: 0; }
+/* vertical groups of buttons (Xfce's keyboard layouts: up / down): each button was a wide pill with its own
+   glass in three pieces, and the group looked like glasses stacked on each other, with a lighter square
+   behind the icon. The group is a narrow upright pill with one glass: the whole pill glass, stretched over
+   twice the height of a button, the first button showing its top half and the last its bottom half */
+.linked.vertical > button {
+  padding: 0 6px;
+  background-size: 100% 200%, auto;
+  background-position: center center, left top;
+  background-repeat: no-repeat, repeat;
+  background-image: -gtk-scaled(url("assets/button-normal-pill-full.png"), url("assets/button-normal-pill-full@2.png")),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+}
+.linked.vertical > button:first-child { background-position: center top, left top; }
+.linked.vertical > button:last-child { background-position: center bottom, left top; }
+.linked.vertical > button:hover {
+  background-image: -gtk-scaled(url("assets/button-prelight-pill-full.png"), url("assets/button-prelight-pill-full@2.png")),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+}
+.linked.vertical > button:active, .linked.vertical > button:checked {
+  background-image: -gtk-scaled(url("assets/button-pressed-pill-full.png"), url("assets/button-pressed-pill-full@2.png")),
+                    -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
+}
+.linked.vertical > button:disabled {
+  background-image: -gtk-scaled(url("assets/button-insensitive-pill-full.png"), url("assets/button-insensitive-pill-full@2.png")),
+                    -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
+}
 
 /* ==========================================================================
    Pill-shaped entries (and spin buttons), to go with the pill buttons

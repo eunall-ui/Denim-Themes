@@ -236,32 +236,56 @@ def circle_mask(d, inset=0.0):
 
 
 def denim_circle(state):
-    d = CIRCLE
+    """Drawn at K times the size and scaled down as a whole, so the rim, the glass and the shading all
+    get the same smooth edge (drawn one by one at 1px, each was cut on its own pixel grid)."""
+    d, K = CIRCLE, 4
+    D = d * K
     tile = asset("denim.png" if state == "prelight" else "denim-pressed.png")
-    face = Image.new("RGBA", (d, d))
-    for y in range(0, d, tile.height):
-        for x in range(0, d, tile.width):
+    tile = tile.resize((tile.width * K, tile.height * K), Image.NEAREST)   # the pattern stays as at 1x
+    face = Image.new("RGBA", (D, D))
+    for y in range(0, D, tile.height):
+        for x in range(0, D, tile.width):
             face.paste(tile, (x, y))
-    # the glass: the two halves of the pill glass side by side over the inside of the rim, as GTK
-    # does for the round title buttons (background-size: 50% 100%)
-    inside = d - 2
+    # the glass: the two halves of the pill glass side by side inside the rim, as GTK does for the
+    # round title buttons (background-size: 50% 100%)
+    inside = D - 2 * K
     half_l = asset("button-%s-pill-l.png" % state).resize((inside // 2, inside), Image.LANCZOS)
     half_r = asset("button-%s-pill-r.png" % state).resize((inside - inside // 2, inside), Image.LANCZOS)
-    glass = Image.new("RGBA", (d, d))
-    glass.paste(half_l, (1, 1)); glass.paste(half_r, (1 + inside // 2, 1))
+    glass = Image.new("RGBA", (D, D))
+    glass.paste(half_l, (K, K)); glass.paste(half_r, (K + inside // 2, K))
     face.alpha_composite(glass)
-    # inset 3px 0 3px -2px alpha(black, 0.45 / pressed 0.3): a soft dark band at the left and right
+    inner = Image.new("L", (D, D), 0)
+    ImageDraw.Draw(inner).ellipse((K, K, D - K - 1, D - K - 1), fill=255)
+    # inset 3px 0 3px -2px alpha(black, 0.45 / pressed 0.3): shading along the left and right of the
+    # rim, following the curve (the inside, moved 1px sideways, cut out of the inside, then blurred)
     shadow_a = 0.45 if state == "prelight" else 0.3
-    band = Image.new("L", (d, d), 0)
-    for x in range(d):
-        dist = min(x, d - 1 - x) - 1
-        band.paste(int(255 * shadow_a * max(0.0, 1 - dist / 2.0)) if dist < 2 else 0, (x, 0, x + 1, d))
-    face.alpha_composite(paint(band, (0, 0, 0)))
+    band = Image.new("L", (D, D), 0)
+    for dx in (K, -K):
+        moved = Image.new("L", (D, D), 0); moved.paste(inner, (dx, 0))
+        band = Image.composite(Image.new("L", (D, D), 255), band,
+                               Image.composite(Image.new("L", (D, D), 0), inner, moved))
+    band = band.filter(ImageFilter.GaussianBlur(1.2 * K))
+    band = Image.composite(band, Image.new("L", (D, D), 0), inner)
+    face.alpha_composite(paint(band, (0, 0, 0), shadow_a))
     # the 1px rim (#1a1b1d)
-    rim = Image.new("RGBA", (d, d), (0x1a, 0x1b, 0x1d, 255))
-    out = Image.composite(face, rim, circle_mask(d, 1))
-    out.putalpha(circle_mask(d))
-    return out
+    rim = Image.new("RGBA", (D, D), (0x1a, 0x1b, 0x1d, 255))
+    out = Image.composite(face, rim, inner)
+    outer = Image.new("L", (D, D), 0)
+    ImageDraw.Draw(outer).ellipse((0, 0, D - 1, D - 1), fill=255)
+    out.putalpha(outer)
+    # scale down in premultiplied colour, or the transparent outside would darken the edge
+    r, g, b_, a_ = out.split()
+    pre = Image.merge("RGB", [Image.composite(ch, Image.new("L", (D, D), 0), a_) for ch in (r, g, b_)])
+    small_rgb = pre.resize((d, d), Image.BOX)
+    small_a = a_.resize((d, d), Image.BOX)
+    px, pa = small_rgb.load(), small_a.load()
+    res = Image.new("RGBA", (d, d))
+    for y in range(d):
+        for x in range(d):
+            al = pa[x, y]
+            if al:
+                res.putpixel((x, y), tuple(min(255, round(c * 255 / al)) for c in px[x, y]) + (al,))
+    return res
 
 
 def button(name, state, toggled):

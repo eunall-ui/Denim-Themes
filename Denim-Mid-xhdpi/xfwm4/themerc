@@ -1,7 +1,7 @@
 # Denim-Mid-xhdpi for Xfwm4, made by ../../Denim-Mid/assets-src/xfwm4/make-xfwm4.py from the colours of gtk-3.0/gtk.css
 # (edit the colours there, or the script, and run it again rather than editing the images)
-active_text_color=#1C1A15
-inactive_text_color=#54524C
+active_text_color=#FFFFFF
+inactive_text_color=#D7D7D7
 title_shadow_active=false
 title_shadow_inactive=false
 title_alignment=center
@@ -9,7 +9,7 @@ full_width_title=true
 title_horizontal_offset=0
 title_vertical_offset_active=2
 title_vertical_offset_inactive=2
-button_offset=14
+button_offset=16
 button_spacing=0
 show_app_icon=true
 frame_border_top=2

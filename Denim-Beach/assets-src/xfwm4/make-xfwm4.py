@@ -5,16 +5,17 @@ twice the size (HiDPI screens, Xfce's window scaling 2x) into ../../../<theme>-x
   python3 make-xfwm4.py                 (needs Pillow)
   python3 make-xfwm4.py --height 30     a lower title bar (default 36, as high as the GTK header bar; 2x: twice that)
 
-Everything is taken from the GTK 3 theme next to it, so the window frames of Xfce look like the
-header bars of the GTK 3 / 4 apps (CSD) and change with them:
+Everything is taken from the GTK 3 theme next to it, so the window frames of Xfce change with it:
   * the colours: the @define-color lines at the top of ../../gtk-3.0/gtk.css (bg_color, fg_color,
     button_fg, denim_color, edge_dark, ... and the shade() / mix() formulas of the derived colours);
-  * the title bar: the header bar of gtk.css (a gradient from shade(bg, 1.12) to shade(bg, 0.97) under
-    assets/menubar-mid.png, a light line at the top, a shade(bg, 0.5) line at the bottom), with the
-    5px rounded top corners and the 1px edge_dark outline of the window decoration;
-  * the buttons: flat icons as the title buttons of the header bar; hovered, a denim circle with the
-    glass of the pill buttons (assets/denim.png, button-prelight-pill-l/-r.png, a #1a1b1d rim),
-    pressed, the darker denim (denim-pressed.png) with the pressed glass.
+  * the title bar: the denim of the buttons (assets/denim.png; denim-insensitive.png for an unfocused
+    window) under a gradient from alpha(white, 0.2) to alpha(black, 0.1), with the light line at the top
+    and the shade(bg, 0.5) line at the bottom of the header bar, the 5px rounded top corners and the 1px
+    edge_dark outline of the window decoration; the title in the colour of the button labels. Every piece
+    is a whole number of denim tiles wide, as xfwm4 tiles each one from its own left edge (see title4());
+  * the buttons: flat icons in the colour of the button labels; hovered, a 5px rounded square of denim
+    (lit a little) with the glass of the log out buttons of gtk.css (button-prelight-mid.png and a 2px
+    reflection, a #1a1b1d rim), pressed, the darker denim (denim-pressed.png) with the pressed glass.
 The icons are drawn here (ICONS below), in a 16px box like the symbolic icons of GTK.
 The 2x theme is drawn from the @2 images of gtk-3.0/assets, not scaled up from the 1x one.
 The title text is drawn by xfwm4 with the font chosen in Settings > Window Manager (bold looks

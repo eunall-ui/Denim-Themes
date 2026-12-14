@@ -29,9 +29,13 @@ GTK3 = os.path.join(THEME, "gtk-3.0")
 SS = 16           # supersampling of the shapes (corners, circles, icons)
 RADIUS = 5        # rounded top corners: border-radius of "decoration" in gtk.css
 BORDER = 4        # left, right and bottom frame: 1px outline + 3px of the window colour
-CORNER = 7        # width of the top corner pieces
-BUTTON_W = 28     # a 26px circle (16px icon + 4px padding + 1px rim, as the title buttons of GTK) + 1px each side
+CORNER = 6        # width of the top corner pieces: one denim tile
+BUTTON_W = 30     # five denim tiles; a 26px circle (16px icon + 4px padding + 1px rim, as the title buttons of GTK) + 1px each side
 CIRCLE = 26
+# xfwm4 puts the buttons BORDER + button_offset px from the frame's edge and fills the gaps with title-1 /
+# title-5: with BORDER + button_offset a whole number of denim tiles, every piece from the corners to the
+# buttons is one, and the pattern runs on without a break
+BUTTON_OFFSET = 8
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--height", type=int, default=36, help="height of the title bar in px, outline included (default 36)")
@@ -99,7 +103,13 @@ FG = color("fg_color")
 FG_INS = color("fg_insensitive")
 EDGE = color("edge_dark")
 BUTTON_FG = color("button_fg")
-DARK_BUTTON_TEXT = sum(BUTTON_FG) / 3 > 0.5      # white icons on the denim get a dark shadow, black ones a light one
+DARK_BUTTON_TEXT = sum(BUTTON_FG) / 3 > 0.5
+def _tile_mean(n):
+    t = Image.open(os.path.join(GTK3, "assets", n)).convert("RGB"); px = [t.getpixel((x, y)) for y in range(t.height) for x in range(t.width)]
+    return tuple(sum(c[i] for c in px) / len(px) / 255 for i in range(3))
+# an unfocused title: the label of a disabled button (alpha(button_fg, 0.72)) on the grey denim
+TITLE_FG_INS = tuple(b * 0.72 + d * 0.28 for b, d in zip(BUTTON_FG, _tile_mean("denim-insensitive.png")))
+_unused = DARK_BUTTON_TEXT      # white icons on the denim get a dark shadow, black ones a light one
 
 
 def asset(name):
@@ -131,6 +141,48 @@ def title_column(active):
     return col
 
 
+def denim_title(active, w):
+    """A piece of the title bar w px wide: the denim of the buttons (the grey one of the disabled buttons
+    for an unfocused window), its tiles starting at x = 0, under a gradient from alpha(white, 0.2) at the
+    top to alpha(black, 0.1) at the bottom; the outline at the top, the light line under it and the dark
+    line at the bottom as in title_column(). Every piece is a whole number of tiles wide where it can be,
+    because xfwm4 starts each piece with the left edge of its image."""
+    H = args.height * S
+    tile = asset("denim.png" if active else "denim-insensitive.png")
+    im = Image.new("RGBA", (w, H))
+    for y in range(0, H, tile.height):
+        for x in range(0, w, tile.width):
+            im.paste(tile, (x, y))
+    hb = H - S
+    grad = Image.new("RGBA", (1, hb))
+    for y in range(hb):
+        f = (y + 0.5) / hb
+        a = 0.2 * (1 - f) - 0.1 * f          # > 0: white, < 0: black
+        grad.putpixel((0, y), (255, 255, 255, round(a * 255)) if a > 0 else (0, 0, 0, round(-a * 255)))
+    strip = im.crop((0, S, w, H)); strip.alpha_composite(grad.resize((w, hb), Image.NEAREST)); im.paste(strip, (0, S))
+    hl = Image.new("RGBA", (w, S), (255, 255, 255, 38 if active else 25))
+    px = im.crop((0, S, w, 2 * S)); px.alpha_composite(hl); im.paste(px, (0, S))
+    im.paste(rgb(shade(BG, 0.5)), (0, H - S, w, H))
+    im.paste(rgb(EDGE), (0, 0, w, S))
+    return im
+
+
+def title4(active):
+    """The piece between the title and the buttons on the right. The title is tiled from its left end and the
+    buttons are placed from the right edge of the frame, so where they meet the denim breaks off unless the
+    frame is a whole number of tiles wide. That break is always at the left edge of this piece: a faint groove
+    there (1px dark, 1px light, fading out towards the top and the bottom) makes it look drawn on purpose."""
+    im = denim_title(active, asset("denim.png").width)
+    H = args.height * S
+    for y in range(2 * S, H - 2 * S):
+        f = min(1, (y - 2 * S) / (8 * S), (H - 2 * S - 1 - y) / (8 * S))
+        for x, c, a in ((0, (0, 0, 0), 0.22), (S, (255, 255, 255), 0.14)):
+            for k in range(S):
+                p = im.getpixel((x + k, y)); w = a * f
+                im.putpixel((x + k, y), tuple(round(p[i] * (1 - w) + c[i] * w) for i in range(3)) + (255,))
+    return im
+
+
 def top_corner(active, right):
     """The rounded top-left corner (mirrored for the right): title bar, clipped to a radius of RADIUS,
     with the outline following the curve and running down the side.
@@ -140,7 +192,9 @@ def top_corner(active, right):
     circle of RADIUS covers at least halfway), the outline follows that staircase without gaps, and only
     its inner side is smoothed: pixels that touch the outside only at a corner get half of the outline."""
     w, H, r = CORNER * S, args.height * S, RADIUS * S
-    im = title_column(active).resize((w, H), Image.NEAREST)
+    im = denim_title(active, w)
+    if right:       # drawn as a left corner and flipped at the end: flip the denim first, so it ends up as drawn
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
     big = Image.new("L", (w * SS, H * SS), 0)
     ImageDraw.Draw(big).rounded_rectangle((0, 0, (w + r + 2) * SS, (H + r + 2) * SS),
                                           radius=r * SS, fill=255)
@@ -238,10 +292,24 @@ def paint(mask, c, alpha=1.0):
 
 
 # ---- the denim circle behind a hovered or pressed button ---------------------------------------------
+SQUARE_R = 5      # the radius of the rounded square behind a hovered button: the radius of the window corners
+
+
 def circle_mask(d, inset=0.0):
+    """The shape behind a hovered or pressed button (a rounded square, named for the circle it was)."""
     big = Image.new("L", (d * SS, d * SS), 0)
-    ImageDraw.Draw(big).ellipse((inset * SS, inset * SS, (d - inset) * SS - 1, (d - inset) * SS - 1), fill=255)
+    ImageDraw.Draw(big).rounded_rectangle((inset * SS, inset * SS, (d - inset) * SS - 1, (d - inset) * SS - 1),
+                                          radius=max(0, SQUARE_R * S - inset) * SS, fill=255)
     return big.resize((d, d), Image.BOX)
+
+
+def glass_reflection(state):
+    """The top two rows of a pill of normal height (27px) over the middle strip of the old rectangular
+    glass, as alpha(white, a) for each: the reflection of the log out buttons in gtk.css."""
+    pill = Image.open(os.path.join(GTK3, "assets", "button-%s-pill-m.png" % state)).convert("RGBA").getchannel("A")
+    pill = pill.resize((1, 27), Image.BOX)
+    body = Image.open(os.path.join(GTK3, "assets", "button-%s-mid.png" % state)).convert("RGBA").getpixel((0, 0))[3]
+    return [max(0.0, (pill.getpixel((0, y)) - body) / (255 - body)) for y in (0, 1)]
 
 
 def denim_circle(state):
@@ -250,21 +318,28 @@ def denim_circle(state):
     d, K = CIRCLE * S, 4 * S                     # K: the supersampling, and also the width of the rim
     D = d * K
     tile = asset("denim.png" if state == "prelight" else "denim-pressed.png")
-    tile = tile.resize((tile.width * 4, tile.height * 4), Image.NEAREST)   # the pattern stays as drawn
+    tile = tile.resize((tile.width * K, tile.height * K), Image.NEAREST)   # the pattern stays as drawn: K per px
     face = Image.new("RGBA", (D, D))
     for y in range(0, D, tile.height):
         for x in range(0, D, tile.width):
             face.paste(tile, (x, y))
-    # the glass: the two halves of the pill glass side by side inside the rim, as GTK does for the
-    # round title buttons (background-size: 50% 100%)
+    if state == "prelight":
+        # on the denim title bar the hovered circle is lit, or it would be the same denim as the bar
+        # around it: alpha(white, 0.18) over its denim
+        face.alpha_composite(Image.new("RGBA", (D, D), (255, 255, 255, 46)))
+    # the glass of the log out buttons (gtk.css): the middle strip of the old rectangular glass stretched
+    # over the height, and a 2px reflection at the top (pressed: none)
     inside = D - 2 * K
-    half_l = asset("button-%s-pill-l.png" % state).resize((inside // 2, inside), Image.LANCZOS)
-    half_r = asset("button-%s-pill-r.png" % state).resize((inside - inside // 2, inside), Image.LANCZOS)
-    glass = Image.new("RGBA", (D, D))
-    glass.paste(half_l, (K, K)); glass.paste(half_r, (K + inside // 2, K))
+    strip = asset("button-%s-mid.png" % state).resize((inside, inside), Image.BILINEAR)
+    glass = Image.new("RGBA", (D, D)); glass.paste(strip, (K, K))
     face.alpha_composite(glass)
+    if state != "pressed":
+        for i, a in enumerate(glass_reflection(state)):   # each row 1px (2px at 2x): S * K at this size
+            face.alpha_composite(Image.new("RGBA", (inside, S * K), (255, 255, 255, round(a * 255))),
+                                 (K, K + i * S * K))
+    r = SQUARE_R * S * K                          # the radius at the drawing size
     inner = Image.new("L", (D, D), 0)
-    ImageDraw.Draw(inner).ellipse((K, K, D - K - 1, D - K - 1), fill=255)
+    ImageDraw.Draw(inner).rounded_rectangle((K, K, D - K - 1, D - K - 1), radius=max(0, r - K), fill=255)
     # inset 3px 0 3px -2px alpha(black, 0.45 / pressed 0.3): shading along the left and right of the
     # rim, following the curve (the inside, moved 1px sideways, cut out of the inside, then blurred)
     shadow_a = 0.45 if state == "prelight" else 0.3
@@ -281,7 +356,7 @@ def denim_circle(state):
     rim = Image.new("RGBA", (D, D), (0x1a, 0x1b, 0x1d, 255))
     out = Image.composite(face, rim, inner)
     outer = Image.new("L", (D, D), 0)
-    ImageDraw.Draw(outer).ellipse((0, 0, D - 1, D - 1), fill=255)
+    ImageDraw.Draw(outer).rounded_rectangle((0, 0, D - 1, D - 1), radius=r, fill=255)
     out.putalpha(outer)
     # scale down in premultiplied colour, or the transparent outside would darken the edge
     r, g, b_, a_ = out.split()
@@ -303,7 +378,7 @@ def button(name, state, toggled):
     buttons as small windows of their own, so it is baked in)."""
     active = state != "inactive"
     H, bw, cd = args.height * S, BUTTON_W * S, CIRCLE * S
-    im = title_column(active).resize((bw, H), Image.NEAREST)
+    im = denim_title(active, bw)
     cy = (H + S) // 2                   # the middle of the header bar (rows S .. H-1)
     glyph = icon(name, toggled)
     gx, gy = (bw - 16 * S) // 2, cy - 8 * S
@@ -322,7 +397,10 @@ def button(name, state, toggled):
         im.alpha_composite(paint(sh, shadow_c, shadow_a))
         fg = BUTTON_FG
     else:
-        fg = FG if active else FG_INS
+        fg = BUTTON_FG if active else TITLE_FG_INS
+        shadow_c, shadow_a = ((0, 0, 0), 0.35) if DARK_BUTTON_TEXT else ((1, 1, 1), 0.45)
+        sh = Image.new("L", im.size, 0); sh.paste(glyph, (gx, gy + S))
+        im.alpha_composite(paint(sh, shadow_c, shadow_a * (1 if active else 0.6)))
     g = Image.new("L", im.size, 0); g.paste(glyph, (gx, gy))
     im.alpha_composite(paint(g, fg))
     return im
@@ -337,9 +415,12 @@ def build(OUT):
 
     for state in ("active", "inactive"):
         active = state == "active"
-        col = title_column(active)
+        piece = denim_title(active, asset("denim.png").width)
         for i in range(1, 6):
-            col.resize((2 * S, args.height * S), Image.NEAREST).save(os.path.join(OUT, "title-%d-%s.png" % (i, state)))
+            if i == 4:
+                title4(active).save(os.path.join(OUT, "title-%d-%s.png" % (i, state)))
+                continue
+            piece.save(os.path.join(OUT, "title-%d-%s.png" % (i, state)))
         top_corner(active, False).save(os.path.join(OUT, "top-left-%s.png" % state))
         top_corner(active, True).save(os.path.join(OUT, "top-right-%s.png" % state))
         for where in ("left", "right", "bottom", "bottom-left", "bottom-right"):
@@ -382,8 +463,8 @@ shadow_delta_y=%(sdy)d
 shadow_delta_width=0
 shadow_delta_height=0
 shadow_opacity=70
-""" % dict(theme=theme, src=src, fg=hexc(FG), fg_ins=hexc(FG_INS), s=S, sdy=-6 * S,
-           boff=(CORNER - BORDER + 4) * S))
+""" % dict(theme=theme, src=src, fg=hexc(BUTTON_FG), fg_ins=hexc(TITLE_FG_INS), s=S, sdy=-6 * S,
+           boff=BUTTON_OFFSET * S))
     print("%s: xfwm4 theme written to %s (title bar %dpx)" % (theme, os.path.relpath(OUT, os.getcwd()), args.height * S))
 
 

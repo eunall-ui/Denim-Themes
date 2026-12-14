@@ -145,7 +145,9 @@ def top_corner(active, right):
     ImageDraw.Draw(big).rounded_rectangle((0, 0, (w + r + 2) * SS, (H + r + 2) * SS),
                                           radius=r * SS, fill=255)
     cover = big.resize((w, H), Image.BOX).load()
-    inside = lambda x, y: 0 <= x < w and 0 <= y < H and cover[x, y] >= 128
+    # past the right and the bottom of the piece the frame goes on (title bar, side): inside, so the
+    # outline is drawn only along the outer edge, not as a line where the piece meets the title bar
+    inside = lambda x, y: x >= 0 and y >= 0 and (x >= w or y >= H or cover[x, y] >= 128)
     out = Image.new("RGBA", (w, H), (0, 0, 0, 0))
     edge = rgb(EDGE)
     for y in range(H):

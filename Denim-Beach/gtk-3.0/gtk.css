@@ -782,6 +782,42 @@ combobox entry + button:checked, combobox entry + button:disabled,
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
 }
 
+/* Xfce's log out dialog (Log Out, Restart, Shut Down, ...): big buttons, an icon over a label. As pills their
+   half circles became ovals and the ends of the glass, made for one line of text, were stretched over the
+   whole height. They are rounded rectangles instead, made like the pills without their ends: the dark rim,
+   the side shading and the white line of the slot under the button come from the pill rules (border and
+   box-shadow, which follow the radius). The glass is the middle strip of the old rectangular buttons
+   (button-*-mid.png), stretched over the height, and the reflection at its top is a layer of its own, 2px
+   high at any button height: the top two rows of a pill of normal height (27px) over the same strip */
+.xfsm-logout-buttons button {
+  border-radius: 5px;
+  padding: 6px 8px;
+  min-height: 0;
+  background-size: 100% 2px, 1px 100%, auto;
+  background-position: left top, left top, left top;
+  background-repeat: no-repeat, repeat-x, repeat;
+  background-origin: padding-box, padding-box, padding-box;
+  background-clip: padding-box, padding-box, padding-box;
+  background-image: linear-gradient(to bottom, alpha(white, 0.65) 50%, alpha(white, 0.29) 50%),
+                    -gtk-scaled(url("assets/button-normal-mid.png"), url("assets/button-normal-mid@2.png")),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+}
+.xfsm-logout-buttons button:hover {
+  background-image: linear-gradient(to bottom, alpha(white, 0.64) 50%, alpha(white, 0.25) 50%),
+                    -gtk-scaled(url("assets/button-prelight-mid.png"), url("assets/button-prelight-mid@2.png")),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+}
+.xfsm-logout-buttons button:active, .xfsm-logout-buttons button:checked {
+  background-image: linear-gradient(transparent, transparent),
+                    -gtk-scaled(url("assets/button-pressed-mid.png"), url("assets/button-pressed-mid@2.png")),
+                    -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
+}
+.xfsm-logout-buttons button:disabled {
+  background-image: linear-gradient(to bottom, alpha(white, 0.23) 50%, alpha(white, 0.12) 50%),
+                    -gtk-scaled(url("assets/button-insensitive-mid.png"), url("assets/button-insensitive-mid@2.png")),
+                    -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
+}
+
 /* ==========================================================================
    Pill-shaped entries (and spin buttons), to go with the pill buttons
    Delete this block to get the 2px rounded entries back.

@@ -1171,3 +1171,54 @@ headerbar button.image-button:not(:hover):not(:active):not(:checked) {
 .xfce4-panel button:not(.denim-a):not(.denim-b):checked { box-shadow: inset 0 -2px @accent_color; }
 .xfce4-panel button:not(.denim-a):not(.denim-b) label,
 .xfce4-panel button:not(.denim-a):not(.denim-b) image { color: inherit; }
+
+/* ==========================================================================
+   Denim title bars (as the Xfwm4 frames of Xfce): the denim of the buttons under a gradient from
+   alpha(white, 0.2) to alpha(black, 0.1), the grey denim for an unfocused window; the title in the colour
+   of the button labels. A hovered window button is a 5px rounded square with the glass of the log out
+   buttons (the middle strip of the old rectangular glass and a 2px reflection), its denim lit a little.
+   ========================================================================== */
+headerbar, .titlebar:not(headerbar) {
+  background-color: @denim_color;
+  background-image: linear-gradient(to bottom, alpha(white, 0.2), alpha(black, 0.1)),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+  background-size: 100% 100%, auto;
+  background-repeat: no-repeat, repeat;
+  color: @button_fg;
+}
+headerbar:backdrop, .titlebar:not(headerbar):backdrop {
+  background-image: linear-gradient(to bottom, alpha(white, 0.2), alpha(black, 0.1)),
+                    -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
+  color: alpha(@button_fg, 0.72);
+}
+headerbar button.titlebutton, windowcontrols > button { color: @button_fg; border-radius: 5px; }
+headerbar:backdrop button.titlebutton, windowcontrols:backdrop > button { color: alpha(@button_fg, 0.72); }
+headerbar button.titlebutton:hover, windowcontrols > button:hover,
+headerbar button.titlebutton:active, windowcontrols > button:active {
+  background-size: 100% 2px, 1px 100%, 100% 100%, auto;
+  background-position: left top, left top, left top, left top;
+  background-repeat: no-repeat, repeat-x, no-repeat, repeat;
+  background-origin: padding-box, padding-box, padding-box, padding-box;
+  background-clip: padding-box, padding-box, padding-box, padding-box;
+}
+headerbar button.titlebutton:hover, windowcontrols > button:hover {
+  background-image: linear-gradient(to bottom, alpha(white, 0.48) 50%, alpha(white, 0.19) 50%),
+                    -gtk-scaled(url("assets/button-prelight-mid.png"), url("assets/button-prelight-mid@2.png")),
+                    linear-gradient(alpha(white, 0.18), alpha(white, 0.18)),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+}
+headerbar button.titlebutton:active, windowcontrols > button:active {
+  background-image: linear-gradient(transparent, transparent),
+                    -gtk-scaled(url("assets/button-pressed-mid.png"), url("assets/button-pressed-mid@2.png")),
+                    linear-gradient(transparent, transparent),
+                    -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
+}
+/* the icon buttons of the header bar are plain until hovered: on the denim their icons take the label colour */
+headerbar button.image-button, headerbar menubutton > button.toggle:not(.text-button) { color: @button_fg; }
+/* the text buttons of the header bar are plain too until hovered, pressed or open: a denim pill on the
+   denim bar only showed its rim */
+headerbar button.text-button:not(:hover):not(:active):not(:checked),
+headerbar menubutton > button.text-button:not(:hover):not(:active):not(:checked) {
+  border-color: transparent; background-image: none; background-color: transparent; box-shadow: none;
+  color: @button_fg;
+}

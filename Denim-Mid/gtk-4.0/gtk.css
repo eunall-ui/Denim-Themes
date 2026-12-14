@@ -1290,9 +1290,68 @@ headerbar button.titlebutton:active, windowcontrols > button:active {
 /* the icon buttons of the header bar are plain until hovered: on the denim their icons take the label colour */
 headerbar button.image-button, headerbar menubutton > button.toggle:not(.text-button) { color: @button_fg; }
 /* the text buttons of the header bar are plain too until hovered, pressed or open: a denim pill on the
-   denim bar only showed its rim */
-headerbar button.text-button:not(:hover):not(:active):not(:checked),
-headerbar menubutton > button.text-button:not(:hover):not(:active):not(:checked) {
+   denim bar only showed its rim. Only those standing on their own (GTK 3: children of the header bar, GTK 4:
+   of its start and end boxes); a linked group, such as the page switcher, is drawn below */
+headerbar > button.text-button:not(:hover):not(:active):not(:checked),
+headerbar box.start > button.text-button:not(:hover):not(:active):not(:checked),
+headerbar box.end > button.text-button:not(:hover):not(:active):not(:checked),
+headerbar box.start > menubutton > button.text-button:not(:hover):not(:active):not(:checked),
+headerbar box.end > menubutton > button.text-button:not(:hover):not(:active):not(:checked) {
   border-color: transparent; background-image: none; background-color: transparent; box-shadow: none;
   color: @button_fg;
+}
+/* a linked group in the header bar is one piece: without the 2px margin of the header bar buttons */
+headerbar .linked:not(.vertical) > button { margin-left: 0; margin-right: 0; }
+/* the icon buttons of the header bar (on their own), hovered, pressed or open: the rounded square of the
+   window buttons */
+headerbar > button.image-button,
+headerbar box.start > button.image-button,
+headerbar box.end > button.image-button,
+headerbar box.start > menubutton > button.toggle:not(.text-button),
+headerbar box.end > menubutton > button.toggle:not(.text-button) { border-radius: 5px; }
+headerbar > button.image-button:hover,
+headerbar box.start > button.image-button:hover,
+headerbar box.end > button.image-button:hover,
+headerbar box.start > menubutton > button.toggle:not(.text-button):hover,
+headerbar box.end > menubutton > button.toggle:not(.text-button):hover,
+headerbar > button.image-button:active,
+headerbar box.start > button.image-button:active,
+headerbar box.end > button.image-button:active,
+headerbar box.start > menubutton > button.toggle:not(.text-button):active,
+headerbar box.end > menubutton > button.toggle:not(.text-button):active,
+headerbar > button.image-button:checked,
+headerbar box.start > button.image-button:checked,
+headerbar box.end > button.image-button:checked,
+headerbar box.start > menubutton > button.toggle:not(.text-button):checked,
+headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
+  background-size: 100% 2px, 1px 100%, 100% 100%, auto;
+  background-position: left top, left top, left top, left top;
+  background-repeat: no-repeat, repeat-x, no-repeat, repeat;
+  background-origin: padding-box, padding-box, padding-box, padding-box;
+  background-clip: padding-box, padding-box, padding-box, padding-box;
+}
+headerbar > button.image-button:hover,
+headerbar box.start > button.image-button:hover,
+headerbar box.end > button.image-button:hover,
+headerbar box.start > menubutton > button.toggle:not(.text-button):hover,
+headerbar box.end > menubutton > button.toggle:not(.text-button):hover {
+  background-image: linear-gradient(to bottom, alpha(white, 0.48) 50%, alpha(white, 0.19) 50%),
+                    -gtk-scaled(url("assets/button-prelight-mid.png"), url("assets/button-prelight-mid@2.png")),
+                    linear-gradient(alpha(white, 0.18), alpha(white, 0.18)),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+}
+headerbar > button.image-button:active,
+headerbar box.start > button.image-button:active,
+headerbar box.end > button.image-button:active,
+headerbar box.start > menubutton > button.toggle:not(.text-button):active,
+headerbar box.end > menubutton > button.toggle:not(.text-button):active,
+headerbar > button.image-button:checked,
+headerbar box.start > button.image-button:checked,
+headerbar box.end > button.image-button:checked,
+headerbar box.start > menubutton > button.toggle:not(.text-button):checked,
+headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
+  background-image: linear-gradient(transparent, transparent),
+                    -gtk-scaled(url("assets/button-pressed-mid.png"), url("assets/button-pressed-mid@2.png")),
+                    linear-gradient(transparent, transparent),
+                    -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
 }

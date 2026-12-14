@@ -374,12 +374,13 @@ show_app_icon=true
 frame_border_top=%(s)d
 maximized_offset=0
 # a shadow like the one of the GTK windows (0 3px 9px 1px rgba(0, 0, 0, 0.55)), shown with the compositor
+# (a negative shadow_delta_y moves it down; xfwm4 gives focused and unfocused windows the same shadow)
 shadow_delta_x=0
 shadow_delta_y=%(sdy)d
 shadow_delta_width=0
 shadow_delta_height=0
-shadow_opacity=45
-""" % dict(theme=theme, src=src, fg=hexc(FG), fg_ins=hexc(FG_INS), s=S, sdy=-3 * S,
+shadow_opacity=70
+""" % dict(theme=theme, src=src, fg=hexc(FG), fg_ins=hexc(FG_INS), s=S, sdy=-6 * S,
            boff=(CORNER - BORDER + 4) * S))
     print("%s: xfwm4 theme written to %s (title bar %dpx)" % (theme, os.path.relpath(OUT, os.getcwd()), args.height * S))
 

@@ -15,8 +15,9 @@ show_app_icon=true
 frame_border_top=2
 maximized_offset=0
 # a shadow like the one of the GTK windows (0 3px 9px 1px rgba(0, 0, 0, 0.55)), shown with the compositor
+# (a negative shadow_delta_y moves it down; xfwm4 gives focused and unfocused windows the same shadow)
 shadow_delta_x=0
-shadow_delta_y=-6
+shadow_delta_y=-12
 shadow_delta_width=0
 shadow_delta_height=0
-shadow_opacity=45
+shadow_opacity=70

@@ -40,8 +40,9 @@ The GNOME Shell part is built on your computer (see the README of each theme):
 
 ### Xfce
 
-The window frames of Xfce (Xfwm4) are in the `xfwm4` folder of each theme, with the title bar of the GTK
-header bars: the same gradient, the same flat title buttons, and a denim circle under the button you point at.
+The window frames of Xfce (Xfwm4) are in the `xfwm4` folder of each theme: a denim title bar (grey denim for
+an unfocused window) with the light and dark lines of the GTK header bars, flat title buttons, and a rounded
+denim square with the glass of the buttons under the one you point at.
 
 ![Denim-Beach, Denim-Mid and Denim-Dark in Xfwm4](screenshots/xfwm4.png)
 
@@ -59,7 +60,8 @@ theme's folder (see the theme's README).
 
 ## Tested on
 
-GNOME Shell 51 with GTK 3 and GTK 4 on Ubuntu; the Xfwm4 frames with Xfwm4 4.18 (so far without its compositor). Other GNOME versions should work (the shell part is built
+GNOME Shell 51 with GTK 3 and GTK 4 on Ubuntu; the Xfwm4 frames with Xfwm4 4.18 and 4.20, with and without its compositor (its shadows are as dark as
+those of the GTK windows). Other GNOME versions should work (the shell part is built
 from the stylesheet of the GNOME Shell you have installed), but are not tested yet: if something looks
 wrong, please open an issue with a screenshot.
 

@@ -1,12 +1,13 @@
 # Denim Themes
 
-Three GTK themes with denim pill buttons, derived from Carbonfibre (Emrah Ünal, 2008), GPL v2 or later:
+Three GTK themes with denim pill buttons, derived from Carbonfibre (Emrah Ünal, 2008), GPL v2 or later, and a limited holiday edition:
 
 * **[Denim-Beach](Denim-Beach/README.md)** — light: sand, sky turquoise selection, orange accents, ice blue denim buttons with black text.
 * **[Denim-Mid](Denim-Mid/README.md)** — middle: stone grey, turquoise selection, copper accents, classic indigo denim buttons with white text.
 * **[Denim-Dark](Denim-Dark/README.md)** — dark: warm dark grey, light indigo selection, copper accents, raw denim buttons with white text.
+* **[Denim-Holiday](Denim-Holiday/README.md)** — *Denim - Holiday Edition*, a limited edition of Denim-Mid: warm sand, pine green selection, cranberry accents, cranberry denim buttons with white text.
 
-All three cover GTK 2, GTK 3, GTK 4, GNOME Shell and the Xfce window manager (Xfwm4).
+All of them cover GTK 2, GTK 3, GTK 4, GNOME Shell and the Xfce window manager (Xfwm4).
 
 ![Denim-Dark, Denim-Mid and Denim-Beach](screenshots/denim-themes-overview.png)
 
@@ -31,7 +32,7 @@ GTK 4 widgets in each theme:
     git clone <this repository> ~/denim-themes
     mkdir -p ~/.local/share/themes
     cp -r ~/denim-themes/Denim-* ~/.local/share/themes/
-    gsettings set org.gnome.desktop.interface gtk-theme 'Denim-Beach'    # or 'Denim-Mid', 'Denim-Dark'
+    gsettings set org.gnome.desktop.interface gtk-theme 'Denim-Beach'    # or 'Denim-Mid', 'Denim-Dark', 'Denim-Holiday'
 
 The GNOME Shell part is built on your computer (see the README of each theme):
 

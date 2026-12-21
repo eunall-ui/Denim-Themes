@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Denim-Holiday
+Comment=Denim Holiday Edition — warm sand, cranberry denim, pine green (GTK2, GTK3, GTK4, GNOME Shell, Xfwm4)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Denim-Holiday
+IconTheme=Adwaita

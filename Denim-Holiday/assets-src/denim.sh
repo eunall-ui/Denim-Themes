@@ -10,7 +10,7 @@
 # the denim of the pressed buttons (GTK 3 / 4). Darker: a bigger number, e.g. PRESSED_DARKEN=0.4 ./denim.sh
 # And denim-insensitive.png: the same pattern in greyscale (a grey layer in "saturation" blend mode),
 # the denim of the disabled buttons, with a light tint of INSENSITIVE_TINT (Holiday: 10% cranberry) over it.
-PRESSED_DARKEN=${PRESSED_DARKEN:-0.4}   # Denim-Mid: between Denim-Beach (0.3) and Denim-Dark (0.55)
+PRESSED_DARKEN=${PRESSED_DARKEN:-0.4}   # as in Denim-Mid: between Denim-Beach (0.3) and Denim-Dark (0.55)
 cd "$(dirname "$0")"
 [ $# -gt 0 ] && { python3 denim-svg.py denim.svg "$@" || exit 1; }
 T=$(grep -o 'width="[0-9.]*"' denim.svg | head -1 | tr -dc '0-9.')

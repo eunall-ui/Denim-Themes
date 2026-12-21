@@ -8,6 +8,8 @@ light gold (#FFE2A8).
 It is Denim-Mid with other colours: the shapes, the glass and the button artwork are the same, so everything in
 the [Denim-Mid README](../Denim-Mid/README.md) applies here too.
 
+![Denim-Holiday](../screenshots/denim-holiday.png)
+
 ## Trying colours and pattern scale
 
 * **Pattern**: a cranberry denim, flat 45° stripes in a 6px seamless SVG tile (`assets-src/denim.svg`, #955252

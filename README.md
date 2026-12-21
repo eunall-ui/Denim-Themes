@@ -5,7 +5,7 @@ Three GTK themes with denim pill buttons, derived from Carbonfibre (Emrah Ünal,
 * **[Denim-Beach](Denim-Beach/README.md)** — light: sand, sky turquoise selection, orange accents, ice blue denim buttons with black text.
 * **[Denim-Mid](Denim-Mid/README.md)** — middle: stone grey, turquoise selection, copper accents, classic indigo denim buttons with white text.
 * **[Denim-Dark](Denim-Dark/README.md)** — dark: warm dark grey, light indigo selection, copper accents, raw denim buttons with white text.
-* **[Denim-Holiday](Denim-Holiday/README.md)** — *Denim - Holiday Edition*, a limited edition of Denim-Mid: warm sand, pine green selection, cranberry accents, cranberry denim buttons with white text.
+* **[Denim-Holiday](Denim-Holiday/README.md)** — *Denim - Holiday Edition*, a limited edition of Denim-Mid: warm sand, pine green selection, mulled wine accents, cranberry denim buttons with white text.
 
 All of them cover GTK 2, GTK 3, GTK 4, GNOME Shell and the Xfce window manager (Xfwm4).
 
@@ -26,6 +26,10 @@ GTK 4 widgets in each theme:
 **Denim-Dark**
 
 ![Denim-Dark](screenshots/denim-dark.png)
+
+**Denim-Holiday** (limited edition)
+
+![Denim-Holiday](screenshots/denim-holiday.png)
 
 ## Install
 
@@ -90,7 +94,7 @@ Yaru again. Select the Denim theme again afterwards:
 
 (If the second command says the schema is missing, add
 `--schemadir ~/.local/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com/schemas`
-after `gsettings`.) The dark style is fine with all three themes. For libadwaita apps, see below.
+after `gsettings`.) The dark style is fine with all four themes. For libadwaita apps, see below.
 
 ### Matching colours in libadwaita apps
 
@@ -98,11 +102,12 @@ Apps made with libadwaita (Settings, Files, Text Editor, ...) never use GTK them
 system style and accent colour. These come closest to each Denim theme: the first accent matches the
 selection and the check boxes, the second the warm colour of the sliders, switches and progress bars.
 
-| Theme       | Style         | Accent (selection) | Accent (warm) |
-|-------------|---------------|--------------------|---------------|
-| Denim-Beach | light         | `teal`             | `yellow`      |
-| Denim-Mid   | light or dark | `teal`             | `yellow`      |
-| Denim-Dark  | dark          | `blue`             | `brown`       |
+| Theme         | Style         | Accent (selection) | Accent (warm) |
+|---------------|---------------|--------------------|---------------|
+| Denim-Beach   | light         | `teal`             | `yellow`      |
+| Denim-Mid     | light or dark | `teal`             | `yellow`      |
+| Denim-Dark    | dark          | `blue`             | `brown`       |
+| Denim-Holiday | light         | `green`            | `red`         |
 
 Set them with `gsettings` (on Ubuntu, changing them in Settings → Appearance switches the GTK theme back
 to Yaru, see above):

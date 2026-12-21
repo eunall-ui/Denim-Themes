@@ -32,7 +32,7 @@ tmp = tempfile.mkdtemp()
 # width, e.g. a curved gloss): their pill pieces are cut from the whole glass. The other states use
 # only the middle column of the glass. Add a state here once its SVG is redrawn.
 FULL_PILL = {"normal", "pressed", "prelight", "insensitive"}
-# Denim-Mid: the glass is drawn at this opacity (0..1) over the denim (Denim-Dark uses 0.6); at full strength its white
+# as in Denim-Mid: the glass is drawn at this opacity (0..1) over the denim (Denim-Dark uses 0.6); at full strength its white
 # gloss looks too light on the dark theme. Try e.g. GLASS_OPACITY=0.5 python3 make-buttons.py
 GLASS_OPACITY = float(os.environ.get("GLASS_OPACITY", "0.8"))
 

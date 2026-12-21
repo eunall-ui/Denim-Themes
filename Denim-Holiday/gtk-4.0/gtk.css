@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Denim Holiday Edition — GTK 4 theme (a limited holiday edition of Denim Mid: warm sand, cranberry denim, pine green and cranberry)
+   Denim Holiday Edition — GTK 4 theme (a limited holiday edition of Denim Mid: warm sand, cranberry denim, pine green and mulled wine)
    Based on the GTK 2 theme Carbonfibre by Emrah Ünal (2008), with
    the carbon fibre pattern of the buttons replaced by a denim pattern.
    License: GNU GPL version 2 or (at your option) any later version (GPL-2.0-or-later), see LICENSE.
@@ -710,7 +710,7 @@ entry:disabled > text, spinbutton:disabled > text { color: @text_insensitive; }
    A border-image cannot follow a radius bigger than its slice, so the glass is
    drawn differently here: three background pieces (button-*-pill-l/-m/-r.png, made by
    assets-src/buttons/make-buttons.py) over the denim, and the
-   dark stroke, the side shading and the white line under the button (the "slot"; Denim-Mid:
+   dark stroke, the side shading and the white line under the button (the "slot"; as in Denim-Mid:
    alpha 0.55, between the 0.7 of Denim-Beach and the 0.42 of Denim-Dark) are a
    border and box-shadows, which follow border-radius. Delete this block to get
    the original rounded rectangles back. Pressed buttons use a darker denim

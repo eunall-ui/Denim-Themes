@@ -34,6 +34,10 @@ mulled wine sliders and today in the calendar, cranberry denim pill buttons in t
     # enable the "User Themes" extension (Extensions app), then:
     gsettings set org.gnome.shell.extensions.user-theme name 'Denim-Holiday'
 
+![Denim-Holiday in GNOME Shell, with its wallpaper](../screenshots/denim-holiday-shell.png)
+
+![The calendar of Denim-Holiday in GNOME Shell](../screenshots/denim-holiday-calendar.png)
+
 The denim images in `gnome-shell/assets` are tiles of `gtk-3.0/assets/denim.png` (the hover one under 15%
 white); the dock twill is made with `gnome-shell/assets-src/twill.py --base '#CFC8AC'`.
 

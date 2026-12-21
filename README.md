@@ -31,6 +31,10 @@ GTK 4 widgets in each theme:
 
 ![Denim-Holiday](screenshots/denim-holiday.png)
 
+In GNOME Shell, with its wallpaper:
+
+![Denim-Holiday in GNOME Shell](screenshots/denim-holiday-shell.png)
+
 ## Install
 
     git clone <this repository> ~/denim-themes

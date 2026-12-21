@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<!-- Denim-Beach wallpaper: the denim of the buttons with 36-unit stripes, under 0.55 of #5d7f99 and a vignette (GPL-2.0-or-later) -->
+<defs>
+<pattern id="d" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#b4d8ee"/><line x1="-72" y1="72" x2="36" y2="-36" stroke="#c4e2f4" stroke-width="9.6" stroke-linecap="square"/><line x1="-36" y1="72" x2="72" y2="-36" stroke="#c4e2f4" stroke-width="9.6" stroke-linecap="square"/><line x1="0" y1="72" x2="108" y2="-36" stroke="#c4e2f4" stroke-width="9.6" stroke-linecap="square"/><line x1="-54" y1="72" x2="54" y2="-36" stroke="#a3cbe4" stroke-width="4.2" stroke-linecap="square"/><line x1="-18" y1="72" x2="90" y2="-36" stroke="#a3cbe4" stroke-width="4.2" stroke-linecap="square"/><line x1="18" y1="72" x2="126" y2="-36" stroke="#a3cbe4" stroke-width="4.2" stroke-linecap="square"/></pattern>
+<radialGradient id="v" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(960 540) scale(2096.6 1179.3)">
+<stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></radialGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#d)"/>
+<rect width="1920" height="1080" fill="#5d7f99" opacity="0.55"/>
+<rect width="1920" height="1080" fill="url(#v)"/>
+</svg>

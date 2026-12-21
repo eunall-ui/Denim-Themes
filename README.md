@@ -59,6 +59,19 @@ GTK part stays `Denim-Beach` etc.). A bold title font (Settings → Window Manag
 high, as high as the header bars; for a lower one, run `assets-src/xfwm4/make-xfwm4.py --height 30` in the
 theme's folder (see the theme's README).
 
+## Wallpapers
+
+`wallpapers/` has a wallpaper for each theme: the denim of its buttons with wide stripes, under a deeper tint and
+a soft vignette. They are SVG files of about 1.5 KB that stay sharp on any screen. The Holiday one looks like
+gift wrap, with thin gold lines between the stripes.
+
+    cp ~/denim-themes/wallpapers/denim-mid.svg ~/.local/share/backgrounds/    # or denim-beach, denim-dark, denim-holiday
+    gsettings set org.gnome.desktop.background picture-uri "file://$HOME/.local/share/backgrounds/denim-mid.svg"
+    gsettings set org.gnome.desktop.background picture-uri-dark "file://$HOME/.local/share/backgrounds/denim-mid.svg"
+
+On Xfce choose the file in Settings → Desktop. `wallpapers/make-wallpapers.py` makes them again from the themes'
+`assets-src/denim.svg` (`--tile` for the stripe width, `--glitter` for a dotted line of gold in the Holiday one).
+
 ## Tested on
 
 GNOME Shell 51 with GTK 3 and GTK 4 on Ubuntu; the Xfwm4 frames with Xfwm4 4.18 and 4.20, with and without its compositor (its shadows are as dark as

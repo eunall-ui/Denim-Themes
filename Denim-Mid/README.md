@@ -58,7 +58,7 @@ instead of editing the images:
     python3 assets-src/xfwm4/make-xfwm4.py --height 30  # a lower title bar (default 36px, as the header bar)
 
 It also writes `../Denim-Mid-xhdpi/xfwm4`, the same frames at twice the size for HiDPI screens (Xfce's window
-scaling 2x), drawn from the `@2` images of `gtk-3.0/assets`. The button icons are drawn in the script (`icon()`); the script is the same in all three themes.
+scaling 2x), drawn from the `@2` images of `gtk-3.0/assets`. The button icons are drawn in the script (`icon()`); the script is the same in all the Denim themes.
 The pieces of the title bar are whole denim tiles wide (6px corners, 30px buttons), because Xfwm4 tiles every
 piece from its own left edge. The title is tiled from the left and the buttons are placed from the right, so
 when a window is not a whole number of tiles wide the pattern breaks where they meet; a faint groove sits on

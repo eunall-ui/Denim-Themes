@@ -1,6 +1,6 @@
 # Denim Themes
 
-Three GTK themes with denim pill buttons, derived from Carbonfibre (Emrah Ünal, 2008), GPL v2 or later, and a limited holiday edition:
+GTK themes with denim pill buttons, derived from Carbonfibre (Emrah Ünal, 2008), GPL v2 or later:
 
 * **[Denim-Beach](Denim-Beach/README.md)** — light: sand, sky turquoise selection, orange accents, ice blue denim buttons with black text.
 * **[Denim-Mid](Denim-Mid/README.md)** — middle: stone grey, turquoise selection, copper accents, classic indigo denim buttons with white text.

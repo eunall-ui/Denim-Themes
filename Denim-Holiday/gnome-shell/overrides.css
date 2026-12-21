@@ -130,6 +130,8 @@
 .calendar-day { color: #2E2214; }
 .calendar-day:hover, .calendar-day:focus { background-color: #E4DEC7; }
 .calendar-day:selected, .calendar-day:selected:hover { background-color: #22671C; color: #FFFFFF; }
+/* GNOME colours the today marker with `.calendar .calendar-day.calendar-today` (the system accent): the same
+   selector here, so the theme's colour wins */
 .calendar-today, .calendar-today:hover, .calendar-today:focus,
 .calendar .calendar-day.calendar-today, .calendar .calendar-day.calendar-today:hover, .calendar .calendar-day.calendar-today:focus,
 .calendar .calendar-day.calendar-today:active, .calendar .calendar-day.calendar-today:focus:hover { background-color: #A3283A; color: #FFFFFF; font-weight: bold; }

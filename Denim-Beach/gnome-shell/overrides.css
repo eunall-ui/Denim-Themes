@@ -131,8 +131,12 @@
 .calendar-day { color: #3A2A16; }
 .calendar-day:hover, .calendar-day:focus { background-color: #E9E6D6; }
 .calendar-day:selected, .calendar-day:selected:hover { background-color: #3AA5D9; color: #0E1A22; }
-.calendar-today, .calendar-today:hover, .calendar-today:focus { background-color: #EE8507; color: #FFFFFF; font-weight: bold; }
-.calendar-today:selected { background-color: #D97505; color: #FFFFFF; }
+/* GNOME colours the today marker with `.calendar .calendar-day.calendar-today` (the system accent): the same
+   selector here, so the theme's colour wins */
+.calendar-today, .calendar-today:hover, .calendar-today:focus,
+.calendar .calendar-day.calendar-today, .calendar .calendar-day.calendar-today:hover, .calendar .calendar-day.calendar-today:focus,
+.calendar .calendar-day.calendar-today:active, .calendar .calendar-day.calendar-today:focus:hover { background-color: #EE8507; color: #FFFFFF; font-weight: bold; }
+.calendar-today:selected, .calendar .calendar-day.calendar-today:selected { background-color: #D97505; color: #FFFFFF; }
 .calendar-weekend, .calendar-other-month { color: rgba(58, 42, 22, 0.55); }
 .calendar-day-with-events { color: #1B6A92; font-weight: bold; }
 .message-list-placeholder, .message .message-body { color: rgba(58, 42, 22, 0.75); }

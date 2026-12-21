@@ -61,16 +61,17 @@ theme's folder (see the theme's README).
 
 ## Wallpapers
 
-`wallpapers/` has a wallpaper for each theme: the denim of its buttons with wider stripes, under a deeper tint and
-a soft vignette. They are SVG files of about 1.5 KB that stay sharp on any screen. The Holiday one looks like
-gift wrap, with thin gold lines between the stripes.
+`wallpapers/` has a wallpaper for each theme: the denim of its buttons with wider stripes, under a deeper tint,
+a fine grain and a soft vignette. They are SVG files of about 2 KB that stay sharp on any screen (the grain is an
+SVG filter, so they take a moment longer to draw: about a second at 1080p, a few seconds at 4K, once per login).
 
     cp ~/denim-themes/wallpapers/denim-mid.svg ~/.local/share/backgrounds/    # or denim-beach, denim-dark, denim-holiday
     gsettings set org.gnome.desktop.background picture-uri "file://$HOME/.local/share/backgrounds/denim-mid.svg"
     gsettings set org.gnome.desktop.background picture-uri-dark "file://$HOME/.local/share/backgrounds/denim-mid.svg"
 
 On Xfce choose the file in Settings → Desktop. `wallpapers/make-wallpapers.py` makes them again from the themes'
-`assets-src/denim.svg` (`--tile` for the stripe width, `--glitter` for a dotted line of gold in the Holiday one).
+`assets-src/denim.svg` (`--tile` for the stripe width, `--grain 0` for no grain, `--gold` for gift-wrap gold lines in
+the Holiday one).
 
 ## Tested on
 

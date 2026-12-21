@@ -61,7 +61,7 @@ theme's folder (see the theme's README).
 
 ## Wallpapers
 
-`wallpapers/` has a wallpaper for each theme: the denim of its buttons with wide stripes, under a deeper tint and
+`wallpapers/` has a wallpaper for each theme: the denim of its buttons with wider stripes, under a deeper tint and
 a soft vignette. They are SVG files of about 1.5 KB that stay sharp on any screen. The Holiday one looks like
 gift wrap, with thin gold lines between the stripes.
 

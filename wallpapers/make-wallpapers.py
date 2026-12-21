@@ -2,15 +2,16 @@
 """Denim wallpapers as small SVG files: the twill of each theme's buttons (assets-src/denim.svg), drawn with
 wider stripes, under a tint of a deeper colour and a soft, wide vignette, as the background of the screenshots.
 
-usage: make-wallpapers.py [--tile 36] [--holiday-tile 54] [--glitter] [--out DIR]
+usage: make-wallpapers.py [--tile 18] [--holiday-tile 27] [--gold-width 1.35] [--glitter] [--out DIR]
 The image is 1920x1080 units and scales to any screen; --tile is the period of the pattern in those units
 (the buttons use 6, the screenshots 12). Denim-Holiday is wider still and looks like gift wrap: thin gold
 lines between the stripes (--glitter adds a dotted line of gold between them)."""
 import argparse, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))   # the folder with the Denim-* themes
-ap = argparse.ArgumentParser(); ap.add_argument("--tile", type=float, default=36); ap.add_argument("--out", default=HERE)
-ap.add_argument("--holiday-tile", type=float, default=54); ap.add_argument("--glitter", action="store_true")
+ap = argparse.ArgumentParser(); ap.add_argument("--tile", type=float, default=18); ap.add_argument("--out", default=HERE)
+ap.add_argument("--holiday-tile", type=float, default=27); ap.add_argument("--glitter", action="store_true")
+ap.add_argument("--gold-width", type=float, default=1.35)   # the gold lines keep this width, whatever the tile
 a = ap.parse_args()
 # tint over the denim (colour, opacity), as in the screenshots
 TINT = {"Beach": ("#5d7f99", 0.55), "Mid": ("#3c4f66", 0.5), "Dark": ("#24272d", 0.45), "Holiday": ("#5a2a2e", 0.45)}
@@ -32,9 +33,9 @@ for name, (tint, k) in TINT.items():
     body = lines(0, float(lw) * s, light) + lines(t / 2, float(dw) * s, dark)
     defs = gold = ""
     if holiday:   # gift wrap: a thin gold line in the plain band between rib and groove, above the tint so it shines
-        g = lines(t / 4 + float(lw) * s / 4, t / 40, "url(#g)")
+        g = lines(t / 4 + float(lw) * s / 4, a.gold_width, "url(#g)")
         if a.glitter:
-            g += lines(3 * t / 4 + float(dw) * s / 4, t / 60, "#f3d98a", ' stroke-dasharray="%g %g" opacity="0.8"' % (t / 80, t / 14))
+            g += lines(3 * t / 4 + float(dw) * s / 4, a.gold_width * 2 / 3, "#f3d98a", ' stroke-dasharray="%g %g" opacity="0.8"' % (t / 80, t / 14))
         defs = GOLD + '<pattern id="o" width="%g" height="%g" patternUnits="userSpaceOnUse">%s</pattern>' % (t, t, g)
         gold = '<rect width="%d" height="%d" fill="url(#o)"/>\n' % (W, H)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">

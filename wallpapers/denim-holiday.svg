@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-<!-- Denim-Holiday wallpaper: the denim of the buttons with 18-unit stripes, gold lines, under 0.45 of #5a2a2e and a vignette (GPL-2.0-or-later) -->
+<!-- Denim-Holiday wallpaper: the denim of the buttons with 18-unit stripes, holiday motifs, under 0.45 of #5a2a2e and a vignette (GPL-2.0-or-later) -->
 <defs>
 <pattern id="d" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#955252"/><line x1="-36" y1="36" x2="18" y2="-18" stroke="#a05d5d" stroke-width="4.8" stroke-linecap="square"/><line x1="-18" y1="36" x2="36" y2="-18" stroke="#a05d5d" stroke-width="4.8" stroke-linecap="square"/><line x1="0" y1="36" x2="54" y2="-18" stroke="#a05d5d" stroke-width="4.8" stroke-linecap="square"/><line x1="-27" y1="36" x2="27" y2="-18" stroke="#904c4c" stroke-width="2.1" stroke-linecap="square"/><line x1="-9" y1="36" x2="45" y2="-18" stroke="#904c4c" stroke-width="2.1" stroke-linecap="square"/><line x1="9" y1="36" x2="63" y2="-18" stroke="#904c4c" stroke-width="2.1" stroke-linecap="square"/></pattern>
 <filter id="n" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
@@ -7,9 +7,78 @@
 <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0 1"/></filter>
 <radialGradient id="v" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(960 540) scale(2096.6 1179.3)">
 <stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></radialGradient>
+<symbol id="tree" viewBox="0 0 40 40" overflow="visible"><path d="M20 3 L29 15 H25 L32 25 H27 L35 35 H5 L13 25 H8 L15 15 H11 Z" fill="#2f6b2a"/><path d="M20 3 L29 15 H25 L32 25 H27 L35 35 H20 Z" fill="#285d24"/><rect x="17.5" y="35" width="5" height="4" fill="#6b4226"/><circle cx="14" cy="27" r="1.6" fill="#e9c46a"/><circle cx="24" cy="19" r="1.6" fill="#f4efdc"/><circle cx="26" cy="30" r="1.6" fill="#c84b55"/></symbol><symbol id="gingerbread" viewBox="0 0 40 40" overflow="visible"><g fill="#c0844a" stroke="#c0844a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="20" cy="9" r="5" stroke="none" /><path d="M20 15 L20 26 M20 18 L10 21 M20 18 L30 21 M20 26 L13 36 M20 26 L27 36" fill="none"/><path d="M15 16 H25 V27 H15 Z"/></g><g fill="#f4efdc"><circle cx="18" cy="8" r="0.9"/><circle cx="22" cy="8" r="0.9"/><circle cx="20" cy="19" r="1.1"/><circle cx="20" cy="23" r="1.1"/></g><path d="M17.8 11 Q20 12.8 22.2 11" stroke="#f4efdc" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M9 20.4 l1.6 1.4 M31 20.4 l-1.6 1.4 M13.6 34 l1.8 0.6 M26.4 34 l-1.8 0.6" stroke="#f4efdc" stroke-width="0.9" stroke-linecap="round"/></symbol><symbol id="star" viewBox="0 0 40 40" overflow="visible"><path d="M20 4 L24.2 14.6 L35.4 15.2 L26.8 22.4 L29.6 33.4 L20 27.2 L10.4 33.4 L13.2 22.4 L4.6 15.2 L15.8 14.6 Z" fill="#d8b75e" stroke="#d8b75e" stroke-width="2" stroke-linejoin="round"/><path d="M20 4 L24.2 14.6 L35.4 15.2 L26.8 22.4 L29.6 33.4 L20 27.2 Z" fill="#c4a14a"/></symbol><symbol id="snowflake" viewBox="0 0 40 40" overflow="visible"><g stroke="#f4efdc" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M20 20 V5 M20 10 l-4 -4 M20 10 l4 -4" transform="rotate(0 20 20)"/><path d="M20 20 V5 M20 10 l-4 -4 M20 10 l4 -4" transform="rotate(60 20 20)"/><path d="M20 20 V5 M20 10 l-4 -4 M20 10 l4 -4" transform="rotate(120 20 20)"/><path d="M20 20 V5 M20 10 l-4 -4 M20 10 l4 -4" transform="rotate(180 20 20)"/><path d="M20 20 V5 M20 10 l-4 -4 M20 10 l4 -4" transform="rotate(240 20 20)"/><path d="M20 20 V5 M20 10 l-4 -4 M20 10 l4 -4" transform="rotate(300 20 20)"/></g></symbol><symbol id="cane" viewBox="0 0 40 40" overflow="visible"><path d="M24 36 V13 a6 6 0 0 0 -12 0" stroke="#f4efdc" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M24 36 V13 a6 6 0 0 0 -12 0" stroke="#c84b55" stroke-width="5" fill="none" stroke-dasharray="3 3.5" stroke-linecap="butt"/></symbol><symbol id="bauble" viewBox="0 0 40 40" overflow="visible"><circle cx="20" cy="23" r="12" fill="#2f6b2a"/><path d="M8.3 20.5 Q20 25 31.7 20.5" stroke="#d8b75e" stroke-width="2" fill="none"/><circle cx="16" cy="19" r="2.5" fill="#fff" opacity="0.35"/><rect x="17" y="8.5" width="6" height="4" rx="1" fill="#d8b75e"/><path d="M20 8.5 V5" stroke="#d8b75e" stroke-width="1.5"/></symbol>
 </defs>
 <rect width="1920" height="1080" fill="url(#d)"/>
 <rect width="1920" height="1080" fill="#5a2a2e" opacity="0.45"/>
+<g opacity="0.55">
+<use href="#snowflake" width="40" height="40" transform="translate(115 118) rotate(-2) scale(1.23) translate(-20 -20)"/>
+<use href="#bauble" width="40" height="40" transform="translate(238 114) rotate(4) scale(1.11) translate(-20 -20)"/>
+<use href="#gingerbread" width="40" height="40" transform="translate(405 74) rotate(11) scale(0.96) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(618 82) rotate(9) scale(1.10) translate(-20 -20)"/>
+<use href="#star" width="40" height="40" transform="translate(795 116) rotate(-17) scale(0.95) translate(-20 -20)"/>
+<use href="#gingerbread" width="40" height="40" transform="translate(968 112) rotate(3) scale(1.05) translate(-20 -20)"/>
+<use href="#star" width="40" height="40" transform="translate(1136 101) rotate(6) scale(1.12) translate(-20 -20)"/>
+<use href="#cane" width="40" height="40" transform="translate(1321 83) rotate(16) scale(1.14) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(1500 75) rotate(-8) scale(1.01) translate(-20 -20)"/>
+<use href="#gingerbread" width="40" height="40" transform="translate(1663 59) rotate(-8) scale(0.96) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(1868 118) rotate(-10) scale(0.92) translate(-20 -20)"/>
+<use href="#gingerbread" width="40" height="40" transform="translate(172 308) rotate(-15) scale(1.08) translate(-20 -20)"/>
+<use href="#star" width="40" height="40" transform="translate(370 252) rotate(-6) scale(0.96) translate(-20 -20)"/>
+<use href="#cane" width="40" height="40" transform="translate(543 240) rotate(-14) scale(1.02) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(695 269) rotate(-11) scale(1.19) translate(-20 -20)"/>
+<use href="#bauble" width="40" height="40" transform="translate(849 288) rotate(5) scale(0.97) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(1039 309) rotate(13) scale(0.92) translate(-20 -20)"/>
+<use href="#bauble" width="40" height="40" transform="translate(1207 300) rotate(-4) scale(1.00) translate(-20 -20)"/>
+<use href="#cane" width="40" height="40" transform="translate(1407 238) rotate(-10) scale(1.32) translate(-20 -20)"/>
+<use href="#star" width="40" height="40" transform="translate(1533 279) rotate(-4) scale(1.25) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(1714 277) rotate(4) scale(1.02) translate(-20 -20)"/>
+<use href="#snowflake" width="40" height="40" transform="translate(1929 240) rotate(12) scale(1.16) translate(-20 -20)"/>
+<use href="#gingerbread" width="40" height="40" transform="translate(115 425) rotate(15) scale(0.98) translate(-20 -20)"/>
+<use href="#bauble" width="40" height="40" transform="translate(243 425) rotate(16) scale(1.22) translate(-20 -20)"/>
+<use href="#gingerbread" width="40" height="40" transform="translate(451 441) rotate(-15) scale(1.11) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(580 413) rotate(-9) scale(1.31) translate(-20 -20)"/>
+<use href="#cane" width="40" height="40" transform="translate(767 476) rotate(-7) scale(1.16) translate(-20 -20)"/>
+<use href="#gingerbread" width="40" height="40" transform="translate(993 488) rotate(-1) scale(0.97) translate(-20 -20)"/>
+<use href="#bauble" width="40" height="40" transform="translate(1143 433) rotate(-11) scale(1.29) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(1276 443) rotate(-16) scale(1.02) translate(-20 -20)"/>
+<use href="#snowflake" width="40" height="40" transform="translate(1474 456) rotate(-5) scale(0.97) translate(-20 -20)"/>
+<use href="#cane" width="40" height="40" transform="translate(1695 462) rotate(3) scale(1.20) translate(-20 -20)"/>
+<use href="#gingerbread" width="40" height="40" transform="translate(1840 484) rotate(-5) scale(1.11) translate(-20 -20)"/>
+<use href="#snowflake" width="40" height="40" transform="translate(210 592) rotate(-1) scale(1.18) translate(-20 -20)"/>
+<use href="#star" width="40" height="40" transform="translate(335 670) rotate(2) scale(0.95) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(554 649) rotate(11) scale(1.20) translate(-20 -20)"/>
+<use href="#snowflake" width="40" height="40" transform="translate(687 645) rotate(13) scale(1.28) translate(-20 -20)"/>
+<use href="#cane" width="40" height="40" transform="translate(907 593) rotate(-17) scale(1.12) translate(-20 -20)"/>
+<use href="#snowflake" width="40" height="40" transform="translate(1038 591) rotate(-15) scale(0.95) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(1260 660) rotate(-4) scale(1.21) translate(-20 -20)"/>
+<use href="#bauble" width="40" height="40" transform="translate(1393 627) rotate(1) scale(1.14) translate(-20 -20)"/>
+<use href="#cane" width="40" height="40" transform="translate(1535 638) rotate(-10) scale(1.11) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(1745 639) rotate(-9) scale(1.29) translate(-20 -20)"/>
+<use href="#gingerbread" width="40" height="40" transform="translate(1910 602) rotate(1) scale(1.17) translate(-20 -20)"/>
+<use href="#snowflake" width="40" height="40" transform="translate(100 805) rotate(-6) scale(1.28) translate(-20 -20)"/>
+<use href="#star" width="40" height="40" transform="translate(239 805) rotate(15) scale(1.24) translate(-20 -20)"/>
+<use href="#gingerbread" width="40" height="40" transform="translate(427 817) rotate(-13) scale(1.05) translate(-20 -20)"/>
+<use href="#cane" width="40" height="40" transform="translate(599 841) rotate(-16) scale(0.94) translate(-20 -20)"/>
+<use href="#star" width="40" height="40" transform="translate(810 779) rotate(15) scale(1.11) translate(-20 -20)"/>
+<use href="#cane" width="40" height="40" transform="translate(951 812) rotate(8) scale(1.19) translate(-20 -20)"/>
+<use href="#bauble" width="40" height="40" transform="translate(1131 776) rotate(13) scale(0.93) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(1323 793) rotate(5) scale(1.06) translate(-20 -20)"/>
+<use href="#bauble" width="40" height="40" transform="translate(1447 781) rotate(-17) scale(1.10) translate(-20 -20)"/>
+<use href="#star" width="40" height="40" transform="translate(1638 782) rotate(5) scale(0.94) translate(-20 -20)"/>
+<use href="#cane" width="40" height="40" transform="translate(1803 813) rotate(-5) scale(1.18) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(189 966) rotate(-12) scale(1.11) translate(-20 -20)"/>
+<use href="#gingerbread" width="40" height="40" transform="translate(369 993) rotate(-10) scale(0.93) translate(-20 -20)"/>
+<use href="#snowflake" width="40" height="40" transform="translate(527 1025) rotate(18) scale(1.12) translate(-20 -20)"/>
+<use href="#gingerbread" width="40" height="40" transform="translate(690 1013) rotate(-15) scale(1.28) translate(-20 -20)"/>
+<use href="#cane" width="40" height="40" transform="translate(844 986) rotate(15) scale(1.17) translate(-20 -20)"/>
+<use href="#snowflake" width="40" height="40" transform="translate(1051 1002) rotate(12) scale(1.12) translate(-20 -20)"/>
+<use href="#star" width="40" height="40" transform="translate(1219 1002) rotate(8) scale(1.00) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(1374 1022) rotate(17) scale(1.31) translate(-20 -20)"/>
+<use href="#bauble" width="40" height="40" transform="translate(1608 1024) rotate(8) scale(1.03) translate(-20 -20)"/>
+<use href="#tree" width="40" height="40" transform="translate(1734 957) rotate(2) scale(1.10) translate(-20 -20)"/>
+<use href="#snowflake" width="40" height="40" transform="translate(1919 953) rotate(-16) scale(1.25) translate(-20 -20)"/>
+</g>
 <rect width="1920" height="1080" filter="url(#n)" opacity="0.35" style="mix-blend-mode:overlay"/>
 <rect width="1920" height="1080" fill="url(#v)"/>
 </svg>

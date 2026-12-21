@@ -1,8 +1,8 @@
 # Denim-Holiday (Denim - Holiday Edition)
 
 A limited holiday edition of Denim-Mid for the end of the year: a warm sand background (#CFC8AC) with dark
-brown text, cranberry denim buttons (#955252) with white text, a pine green selection (#22671C) and cranberry
-accents (#A3283A) on sliders, switches, progress bars and the tab marker. The text of the suggested buttons is a
+brown text, cranberry denim buttons (#955252) with white text, a pine green selection (#22671C) and mulled wine
+accents (#8E3B44) on sliders, switches, progress bars and the tab marker. The text of the suggested buttons is a
 light gold (#FFE2A8).
 
 It is Denim-Mid with other colours: the shapes, the glass and the button artwork are the same, so everything in
@@ -26,7 +26,7 @@ the [Denim-Mid README](../Denim-Mid/README.md) applies here too.
 ## GNOME Shell
 
 A cranberry denim top bar, sand menus (#DDD7C0 / #CFC8AC) with dark text, pine green toggles and selection,
-cranberry sliders and today in the calendar, cranberry denim pill buttons in the dialogs.
+mulled wine sliders and today in the calendar, cranberry denim pill buttons in the dialogs.
 
     ~/.local/share/themes/Denim-Holiday/gnome-shell/install-shell-theme.sh
     # enable the "User Themes" extension (Extensions app), then:

@@ -1285,3 +1285,53 @@ headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
                     linear-gradient(transparent, transparent),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
 }
+
+/* ==========================================================================
+   Linked buttons: one glass for the whole group. Each button had both ends of the pill glass, so the
+   gloss curved down at every joint and a group looked like several pills pushed together. Only the outer
+   ends of the group keep them: an inner side has no padding, so the repeated middle column of the glass
+   (drawn over the content box) runs up to the joint, and the room around the label is a margin of the
+   label instead. Single buttons (:only-child) and vertical groups are not touched.
+   ========================================================================== */
+.linked:not(.vertical) > button:not(:only-child) {
+  padding: 0;
+  min-height: 27px;
+  background-size: 15px 100%, 15px 100%, 1px 100%, auto;
+  background-position: -99px center, -99px center, left center, left top;   /* the ends are out of sight */
+  background-repeat: no-repeat, no-repeat, repeat-x, repeat;
+}
+.linked:not(.vertical) > button:first-child:not(:only-child) { padding-left: 15px; background-position: left center, -99px center, left center, left top; }
+.linked:not(.vertical) > button:last-child:not(:only-child) { padding-right: 15px; background-position: -99px center, right center, left center, left top; }
+/* (widget: the GtkAlignment between a button and its image, which takes no margin itself) */
+.linked:not(.vertical) > button:not(:only-child) > *, .linked:not(.vertical) > button:not(:only-child) > widget > * { margin-left: 15px; margin-right: 15px; }
+.linked:not(.vertical) > button.image-button:not(:only-child) > *, .linked:not(.vertical) > button.image-button:not(:only-child) > widget > * { margin-left: 5px; margin-right: 5px; }
+.linked:not(.vertical) > button:first-child:not(:only-child) > *, .linked:not(.vertical) > button:first-child:not(:only-child) > widget > * { margin-left: 0; }
+.linked:not(.vertical) > button:last-child:not(:only-child) > *, .linked:not(.vertical) > button:last-child:not(:only-child) > widget > * { margin-right: 0; }
+.linked:not(.vertical) > button.image-button:first-child:not(:only-child) > *, .linked:not(.vertical) > button.image-button:first-child:not(:only-child) > widget > * { margin-left: -7px; }
+.linked:not(.vertical) > button.image-button:last-child:not(:only-child) > *, .linked:not(.vertical) > button.image-button:last-child:not(:only-child) > widget > * { margin-right: -7px; }
+/* the keyboard focus ring: inside the button and in the shape of its place in the group. Around the button
+   it was a whole pill lying across the neighbours. */
+.linked:not(.vertical) > button:not(:only-child):focus { outline: 1px solid alpha(@button_fg, 0.85); outline-offset: -4px; -gtk-outline-radius: 2px; }
+.linked:not(.vertical) > button:first-child:not(:only-child):focus { -gtk-outline-radius: 999px 2px 2px 999px; }
+.linked:not(.vertical) > button:last-child:not(:only-child):focus { -gtk-outline-radius: 2px 999px 999px 2px; }
+
+/* ==========================================================================
+   Toolbars: the 2px padding of their buttons is too narrow for the 15px ends of the pill glass, which were
+   drawn over the middle column as lighter patches. Buttons with text get the padding of the pills, with the
+   label reaching into it, so the toolbar grows little.
+   ========================================================================== */
+toolbar button.text-button, .toolbar button.text-button { padding: 0 15px; }
+toolbar button.text-button > *, .toolbar button.text-button > * { margin-left: -9px; margin-right: -9px; }
+/* the page switcher in the toolbar of Cinnamon's settings windows: a denim group, as in a header bar.
+   Flat, its labels ran into each other and only the current page had a (square) button. */
+toolbar stackswitcher > button { margin: 2px 0; }
+toolbar stackswitcher > button:not(:hover):not(:active):not(:checked):not(:disabled) {
+  border-color: #474c55;
+  background-color: @denim_color;
+  background-image: -gtk-scaled(url("assets/button-normal-pill-l.png"), url("assets/button-normal-pill-l@2.png")),
+                    -gtk-scaled(url("assets/button-normal-pill-r.png"), url("assets/button-normal-pill-r@2.png")),
+                    -gtk-scaled(url("assets/button-normal-pill-m.png"), url("assets/button-normal-pill-m@2.png")),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42);
+  color: @button_fg;
+}

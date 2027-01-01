@@ -52,7 +52,7 @@ def faded(pic):
 
 # the "~" glass of the buttons, for each state: its opacity at the middle of the wave, where it is brightest, and at
 # the top and side edges. The same numbers are in gtk.css: @button_glass* and @button_glass_edge*.
-BUTTON_GLASS = {"normal": (0.15, 0.1), "prelight": (0.28, 0.15), "pressed": (0.112, 0.075), "insensitive": (0.09, 0.06)}
+BUTTON_GLASS = {"normal": (0.15, 0.1), "prelight": (0.2, 0.15), "pressed": (0.112, 0.075), "insensitive": (0.09, 0.06)}
 
 
 def wave(w, h, path, mid, st, k, cx=None, rx=None):

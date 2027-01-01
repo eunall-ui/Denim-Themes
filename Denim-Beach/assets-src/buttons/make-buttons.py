@@ -42,7 +42,7 @@ FULL_PILL = {"normal", "pressed", "prelight", "insensitive"}
 
 # the "~" glass of the buttons, for each state: its opacity at the middle of the wave, where it is brightest, and at
 # the top and side edges. The same numbers are in gtk.css: @button_glass* and @button_glass_edge*.
-BUTTON_GLASS = {"normal": (0.66, 0.22), "prelight": (0.93, 0.42), "pressed": (0.495, 0.165), "insensitive": (0.396, 0.132)}
+BUTTON_GLASS = {"normal": (0.66, 0.22), "prelight": (0.78, 0.42), "pressed": (0.495, 0.165), "insensitive": (0.396, 0.132)}
 
 
 def wave(w, h, path, mid, st, k, cx=None, rx=None):

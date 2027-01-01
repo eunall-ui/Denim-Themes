@@ -25,7 +25,7 @@
 @define-color button_rim alpha(black, 0.12);
 @define-color button_edge_hover #353f45;
 @define-color button_light_hover alpha(white, 1);
-@define-color button_centre_hover alpha(white, 0.34);
+@define-color button_centre_hover alpha(white, 0.2);
 @define-color button_rim_hover alpha(black, 0.05);
 @define-color button_edge_pressed #21272a;
 @define-color button_light_pressed alpha(white, 0.255);
@@ -39,7 +39,7 @@
    (_edge): as BUTTON_GLASS in make-buttons.py */
 @define-color button_glass alpha(white, 0.66);
 @define-color button_glass_edge alpha(white, 0.22);
-@define-color button_glass_hover alpha(white, 0.93);
+@define-color button_glass_hover alpha(white, 0.78);
 @define-color button_glass_edge_hover alpha(white, 0.42);
 @define-color button_glass_pressed alpha(white, 0.495);
 @define-color button_glass_edge_pressed alpha(white, 0.165);

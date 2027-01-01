@@ -19,7 +19,7 @@
 @define-color accent_fg #F2B98A;   /* text of .suggested-action buttons: light copper */
 @define-color denim_color #1E2B45;
 /* the buttons: a dark edge all round, a light line just inside its top, and the denim a little lighter in the
-   middle (_centre), just above half the height, and darker towards the edge (_rim) */
+   middle (_centre), just below half the height, and darker towards the edge (_rim) */
 @define-color button_edge #030508;
 @define-color button_light alpha(white, 0.43);
 @define-color button_centre alpha(white, 0.12);
@@ -777,7 +777,7 @@ button {
   background-image: -gtk-scaled(url("assets/button-normal-glass-l.png"), url("assets/button-normal-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-normal-glass-r.png"), url("assets/button-normal-glass-r@2.png")),
                     radial-gradient(ellipse farthest-side at center bottom, @button_glass, @button_glass_edge),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre, @button_rim),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre, @button_rim),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge, @button_edge);
   box-shadow: 0 -1px 0 alpha(black, 0.6), 0 1px 1px alpha(white, 0.42), inset 0 1px @button_light;
@@ -798,7 +798,7 @@ button:hover {
   background-image: -gtk-scaled(url("assets/button-prelight-glass-l.png"), url("assets/button-prelight-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-prelight-glass-r.png"), url("assets/button-prelight-glass-r@2.png")),
                     radial-gradient(ellipse farthest-side at center bottom, @button_glass_hover, @button_glass_edge_hover),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_hover, @button_rim_hover),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
   box-shadow: 0 -1px 0 alpha(black, 0.6), 0 1px 1px alpha(white, 0.42), inset 0 1px @button_light_hover;
@@ -809,7 +809,7 @@ button:active, button:checked, button:hover:active, button:hover:checked {
   background-image: -gtk-scaled(url("assets/button-pressed-glass-l.png"), url("assets/button-pressed-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-pressed-glass-r.png"), url("assets/button-pressed-glass-r@2.png")),
                     radial-gradient(ellipse farthest-side at center bottom, @button_glass_pressed, @button_glass_edge_pressed),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_pressed, @button_rim_pressed),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
   box-shadow: 0 -1px 0 alpha(black, 0.6), 0 1px 1px alpha(white, 0.42), inset 0 1px @button_light_pressed;
@@ -820,7 +820,7 @@ button:disabled, button:disabled:checked {
   background-image: -gtk-scaled(url("assets/button-insensitive-glass-l.png"), url("assets/button-insensitive-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-insensitive-glass-r.png"), url("assets/button-insensitive-glass-r@2.png")),
                     radial-gradient(ellipse farthest-side at center bottom, @button_glass_ins, @button_glass_edge_ins),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_ins, @button_rim_ins),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_ins, @button_rim_ins),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png")),
                     linear-gradient(@button_edge_ins, @button_edge_ins);
   box-shadow: 0 -1px 0 alpha(black, 0.6), 0 1px 1px alpha(white, 0.42), inset 0 1px @button_light_ins;
@@ -839,7 +839,7 @@ button.flat:hover, toolbar button:hover, .toolbar button:hover, notebook > heade
   background-image: -gtk-scaled(url("assets/button-prelight-glass-l.png"), url("assets/button-prelight-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-prelight-glass-r.png"), url("assets/button-prelight-glass-r@2.png")),
                     radial-gradient(ellipse farthest-side at center bottom, @button_glass_hover, @button_glass_edge_hover),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_hover, @button_rim_hover),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
   box-shadow: inset 0 1px @button_light_hover;
@@ -851,7 +851,7 @@ button.flat:active, toolbar button:active, .toolbar button:active, notebook > he
   background-image: -gtk-scaled(url("assets/button-pressed-glass-l.png"), url("assets/button-pressed-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-pressed-glass-r.png"), url("assets/button-pressed-glass-r@2.png")),
                     radial-gradient(ellipse farthest-side at center bottom, @button_glass_pressed, @button_glass_edge_pressed),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_pressed, @button_rim_pressed),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
   box-shadow: inset 0 1px @button_light_pressed;
@@ -893,7 +893,7 @@ headerbar button.titlebutton:hover, windowcontrols > button:hover {
   background-image: -gtk-scaled(url("assets/button-prelight-glass-l.png"), url("assets/button-prelight-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-prelight-glass-r.png"), url("assets/button-prelight-glass-r@2.png")),
                     radial-gradient(ellipse farthest-side at center bottom, @button_glass_hover, @button_glass_edge_hover),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_hover, @button_rim_hover),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
 }
@@ -941,7 +941,7 @@ combobox entry + button:checked, combobox entry + button:disabled,
   background-repeat: no-repeat, no-repeat, repeat, no-repeat;
   border-color: transparent;
   background-image: -gtk-scaled(url("assets/button-normal-glass-full.png"), url("assets/button-normal-glass-full@2.png")),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre, @button_rim),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre, @button_rim),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge, @button_edge);
 }
@@ -954,46 +954,46 @@ combobox entry + button:checked, combobox entry + button:disabled,
 .linked.vertical > button:hover {
   border-color: transparent;
   background-image: -gtk-scaled(url("assets/button-prelight-glass-full.png"), url("assets/button-prelight-glass-full@2.png")),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_hover, @button_rim_hover),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
 }
 .linked.vertical > button:active, .linked.vertical > button:checked {
   border-color: transparent;
   background-image: -gtk-scaled(url("assets/button-pressed-glass-full.png"), url("assets/button-pressed-glass-full@2.png")),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_pressed, @button_rim_pressed),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
 }
 .linked.vertical > button:disabled {
   border-color: transparent;
   background-image: -gtk-scaled(url("assets/button-insensitive-glass-full.png"), url("assets/button-insensitive-glass-full@2.png")),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_ins, @button_rim_ins),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_ins, @button_rim_ins),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png")),
                     linear-gradient(@button_edge_ins, @button_edge_ins);
 }
 /* no light edge at the joint */
 .linked.vertical > button:not(:first-child) {
   background-image: -gtk-scaled(url("assets/button-normal-glass-full.png"), url("assets/button-normal-glass-full@2.png")),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre, @button_rim),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre, @button_rim),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge, @button_edge);
 }
 .linked.vertical > button:not(:first-child):hover {
   background-image: -gtk-scaled(url("assets/button-prelight-glass-full.png"), url("assets/button-prelight-glass-full@2.png")),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_hover, @button_rim_hover),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
 }
 .linked.vertical > button:not(:first-child):active, .linked.vertical > button:not(:first-child):checked {
   background-image: -gtk-scaled(url("assets/button-pressed-glass-full.png"), url("assets/button-pressed-glass-full@2.png")),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_pressed, @button_rim_pressed),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
 }
 .linked.vertical > button:not(:first-child):disabled {
   background-image: -gtk-scaled(url("assets/button-insensitive-glass-full.png"), url("assets/button-insensitive-glass-full@2.png")),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_ins, @button_rim_ins),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_ins, @button_rim_ins),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png")),
                     linear-gradient(@button_edge_ins, @button_edge_ins);
 }
@@ -1062,7 +1062,7 @@ switch slider {
 switch slider {
   border-image: none;
   background-image: -gtk-scaled(url("assets/switch-normal-glass.png"), url("assets/switch-normal-glass@2.png")),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre, @button_rim),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre, @button_rim),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge, @button_edge);
   box-shadow: inset 0 1px @button_light;
@@ -1070,7 +1070,7 @@ switch slider {
 switch:hover slider {
   border-image: none;
   background-image: -gtk-scaled(url("assets/switch-prelight-glass.png"), url("assets/switch-prelight-glass@2.png")),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_hover, @button_rim_hover),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
   box-shadow: inset 0 1px @button_light_hover;
@@ -1078,7 +1078,7 @@ switch:hover slider {
 switch slider:active {
   border-image: none;
   background-image: -gtk-scaled(url("assets/switch-pressed-glass.png"), url("assets/switch-pressed-glass@2.png")),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_pressed, @button_rim_pressed),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
   box-shadow: inset 0 1px @button_light_pressed;
@@ -1086,7 +1086,7 @@ switch slider:active {
 switch:disabled slider {
   border-image: none;
   background-image: -gtk-scaled(url("assets/switch-insensitive-glass.png"), url("assets/switch-insensitive-glass@2.png")),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_ins, @button_rim_ins),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_ins, @button_rim_ins),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png")),
                     linear-gradient(@button_edge_ins, @button_edge_ins);
   box-shadow: inset 0 1px @button_light_ins;
@@ -1257,7 +1257,7 @@ scrollbar.horizontal slider {
   background-image: -gtk-scaled(url("assets/slider-normal-glass-l.png"), url("assets/slider-normal-glass-l@2.png")),
                     -gtk-scaled(url("assets/slider-normal-glass-r.png"), url("assets/slider-normal-glass-r@2.png")),
                     radial-gradient(ellipse farthest-side at center bottom, @button_glass, @button_glass_edge),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre, @button_rim),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre, @button_rim),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge, @button_edge);
   box-shadow: inset 0 1px @button_light;
@@ -1266,7 +1266,7 @@ scrollbar.horizontal slider:hover {
   background-image: -gtk-scaled(url("assets/slider-prelight-glass-l.png"), url("assets/slider-prelight-glass-l@2.png")),
                     -gtk-scaled(url("assets/slider-prelight-glass-r.png"), url("assets/slider-prelight-glass-r@2.png")),
                     radial-gradient(ellipse farthest-side at center bottom, @button_glass_hover, @button_glass_edge_hover),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_hover, @button_rim_hover),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
   box-shadow: inset 0 1px @button_light_hover;
@@ -1275,7 +1275,7 @@ scrollbar.horizontal slider:active {
   background-image: -gtk-scaled(url("assets/slider-pressed-glass-l.png"), url("assets/slider-pressed-glass-l@2.png")),
                     -gtk-scaled(url("assets/slider-pressed-glass-r.png"), url("assets/slider-pressed-glass-r@2.png")),
                     radial-gradient(ellipse farthest-side at center bottom, @button_glass_pressed, @button_glass_edge_pressed),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_pressed, @button_rim_pressed),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
   box-shadow: inset 0 1px @button_light_pressed;
@@ -1284,7 +1284,7 @@ scrollbar.horizontal slider:disabled {
   background-image: -gtk-scaled(url("assets/slider-insensitive-glass-l.png"), url("assets/slider-insensitive-glass-l@2.png")),
                     -gtk-scaled(url("assets/slider-insensitive-glass-r.png"), url("assets/slider-insensitive-glass-r@2.png")),
                     radial-gradient(ellipse farthest-side at center bottom, @button_glass_ins, @button_glass_edge_ins),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_ins, @button_rim_ins),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_ins, @button_rim_ins),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png")),
                     linear-gradient(@button_edge_ins, @button_edge_ins);
   box-shadow: inset 0 1px @button_light_ins;
@@ -1293,7 +1293,7 @@ scrollbar.vertical slider {
   background-image: -gtk-scaled(url("assets/slider-normal-glass-t.png"), url("assets/slider-normal-glass-t@2.png")),
                     -gtk-scaled(url("assets/slider-normal-glass-b.png"), url("assets/slider-normal-glass-b@2.png")),
                     radial-gradient(ellipse farthest-side at right center, @button_glass, @button_glass_edge),
-                    radial-gradient(ellipse farthest-side at 38.2% 50%, @button_centre, @button_rim),
+                    radial-gradient(ellipse farthest-side at 61.8% 50%, @button_centre, @button_rim),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge, @button_edge);
   box-shadow: inset 1px 0 @button_light;
@@ -1302,7 +1302,7 @@ scrollbar.vertical slider:hover {
   background-image: -gtk-scaled(url("assets/slider-prelight-glass-t.png"), url("assets/slider-prelight-glass-t@2.png")),
                     -gtk-scaled(url("assets/slider-prelight-glass-b.png"), url("assets/slider-prelight-glass-b@2.png")),
                     radial-gradient(ellipse farthest-side at right center, @button_glass_hover, @button_glass_edge_hover),
-                    radial-gradient(ellipse farthest-side at 38.2% 50%, @button_centre_hover, @button_rim_hover),
+                    radial-gradient(ellipse farthest-side at 61.8% 50%, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
   box-shadow: inset 1px 0 @button_light_hover;
@@ -1311,7 +1311,7 @@ scrollbar.vertical slider:active {
   background-image: -gtk-scaled(url("assets/slider-pressed-glass-t.png"), url("assets/slider-pressed-glass-t@2.png")),
                     -gtk-scaled(url("assets/slider-pressed-glass-b.png"), url("assets/slider-pressed-glass-b@2.png")),
                     radial-gradient(ellipse farthest-side at right center, @button_glass_pressed, @button_glass_edge_pressed),
-                    radial-gradient(ellipse farthest-side at 38.2% 50%, @button_centre_pressed, @button_rim_pressed),
+                    radial-gradient(ellipse farthest-side at 61.8% 50%, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
   box-shadow: inset 1px 0 @button_light_pressed;
@@ -1320,7 +1320,7 @@ scrollbar.vertical slider:disabled {
   background-image: -gtk-scaled(url("assets/slider-insensitive-glass-t.png"), url("assets/slider-insensitive-glass-t@2.png")),
                     -gtk-scaled(url("assets/slider-insensitive-glass-b.png"), url("assets/slider-insensitive-glass-b@2.png")),
                     radial-gradient(ellipse farthest-side at right center, @button_glass_ins, @button_glass_edge_ins),
-                    radial-gradient(ellipse farthest-side at 38.2% 50%, @button_centre_ins, @button_rim_ins),
+                    radial-gradient(ellipse farthest-side at 61.8% 50%, @button_centre_ins, @button_rim_ins),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png")),
                     linear-gradient(@button_edge_ins, @button_edge_ins);
   box-shadow: inset 1px 0 @button_light_ins;
@@ -1414,7 +1414,7 @@ headerbar button.titlebutton:hover, windowcontrols > button:hover {
   border-color: transparent;
   background-image: radial-gradient(ellipse farthest-side at center bottom, @button_glass_hover, @button_glass_edge_hover),
                     linear-gradient(alpha(white, 0.18), alpha(white, 0.18)),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_hover, @button_rim_hover),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
 }
@@ -1422,7 +1422,7 @@ headerbar button.titlebutton:active, windowcontrols > button:active {
   border-color: transparent;
   background-image: radial-gradient(ellipse farthest-side at center bottom, @button_glass_pressed, @button_glass_edge_pressed),
                     linear-gradient(transparent, transparent),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_pressed, @button_rim_pressed),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
 }
@@ -1477,7 +1477,7 @@ headerbar box.end > menubutton > button.toggle:not(.text-button):hover {
   border-color: transparent;
   background-image: radial-gradient(ellipse farthest-side at center bottom, @button_glass_hover, @button_glass_edge_hover),
                     linear-gradient(alpha(white, 0.18), alpha(white, 0.18)),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_hover, @button_rim_hover),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
 }
@@ -1494,7 +1494,7 @@ headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
   border-color: transparent;
   background-image: radial-gradient(ellipse farthest-side at center bottom, @button_glass_pressed, @button_glass_edge_pressed),
                     linear-gradient(transparent, transparent),
-                    radial-gradient(ellipse farthest-side at 50% 38.2%, @button_centre_pressed, @button_rim_pressed),
+                    radial-gradient(ellipse farthest-side at 50% 61.8%, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
 }

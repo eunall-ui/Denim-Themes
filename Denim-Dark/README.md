@@ -66,7 +66,8 @@ Choose the frames in Settings → Window Manager, or `xfconf-query -c xfwm4 -p /
 ## Cinnamon
 
 `cinnamon/` (the stylesheet and its images) is made by `assets-src/cinnamon/make-cinnamon.py` from the colours of
-`gtk-3.0/gtk.css` and the denim of `gtk-3.0/assets`. After a change of colours or denim, run it again instead of
+`gtk-3.0/gtk.css`, the denim of `gtk-3.0/assets` and the menu and top bar colours of `gnome-shell/overrides.css`; the
+script is the same in all the Denim themes. After a change of colours or denim, run it again instead of
 editing the results:
 
     python3 assets-src/cinnamon/make-cinnamon.py        # needs Pillow and sassc

@@ -1,0 +1,5 @@
+The SCSS of Cinnamon's own theme, unchanged: data/theme/cinnamon-sass of
+https://github.com/linuxmint/cinnamon, version 6.8.7 (December 2026), GPL-2.0-or-later.
+It gives every element of Cinnamon its shape and size; the colours come from ../../../gtk-3.0/gtk.css
+(make-cinnamon.py writes them as _colors.scss) and the denim look from ../denim.scss.
+To follow a newer Cinnamon, copy its files over these and run ../make-cinnamon.py again.

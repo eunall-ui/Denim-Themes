@@ -4,7 +4,8 @@
   python3 make-cinnamon.py          (needs Pillow and sassc)
 
 The colours are the @define-color lines at the top of ../../gtk-3.0/gtk.css and the denim is
-gtk-3.0/assets/denim.png, so run it again after a change there instead of editing the results.
+gtk-3.0/assets/denim.png; the background of the menus and the denim of the panel are those of ../../gnome-shell.
+So run it again after a change there instead of editing the results.
   upstream/       Cinnamon's own stylesheet (shapes and sizes of everything), unchanged
   _legacy.scss    names of older Cinnamon versions
   _denim.scss     the look of this theme
@@ -53,12 +54,26 @@ def shade(h, f):                  # as GTK: lightness and saturation times the f
 
 
 g = GTK.__getitem__
-bg, fg = g("base_color"), g("fg_color")          # menus and dialogs, as in gnome-shell/overrides.css
+with open(os.path.join(THEME, "gnome-shell", "overrides.css"), encoding="utf-8") as f:
+    SHELL = f.read()
+
+
+def shell_bg(selector):           # a background colour of gnome-shell/overrides.css
+    return re.search(r"^%s[^{}]*\{[^}]*?background-color: (#[0-9A-Fa-f]{6})" % re.escape(selector), SHELL, re.M).group(1)
+
+
+bg, fg = shell_bg(".popup-menu-content"), g("fg_color")          # menus and dialogs
+LIGHT = sum(rgb(bg)) > sum(rgb(fg))
 denim, accent = g("denim_color"), g("accent_color")
+# the panel: the denim of the buttons, or that of the GNOME top bar if that is another one (Denim-Beach)
+panel = shell_bg("#panel")
 error = g("destructive_color")
+DARK_TEXT = sum(rgb(g("button_fg"))) < 384                       # on the buttons
 check = GTK.get("check_color", g("selected_bg_color"))
-knob = mix(bg, fg, 0.55)
-trough = mix(bg, "#000000", 0.35)
+knob = mix(bg, "#ffffff", 0.7) if LIGHT else mix(bg, fg, 0.55)    # of the switches
+trough = mix(bg, fg, 0.25) if LIGHT else mix(bg, "#000000", 0.35)
+# the edge of a focused button takes the focus colour, unless gtk.css keeps it dark (Denim-Mid)
+FOCUS_EDGE = re.search(r"^button:not\(\.flat\):not\(\.link\):focus \{[^}]*border-color: @focus_color", GTK_CSS, re.M)
 # the lines above and below the buttons: the box-shadow of "button" in gtk.css
 SLOT = re.search(r"box-shadow: 0 -1px 0 alpha\(black, ([\d.]+)\), 0 1px 1px alpha\(white, ([\d.]+)\), inset 0 1px @button_light;", GTK_CSS).groups()
 COLORS = {
@@ -70,22 +85,26 @@ COLORS = {
     "large_icon_color": mix(bg, fg, 0.4), "light_text_color": mix(bg, fg, 0.7),
     "light_bg_color": mix(bg, fg, 0.08), "light_base_color": mix(bg, fg, 0.13),
     "lighter_bg_color": mix(bg, fg, 0.13), "lightest_bg_color": mix(bg, fg, 0.22),
-    "link_color": g("link_color"), "borders_color": mix(bg, fg, 0.22), "shadow_color": "rgba(0, 0, 0, 0.5)",
+    "link_color": g("link_color"), "borders_color": mix(bg, fg, 0.22), "shadow_color": "rgba(0, 0, 0, %s)" % (0.25 if LIGHT else 0.5),
     "insensitive_fg_color": mix(bg, fg, 0.45),
     # names of _denim.scss and _legacy.scss
-    "denim": denim, "focus_glow": paint("focus_glow")[0], "slot_light": "rgba(255, 255, 255, %s)" % SLOT[1],
+    "denim": denim, "panel_denim": panel, "panel_image": "denim" if panel == denim else "denim-panel", "panel_fg": "#ffffff",
+    "button_shadow": "rgba(255, 255, 255, 0.45)" if DARK_TEXT else "rgba(0, 0, 0, 0.35)",
+    "focus_glow": paint("focus_glow")[0], "slot_light": "rgba(255, 255, 255, %s)" % SLOT[1],
     "button_fg": g("button_fg"), "accent": accent, "accent_light": shade(accent, 1.45), "accent_fg": g("accent_fg"),
-    "destructive_fg": GTK.get("destructive_fg", mix(error, "#ffffff", 0.3)), "focus": g("focus_color"),
+    "destructive_fg": GTK.get("destructive_fg", error if DARK_TEXT else mix(error, "#ffffff", 0.3)), "focus": g("focus_color"),
     "selected_bg": g("selected_bg_color"), "selected_fg": g("selected_fg_color"),
-    "text_color": g("text_color"), "entry_bg": mix(bg, "#000000", 0.2),
+    "text_color": g("text_color"), "entry_bg": g("base_color") if LIGHT else mix(bg, "#000000", 0.2),
     "hover_bg": mix(bg, fg, 0.13), "pressed_bg": mix(bg, fg, 0.22),
-    "tooltip_bg": g("tooltip_bg_color"), "tooltip_fg": g("tooltip_fg_color"), "knob": knob, "trough": trough,
+    "tooltip_bg": g("tooltip_bg_color"), "tooltip_fg": g("tooltip_fg_color"), "trough": trough,
+    "slider_knob": g("selected_bg_color") if LIGHT else knob, "scroll_knob": mix(bg, fg, 0.5) if LIGHT else knob,
 }
 
 # ---- images -------------------------------------------------------------------------------------------
 # the denim as one wide image (whole tiles): St then repeats it less often
-for name in ("denim", "denim-pressed", "denim-insensitive"):
-    tile = Image.open(os.path.join(GTK3, "assets", name + ".png")).convert("RGB")
+for name in ("denim", "denim-pressed", "denim-insensitive") + (("denim-panel",) if panel != denim else ()):
+    source = os.path.join(THEME, "gnome-shell") if name == "denim-panel" else GTK3
+    tile = Image.open(os.path.join(source, "assets", name + ".png")).convert("RGB")
     w, h = (-(-1000 // tile.width) * tile.width, -(-120 // tile.height) * tile.height)
     cloth = Image.new("RGB", (w, h))
     for y in range(0, h, tile.height):
@@ -127,7 +146,9 @@ def button_svg(w, h, state, focused=False, fill="", around=False):
         paint(n + state) for n in ("button_edge", "button_light", "button_centre", "button_rim", "button_glass", "button_glass_edge"))
     above = mix(bg, "#000000", float(SLOT[0]))
     if focused:
-        edge, above = paint("focus_color"), paint("focus_color")[0]
+        above = paint("focus_color" if FOCUS_EDGE else "focus_glow")[0]
+        if FOCUS_EDGE:
+            edge = paint("focus_color")
     iw, ih = w - 2, h - 2         # inside the edge, from (1, 2)
     y, r = ih * 10 / 27, ih / 2   # the height of the level part of the wave, as wave() in make-buttons.py
     u, v = (15 if w > h else iw / 2) / 15, ih / 27

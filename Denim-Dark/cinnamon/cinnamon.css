@@ -1861,7 +1861,7 @@ StScrollBar StButton#hhandle {
   background-color: #1E2B45;
   background-image: url("assets/denim.png");
   background-repeat: repeat;
-  color: #FFFFFF; }
+  color: #ffffff; }
 
 .panel-top {
   border-bottom: 1px solid #1a1b1d;
@@ -1880,16 +1880,16 @@ StScrollBar StButton#hhandle {
   box-shadow: none; }
 
 .applet-box {
-  color: #FFFFFF; }
+  color: #ffffff; }
   .applet-box:hover {
     background-color: rgba(255, 255, 255, 0.18);
-    color: #FFFFFF; }
+    color: #ffffff; }
   .applet-box:checked {
     background-color: rgba(255, 255, 255, 0.28);
-    color: #FFFFFF; }
+    color: #ffffff; }
 
 .applet-label, .applet-icon, .system-status-icon {
-  color: #FFFFFF; }
+  color: #ffffff; }
 
 .applet-separator-line, .applet-separator-line-vertical {
   background: rgba(255, 255, 255, 0.3); }
@@ -1905,7 +1905,7 @@ StScrollBar StButton#hhandle {
   background-color: rgba(255, 255, 255, 0.18); }
 
 .grouped-window-list-item-box, .window-list-item-box {
-  color: #FFFFFF;
+  color: #ffffff;
   border-color: transparent; }
   .grouped-window-list-item-box:hover, .window-list-item-box:hover {
     background-color: rgba(255, 255, 255, 0.18); }
@@ -1936,13 +1936,13 @@ StScrollBar StButton#hhandle {
   color: #FFFFFF; }
 
 .grouped-window-list-scrollbox-button {
-  color: #FFFFFF; }
+  color: #ffffff; }
   .grouped-window-list-scrollbox-button:hover {
     background-color: rgba(255, 255, 255, 0.18);
-    color: #FFFFFF; }
+    color: #ffffff; }
   .grouped-window-list-scrollbox-button:active {
     background-color: rgba(255, 255, 255, 0.28);
-    color: #FFFFFF; }
+    color: #ffffff; }
 
 .workspace-button {
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -1950,7 +1950,7 @@ StScrollBar StButton#hhandle {
   color: rgba(255, 255, 255, 0.75); }
   .workspace-button:hover {
     background-color: rgba(255, 255, 255, 0.18);
-    color: #FFFFFF; }
+    color: #ffffff; }
   .workspace-button:shaded {
     background-color: rgba(0, 0, 0, 0.25); }
   .workspace-button:outlined, .workspace-button:outlined:hover {
@@ -1976,6 +1976,12 @@ StScrollBar StButton#hhandle {
 
 .popup-sub-menu {
   background-color: #474641; }
+
+.popup-menu-item .applet-label, .popup-menu-item .system-status-icon {
+  color: #EBE9DC; }
+
+.popup-menu-item:active .applet-label, .popup-menu-item:active .system-status-icon {
+  color: #FFFFFF; }
 
 .appmenu-application-button-selected, .appmenu-category-button-selected,
 .menu-application-button-selected, .menu-category-button-selected {

@@ -6,11 +6,11 @@ $rim: #1a1b1d;                                   // the dark rim of the GTK butt
 $glass: rgba(255, 255, 255, 0.18);               // hover on the denim of the panel
 $glass_strong: rgba(255, 255, 255, 0.28);
 
-@mixin denim($image: "denim", $fallback: $denim) {
+@mixin denim($image, $fallback, $fg) {
   background-color: $fallback;
   background-image: url("#{$image}.png");
   background-repeat: repeat;
-  color: $button_fg;
+  color: $fg;
 }
 
 @mixin selected {
@@ -36,7 +36,7 @@ $glass_strong: rgba(255, 255, 255, 0.28);
   background-color: $denim;
   border-radius: 999px;
   color: $fg;
-  text-shadow: 0 1px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px $button_shadow;
   @if $shape == "pill" { min-height: 37px; padding: 0 22px; box-shadow: none; }
   @else { box-shadow: 0 1px 1px $slot_light; }
 
@@ -54,7 +54,7 @@ $glass_strong: rgba(255, 255, 255, 0.28);
 
 // ---- panel: raw denim ------------------------------------------------------------------------------
 
-.panel-top, .panel-bottom, .panel-left, .panel-right { @include denim; }
+.panel-top, .panel-bottom, .panel-left, .panel-right { @include denim($panel_image, $panel_denim, $panel_fg); }
 // the dark seam between the panel and the desktop, with the light line of the glass next to it
 .panel-top { border-bottom: 1px solid $rim; box-shadow: none; }
 .panel-bottom { border-top: 1px solid $rim; box-shadow: none; }
@@ -62,20 +62,20 @@ $glass_strong: rgba(255, 255, 255, 0.28);
 .panel-right { border-left: 1px solid $rim; box-shadow: none; }
 
 .applet-box {
-  color: $button_fg;
-  &:hover { background-color: $glass; color: $button_fg; }
-  &:checked { background-color: $glass_strong; color: $button_fg; }
+  color: $panel_fg;
+  &:hover { background-color: $glass; color: $panel_fg; }
+  &:checked { background-color: $glass_strong; color: $panel_fg; }
 }
-.applet-label, .applet-icon, .system-status-icon { color: $button_fg; }
-.applet-separator-line, .applet-separator-line-vertical { background: transparentize($button_fg, 0.7); }
-.applet-cornerbar { background-color: $glass; border: 1px solid transparentize($button_fg, 0.7); }
+.applet-label, .applet-icon, .system-status-icon { color: $panel_fg; }
+.applet-separator-line, .applet-separator-line-vertical { background: transparentize($panel_fg, 0.7); }
+.applet-cornerbar { background-color: $glass; border: 1px solid transparentize($panel_fg, 0.7); }
 .applet-cornerbar-box:hover > .applet-cornerbar { background-color: $glass_strong; }
 
 .panel-launchers .launcher:hover { background-color: $glass; }
 
 // open windows: a copper line, as the running dots of the dock; the focused one is lit as well
 .grouped-window-list-item-box, .window-list-item-box {
-  color: $button_fg;
+  color: $panel_fg;
   border-color: transparent;
 
   &:hover { background-color: $glass; }
@@ -89,22 +89,22 @@ $glass_strong: rgba(255, 255, 255, 0.28);
 .grouped-window-list-notifications-badge { background-color: $error_color; color: white; }
 .grouped-window-list-thumbnail-menu .item-box:selected { @include selected; }
 .grouped-window-list-scrollbox-button {
-  color: $button_fg;
-  &:hover { background-color: $glass; color: $button_fg; }
-  &:active { background-color: $glass_strong; color: $button_fg; }
+  color: $panel_fg;
+  &:hover { background-color: $glass; color: $panel_fg; }
+  &:active { background-color: $glass_strong; color: $panel_fg; }
 }
 
 .workspace-button {
-  border: 1px solid transparentize($button_fg, 0.75);
+  border: 1px solid transparentize($panel_fg, 0.75);
   background-color: transparent;
-  color: transparentize($button_fg, 0.25);
+  color: transparentize($panel_fg, 0.25);
 
-  &:hover { background-color: $glass; color: $button_fg; }
+  &:hover { background-color: $glass; color: $panel_fg; }
   &:shaded { background-color: rgba(0, 0, 0, 0.25); }
   &:outlined, &:outlined:hover { background-color: $accent; border-color: $rim; color: white; }
 }
 .workspace-graph .workspace {
-  border: 1px solid transparentize($button_fg, 0.7);
+  border: 1px solid transparentize($panel_fg, 0.7);
   background-color: rgba(0, 0, 0, 0.25);
   &:active { border-color: $accent_light; }
 }
@@ -117,6 +117,9 @@ $glass_strong: rgba(255, 255, 255, 0.28);
 // Cinnamon marks the pointed item :active
 .popup-menu-item:active, .popup-sub-menu .popup-menu-item:active, .popup-combobox-item:active { @include selected; }
 .popup-sub-menu { background-color: $base_color; }
+// the short names in the menu of the keyboard applet have the class of the labels on the panel
+.popup-menu-item .applet-label, .popup-menu-item .system-status-icon { color: $fg_color; }
+.popup-menu-item:active .applet-label, .popup-menu-item:active .system-status-icon { color: $selected_fg; }
 
 .appmenu-application-button-selected, .appmenu-category-button-selected,
 .menu-application-button-selected, .menu-category-button-selected { @include selected; }
@@ -198,7 +201,7 @@ $glass_strong: rgba(255, 255, 255, 0.28);
 // ---- sliders and levels: copper ------------------------------------------------------------------
 
 .slider, .popup-slider-menu-item {
-  color: $knob;
+  color: $slider_knob;
   -slider-background-color: $trough;
   -slider-active-background-color: $accent;
 }
@@ -215,6 +218,6 @@ $glass_strong: rgba(255, 255, 255, 0.28);
 
 StScrollBar StBin#trough { background-color: $trough; }
 StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
-  background-color: $knob;
+  background-color: $scroll_knob;
   &:hover { background-color: $selected_bg; }
 }

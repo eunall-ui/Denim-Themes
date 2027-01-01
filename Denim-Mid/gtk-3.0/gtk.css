@@ -1580,6 +1580,8 @@ toolbar stackswitcher > button:not(:hover):not(:active):not(:checked):not(:disab
    Nemo (the file manager of Cinnamon). It looks for its own name in the theme, and adds rules of its own, with a
    warning in the terminal, if it isn't there.
    ========================================================================== */
+/* the desktop is a window as large as the screen: no edge around it */
+.nemo-desktop-window notebook, .nemo-desktop-window notebook > stack, .nemo-desktop-window scrolledwindow { border: none; box-shadow: none; }
 /* the other pane of a split window (F3) */
 .nemo-window .nemo-inactive-pane .view:not(:selected):not(.rubberband), .nemo-window .nemo-inactive-pane iconview:not(.rubberband) { background-color: mix(@base_color, @bg_color, 0.6); }
 /* the box for a new name under an icon */

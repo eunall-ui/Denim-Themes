@@ -55,11 +55,7 @@ $glass_strong: rgba(255, 255, 255, 0.28);
 // ---- panel: raw denim ------------------------------------------------------------------------------
 
 .panel-top, .panel-bottom, .panel-left, .panel-right { @include denim($panel_image, $panel_denim, $panel_fg); }
-// the dark seam between the panel and the desktop, with the light line of the glass next to it
-.panel-top { border-bottom: 1px solid $rim; box-shadow: none; }
-.panel-bottom { border-top: 1px solid $rim; box-shadow: none; }
-.panel-left { border-right: 1px solid $rim; box-shadow: none; }
-.panel-right { border-left: 1px solid $rim; box-shadow: none; }
+.panel-top, .panel-bottom, .panel-left, .panel-right { border: none; box-shadow: none; }   // no line along the desktop
 
 .applet-box {
   color: $panel_fg;

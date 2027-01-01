@@ -793,7 +793,13 @@ combobox entry + button:checked, combobox entry + button:disabled,
    box-shadow, which follow the radius). The glass is the middle strip of the old rectangular buttons
    (button-*-mid.png), stretched over the height, and the reflection at its top is a layer of its own, 2px
    high at any button height: the top two rows of a pill of normal height (27px) over the same strip */
-.xfsm-logout-buttons button {
+/* The same rectangles for the big picture buttons of Cinnamon's settings: those of the Themes page and the
+   account picture (Cinnamon gives them the class gtkstyle-fallback), and the linked Mixed / Dark / Light
+   buttons of the simplified Themes page (toggle buttons with a picture in a button box), which are
+   one rectangle */
+.xfsm-logout-buttons button,
+button.gtkstyle-fallback,
+buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button) {
   border-radius: 5px;
   padding: 6px 8px;
   min-height: 0;
@@ -806,21 +812,33 @@ combobox entry + button:checked, combobox entry + button:disabled,
                     -gtk-scaled(url("assets/button-normal-mid.png"), url("assets/button-normal-mid@2.png")),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
-.xfsm-logout-buttons button:hover {
+.xfsm-logout-buttons button:hover,
+button.gtkstyle-fallback:hover,
+buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button):hover {
   background-image: linear-gradient(to bottom, alpha(white, 0.48) 50%, alpha(white, 0.19) 50%),
                     -gtk-scaled(url("assets/button-prelight-mid.png"), url("assets/button-prelight-mid@2.png")),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
-.xfsm-logout-buttons button:active, .xfsm-logout-buttons button:checked {
+.xfsm-logout-buttons button:active,
+button.gtkstyle-fallback:active,
+buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button):active,
+.xfsm-logout-buttons button:checked,
+button.gtkstyle-fallback:checked,
+buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button):checked {
   background-image: linear-gradient(transparent, transparent),
                     -gtk-scaled(url("assets/button-pressed-mid.png"), url("assets/button-pressed-mid@2.png")),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
 }
-.xfsm-logout-buttons button:disabled {
+.xfsm-logout-buttons button:disabled,
+button.gtkstyle-fallback:disabled,
+buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button):disabled {
   background-image: linear-gradient(to bottom, alpha(white, 0.17) 50%, alpha(white, 0.10) 50%),
                     -gtk-scaled(url("assets/button-insensitive-mid.png"), url("assets/button-insensitive-mid@2.png")),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
 }
+buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button):not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button):not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button) > * { margin-left: 0; margin-right: 0; }
 
 /* ==========================================================================
    Pill-shaped entries (and spin buttons), to go with the pill buttons
@@ -1134,6 +1152,8 @@ button:active, button:checked, check:active, radio:active, switch:active, scale 
    GTK 3 rings the whole check button (box and label) and draws no ring on switches and tabs. */
 button:focus { outline: 2px solid @focus_color; outline-offset: 1px; -gtk-outline-radius: 999px; }
 checkbutton:focus, radiobutton:focus { outline: 2px solid @focus_color; outline-offset: 1px; -gtk-outline-radius: 4px; }
+.xfsm-logout-buttons button:focus, button.gtkstyle-fallback:focus { -gtk-outline-radius: 7px; }   /* the big rectangular buttons */
+buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button):focus { -gtk-outline-radius: 3px; }
 row:focus { outline: 2px solid @focus_color; outline-offset: -2px; -gtk-outline-radius: 3px; }
 
 /* ---- finer details: menus and the header bar ------------------------------------------------- */

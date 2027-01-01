@@ -18,8 +18,9 @@ For each state it writes into ../../gtk-3.0/assets and ../../gtk-4.0/assets, at 
                             switch sliders), where two halves could leave a seam at an odd width.
   button-<state>-pill-full-v.png, -pill-t.png, -pill-mv.png, -pill-b.png
                             the same turned on its side (gloss on the left), for the vertical scrollbar sliders.
-  button-<state>-glass-l.png, -glass-m.png, -glass-r.png, -glass-full.png
-                            the "~" glass of the buttons, drawn by this script at BUTTON_GLASS; in the same pieces.
+  button-<state>-glass-l.png, -glass-r.png, -glass-full.png
+                            the "~" glass of the buttons, drawn by this script at BUTTON_GLASS; the middle is
+                            a gradient in gtk.css (@button_glass): change both.
   button-<state>-big.png    (gtk-3.0 only) the same wave drawn for a bigger size: stretched over the big
                             picture buttons of Cinnamon's settings.
 The SVGs are the Carbonfibre glass overlays (32x32, overlay_border 6) without the background-coloured
@@ -126,7 +127,7 @@ for k in (1, 2):
                 pic.save(os.path.join(o, n + suf + ".png"))
         glass = button_glass(st, k)
         w, h = glass.size
-        for n, box in (("l", (0, 0, w // 2, h)), ("m", (w // 2, 0, w // 2 + 1, h)), ("r", (w // 2, 0, w, h)), ("full", (0, 0, w, h))):
+        for n, box in (("l", (0, 0, w // 2, h)), ("r", (w // 2, 0, w, h)), ("full", (0, 0, w, h))):
             for o in OUTS:
                 glass.crop(box).save(os.path.join(o, "button-%s-glass-%s%s.png" % (st, n, suf)))
         big_glass(st, k).save(os.path.join(OUTS[0], "button-%s-big%s.png" % (st, suf)))

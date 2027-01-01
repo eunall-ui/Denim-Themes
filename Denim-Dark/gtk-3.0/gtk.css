@@ -36,6 +36,15 @@
 @define-color button_light_ins alpha(white, 0.215);
 @define-color button_centre_ins alpha(white, 0.045);
 @define-color button_rim_ins alpha(black, 0.18);
+/* the glass between the two ends of a button, at the wave and at the top: as BUTTON_GLASS in make-buttons.py */
+@define-color button_glass alpha(white, 0.23);
+@define-color button_glass_top alpha(white, 0.074);
+@define-color button_glass_hover alpha(white, 0.311);
+@define-color button_glass_top_hover alpha(white, 0.1);
+@define-color button_glass_pressed alpha(white, 0.173);
+@define-color button_glass_top_pressed alpha(white, 0.055);
+@define-color button_glass_ins alpha(white, 0.138);
+@define-color button_glass_top_ins alpha(white, 0.044);
 @define-color button_fg #FFFFFF;
 @define-color tooltip_bg_color #2E2D2A;
 @define-color tooltip_fg_color #EBE9DC;
@@ -615,8 +624,8 @@ scale:focus trough { box-shadow: 0 0 0 1px alpha(@selected_bg_color, 0.6); }
 /* ==========================================================================
    Pill-shaped buttons (both ends are half circles, at any height)
    A border-image cannot follow a radius bigger than its slice, so the glass is
-   drawn differently here: three background pieces (button-*-glass-l/-m/-r.png, made by
-   assets-src/buttons/make-buttons.py) over the denim, with a
+   drawn differently here: two images (button-*-glass-l/-r.png, made by
+   assets-src/buttons/make-buttons.py) and a gradient between them over the denim, with a
    radial gradient between them that lightens the middle and darkens the rim. The dark line above and the
    white line under the button (the "slot"; Denim-Dark:
    alpha 0.42 = 0.6 x the 0.7 of Denim-Beach)
@@ -632,20 +641,20 @@ button {
   border-radius: 999px;
   border-image: none;
   /* the glass in three pieces: the left and right 15px are the halves of the glass (fixed width, so a
-     curve in the glass keeps its shape at any button width), and the middle column is repeated over the
-     content box only, between them, so the translucent pieces never overlap. That is why the padding is
+     curve in the glass keeps its shape at any button width), and a gradient fills the
+     content box, between them, so the translucent pieces never overlap. That is why the padding is
      exactly 15px at the sides and 0 at the top and bottom (the height comes from min-height). */
   padding: 0 15px;
   min-height: 27px;
-  background-size: 15px 100%, 15px 100%, 1px 100%, 100% 100%, auto, 100% 100%;
+  background-size: 15px 100%, 15px 100%, 100% 100%, 100% 100%, auto, 100% 100%;
   background-position: left center, right center, left center, left top, left top, left top;
-  /* the 1px middle column is repeated, not stretched: a stretched 1px image fades towards its ends */
-  background-repeat: no-repeat, no-repeat, repeat-x, no-repeat, repeat, no-repeat;
+  /* the middle is a gradient, not a 1px image: that faded at its edges on HiDPI screens and left seams */
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
   background-origin: padding-box, padding-box, content-box, padding-box, padding-box, border-box;
   background-clip: padding-box, padding-box, content-box, padding-box, padding-box, border-box;
   background-image: -gtk-scaled(url("assets/button-normal-glass-l.png"), url("assets/button-normal-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-normal-glass-r.png"), url("assets/button-normal-glass-r@2.png")),
-                    -gtk-scaled(url("assets/button-normal-glass-m.png"), url("assets/button-normal-glass-m@2.png")),
+                    linear-gradient(to bottom, @button_glass_top, @button_glass 50%, alpha(white, 0) 50%),
                     radial-gradient(ellipse farthest-side at center, @button_centre, @button_rim),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge, @button_edge);
@@ -676,7 +685,7 @@ button:hover {
   border-color: transparent;
   background-image: -gtk-scaled(url("assets/button-prelight-glass-l.png"), url("assets/button-prelight-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-prelight-glass-r.png"), url("assets/button-prelight-glass-r@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-glass-m.png"), url("assets/button-prelight-glass-m@2.png")),
+                    linear-gradient(to bottom, @button_glass_top_hover, @button_glass_hover 50%, alpha(white, 0) 50%),
                     radial-gradient(ellipse farthest-side at center, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
@@ -687,7 +696,7 @@ button:active, button:checked, button:hover:active, button:hover:checked {
   border-color: transparent;
   background-image: -gtk-scaled(url("assets/button-pressed-glass-l.png"), url("assets/button-pressed-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-pressed-glass-r.png"), url("assets/button-pressed-glass-r@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-glass-m.png"), url("assets/button-pressed-glass-m@2.png")),
+                    linear-gradient(to bottom, @button_glass_top_pressed, @button_glass_pressed 50%, alpha(white, 0) 50%),
                     radial-gradient(ellipse farthest-side at center, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
@@ -698,7 +707,7 @@ button:disabled, button:disabled:checked {
   border-color: transparent;
   background-image: -gtk-scaled(url("assets/button-insensitive-glass-l.png"), url("assets/button-insensitive-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-insensitive-glass-r.png"), url("assets/button-insensitive-glass-r@2.png")),
-                    -gtk-scaled(url("assets/button-insensitive-glass-m.png"), url("assets/button-insensitive-glass-m@2.png")),
+                    linear-gradient(to bottom, @button_glass_top_ins, @button_glass_ins 50%, alpha(white, 0) 50%),
                     radial-gradient(ellipse farthest-side at center, @button_centre_ins, @button_rim_ins),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png")),
                     linear-gradient(@button_edge_ins, @button_edge_ins);
@@ -717,7 +726,7 @@ button.flat:hover, toolbar button:hover, .toolbar button:hover, notebook > heade
   border-color: transparent;
   background-image: -gtk-scaled(url("assets/button-prelight-glass-l.png"), url("assets/button-prelight-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-prelight-glass-r.png"), url("assets/button-prelight-glass-r@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-glass-m.png"), url("assets/button-prelight-glass-m@2.png")),
+                    linear-gradient(to bottom, @button_glass_top_hover, @button_glass_hover 50%, alpha(white, 0) 50%),
                     radial-gradient(ellipse farthest-side at center, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
@@ -729,7 +738,7 @@ button.flat:active, toolbar button:active, .toolbar button:active, notebook > he
   border-color: transparent;
   background-image: -gtk-scaled(url("assets/button-pressed-glass-l.png"), url("assets/button-pressed-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-pressed-glass-r.png"), url("assets/button-pressed-glass-r@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-glass-m.png"), url("assets/button-pressed-glass-m@2.png")),
+                    linear-gradient(to bottom, @button_glass_top_pressed, @button_glass_pressed 50%, alpha(white, 0) 50%),
                     radial-gradient(ellipse farthest-side at center, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
@@ -768,7 +777,7 @@ headerbar button.titlebutton:hover, windowcontrols > button:hover {
   border-color: transparent;
   background-image: -gtk-scaled(url("assets/button-prelight-glass-l.png"), url("assets/button-prelight-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-prelight-glass-r.png"), url("assets/button-prelight-glass-r@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-glass-m.png"), url("assets/button-prelight-glass-m@2.png")),
+                    linear-gradient(to bottom, @button_glass_top_hover, @button_glass_hover 50%, alpha(white, 0) 50%),
                     radial-gradient(ellipse farthest-side at center, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
@@ -878,39 +887,39 @@ combobox entry + button:checked, combobox entry + button:disabled,
    half circles became ovals and the ends of the glass, made for one line of text, were stretched over the
    whole height. They are rounded rectangles instead, made like the pills without their ends: the edge,
    the light inside its top and the lines above and under the button come from the pill rules. The glass is the middle strip of that of the pills
-   (button-*-glass-m.png), stretched over the height */
+   (a gradient) */
 .xfsm-logout-buttons button {
   border-radius: 5px;
   padding: 6px 8px;
   min-height: 0;
-  background-size: 1px 100%, 100% 100%, auto, 100% 100%;
+  background-size: 100% 100%, 100% 100%, auto, 100% 100%;
   background-position: left top, left top, left top, left top;
-  background-repeat: repeat-x, no-repeat, repeat, no-repeat;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
   background-origin: padding-box, padding-box, padding-box, border-box;
   background-clip: padding-box, padding-box, padding-box, border-box;
   border-color: transparent;
-  background-image: -gtk-scaled(url("assets/button-normal-glass-m.png"), url("assets/button-normal-glass-m@2.png")),
+  background-image: linear-gradient(to bottom, @button_glass_top, @button_glass 50%, alpha(white, 0) 50%),
                     radial-gradient(ellipse farthest-side at center, @button_centre, @button_rim),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge, @button_edge);
 }
 .xfsm-logout-buttons button:hover {
   border-color: transparent;
-  background-image: -gtk-scaled(url("assets/button-prelight-glass-m.png"), url("assets/button-prelight-glass-m@2.png")),
+  background-image: linear-gradient(to bottom, @button_glass_top_hover, @button_glass_hover 50%, alpha(white, 0) 50%),
                     radial-gradient(ellipse farthest-side at center, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge_hover, @button_edge_hover);
 }
 .xfsm-logout-buttons button:active, .xfsm-logout-buttons button:checked {
   border-color: transparent;
-  background-image: -gtk-scaled(url("assets/button-pressed-glass-m.png"), url("assets/button-pressed-glass-m@2.png")),
+  background-image: linear-gradient(to bottom, @button_glass_top_pressed, @button_glass_pressed 50%, alpha(white, 0) 50%),
                     radial-gradient(ellipse farthest-side at center, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
 }
 .xfsm-logout-buttons button:disabled {
   border-color: transparent;
-  background-image: -gtk-scaled(url("assets/button-insensitive-glass-m.png"), url("assets/button-insensitive-glass-m@2.png")),
+  background-image: linear-gradient(to bottom, @button_glass_top_ins, @button_glass_ins 50%, alpha(white, 0) 50%),
                     radial-gradient(ellipse farthest-side at center, @button_centre_ins, @button_rim_ins),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png")),
                     linear-gradient(@button_edge_ins, @button_edge_ins);
@@ -1364,15 +1373,15 @@ headerbar button.titlebutton, windowcontrols > button { color: @button_fg; borde
 headerbar:backdrop button.titlebutton, windowcontrols:backdrop > button { color: alpha(@button_fg, 0.72); }
 headerbar button.titlebutton:hover, windowcontrols > button:hover,
 headerbar button.titlebutton:active, windowcontrols > button:active {
-  background-size: 1px 100%, 100% 100%, 100% 100%, auto, 100% 100%;
+  background-size: 100% 100%, 100% 100%, 100% 100%, auto, 100% 100%;
   background-position: left top, left top, left top, left top, left top;
-  background-repeat: repeat-x, no-repeat, no-repeat, repeat, no-repeat;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
   background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
   background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
 }
 headerbar button.titlebutton:hover, windowcontrols > button:hover {
   border-color: transparent;
-  background-image: -gtk-scaled(url("assets/button-prelight-glass-m.png"), url("assets/button-prelight-glass-m@2.png")),
+  background-image: linear-gradient(to bottom, @button_glass_top_hover, @button_glass_hover 50%, alpha(white, 0) 50%),
                     linear-gradient(alpha(white, 0.18), alpha(white, 0.18)),
                     radial-gradient(ellipse farthest-side at center, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
@@ -1380,7 +1389,7 @@ headerbar button.titlebutton:hover, windowcontrols > button:hover {
 }
 headerbar button.titlebutton:active, windowcontrols > button:active {
   border-color: transparent;
-  background-image: -gtk-scaled(url("assets/button-pressed-glass-m.png"), url("assets/button-pressed-glass-m@2.png")),
+  background-image: linear-gradient(to bottom, @button_glass_top_pressed, @button_glass_pressed 50%, alpha(white, 0) 50%),
                     linear-gradient(transparent, transparent),
                     radial-gradient(ellipse farthest-side at center, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
@@ -1423,9 +1432,9 @@ headerbar box.start > button.image-button:checked,
 headerbar box.end > button.image-button:checked,
 headerbar box.start > menubutton > button.toggle:not(.text-button):checked,
 headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
-  background-size: 1px 100%, 100% 100%, 100% 100%, auto, 100% 100%;
+  background-size: 100% 100%, 100% 100%, 100% 100%, auto, 100% 100%;
   background-position: left top, left top, left top, left top, left top;
-  background-repeat: repeat-x, no-repeat, no-repeat, repeat, no-repeat;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
   background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
   background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
 }
@@ -1435,7 +1444,7 @@ headerbar box.end > button.image-button:hover,
 headerbar box.start > menubutton > button.toggle:not(.text-button):hover,
 headerbar box.end > menubutton > button.toggle:not(.text-button):hover {
   border-color: transparent;
-  background-image: -gtk-scaled(url("assets/button-prelight-glass-m.png"), url("assets/button-prelight-glass-m@2.png")),
+  background-image: linear-gradient(to bottom, @button_glass_top_hover, @button_glass_hover 50%, alpha(white, 0) 50%),
                     linear-gradient(alpha(white, 0.18), alpha(white, 0.18)),
                     radial-gradient(ellipse farthest-side at center, @button_centre_hover, @button_rim_hover),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
@@ -1452,7 +1461,7 @@ headerbar box.end > button.image-button:checked,
 headerbar box.start > menubutton > button.toggle:not(.text-button):checked,
 headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
   border-color: transparent;
-  background-image: -gtk-scaled(url("assets/button-pressed-glass-m.png"), url("assets/button-pressed-glass-m@2.png")),
+  background-image: linear-gradient(to bottom, @button_glass_top_pressed, @button_glass_pressed 50%, alpha(white, 0) 50%),
                     linear-gradient(transparent, transparent),
                     radial-gradient(ellipse farthest-side at center, @button_centre_pressed, @button_rim_pressed),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
@@ -1462,7 +1471,7 @@ headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
 /* ==========================================================================
    Linked buttons: one glass for the whole group. Each button had both ends of the pill glass, so the
    gloss curved down at every joint and a group looked like several pills pushed together. Only the outer
-   ends of the group keep them: an inner side has no padding, so the repeated middle column of the glass
+   ends of the group keep them: an inner side has no padding, so the middle of the glass
    (drawn over the content box) runs up to the joint, and the room around the label is a margin of the
    label instead. Single buttons (:only-child) and vertical groups are not touched.
    ========================================================================== */
@@ -1470,12 +1479,12 @@ headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
   padding: 0;
   min-height: 27px;
   /* the darker rim belongs to the group too: the outer buttons show one half of it, the inner ones only its middle */
-  background-size: 15px 100%, 15px 100%, 1px 100%, 3000% 100%, auto, 100% 100%;
+  background-size: 15px 100%, 15px 100%, 100% 100%, 3000% 100%, auto, 100% 100%;
   background-position: -99px center, -99px center, left center, center top, left top, left top;   /* the ends are out of sight */
-  background-repeat: no-repeat, no-repeat, repeat-x, no-repeat, repeat, no-repeat;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
 }
-.linked:not(.vertical) > button:first-child:not(:only-child) { padding-left: 15px; background-size: 15px 100%, 15px 100%, 1px 100%, 200% 100%, auto, 100% 100%; background-position: left center, -99px center, left center, left top, left top, left top; }
-.linked:not(.vertical) > button:last-child:not(:only-child) { padding-right: 15px; background-size: 15px 100%, 15px 100%, 1px 100%, 200% 100%, auto, 100% 100%; background-position: -99px center, right center, left center, right top, left top, left top; }
+.linked:not(.vertical) > button:first-child:not(:only-child) { padding-left: 15px; background-size: 15px 100%, 15px 100%, 100% 100%, 200% 100%, auto, 100% 100%; background-position: left center, -99px center, left center, left top, left top, left top; }
+.linked:not(.vertical) > button:last-child:not(:only-child) { padding-right: 15px; background-size: 15px 100%, 15px 100%, 100% 100%, 200% 100%, auto, 100% 100%; background-position: -99px center, right center, left center, right top, left top, left top; }
 /* (widget: the GtkAlignment between a button and its image, which takes no margin itself) */
 .linked:not(.vertical) > button:not(:only-child) > *, .linked:not(.vertical) > button:not(:only-child) > widget > * { margin-left: 15px; margin-right: 15px; }
 .linked:not(.vertical) > button.image-button:not(:only-child) > *, .linked:not(.vertical) > button.image-button:not(:only-child) > widget > * { margin-left: 5px; margin-right: 5px; }
@@ -1507,7 +1516,7 @@ toolbar stackswitcher > button:not(:hover):not(:active):not(:checked):not(:disab
   border-color: transparent;
   background-image: -gtk-scaled(url("assets/button-normal-glass-l.png"), url("assets/button-normal-glass-l@2.png")),
                     -gtk-scaled(url("assets/button-normal-glass-r.png"), url("assets/button-normal-glass-r@2.png")),
-                    -gtk-scaled(url("assets/button-normal-glass-m.png"), url("assets/button-normal-glass-m@2.png")),
+                    linear-gradient(to bottom, @button_glass_top, @button_glass 50%, alpha(white, 0) 50%),
                     radial-gradient(ellipse farthest-side at center, @button_centre, @button_rim),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
                     linear-gradient(@button_edge, @button_edge);

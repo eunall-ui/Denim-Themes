@@ -52,7 +52,7 @@ after that the dock is light sand with a faint twill (the diagonal ribs of denim
   Edit them (Inkscape etc.) and run `python3 assets-src/buttons/make-buttons.py` to rebuild the PNGs.
 * Pill-shaped widgets: the "Pill-shaped ..." blocks (buttons, entries, scale sliders and switches, progress and
   level bars) and the "Fixes from the widget factory review" block; the buttons block at the end of `gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`
-  (uses `button-*-glass-l/-m/-r.png`: the two halves of the glass at a fixed 15px width, so a curved gloss keeps its shape, and the middle column repeated between them); delete that block to get the rounded rectangles back.
+  (uses `button-*-glass-l/-r.png`: the two halves of the glass at a fixed 15px width, so a curved gloss keeps its shape, and a gradient between them); delete that block to get the rounded rectangles back.
 * `gtk-2.0/button-*.svg` — the GTK 2 versions; they keep the mask in the background colour (#EBE9DC),
   because the GTK 2 pixmap engine cannot clip the denim at the corners.
 

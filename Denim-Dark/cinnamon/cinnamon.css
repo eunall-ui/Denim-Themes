@@ -2002,10 +2002,19 @@ StScrollBar StButton#hhandle {
   background-color: #54534e; }
 
 .popup-menu-item, .popup-sub-menu .popup-menu-item, .popup-combobox-item,
-.appmenu-application-button, .appmenu-application-button-selected, .menu-application-button, .menu-application-button-selected,
-.appmenu-category-button, .appmenu-category-button-selected, .menu-category-button, .menu-category-button-selected,
+.appmenu-application-button, .menu-application-button, .appmenu-category-button, .menu-category-button,
 .appmenu-sidebar-button, .menu-favorites-button {
-  transition-duration: 150; }
+  transition-duration: 300; }
+  .popup-menu-item:active, .popup-menu-item:hover, .popup-sub-menu .popup-menu-item:active, .popup-sub-menu .popup-menu-item:hover, .popup-combobox-item:active, .popup-combobox-item:hover,
+  .appmenu-application-button:active,
+  .appmenu-application-button:hover, .menu-application-button:active, .menu-application-button:hover, .appmenu-category-button:active, .appmenu-category-button:hover, .menu-category-button:active, .menu-category-button:hover,
+  .appmenu-sidebar-button:active,
+  .appmenu-sidebar-button:hover, .menu-favorites-button:active, .menu-favorites-button:hover {
+    transition-duration: 50; }
+
+.appmenu-application-button-selected, .menu-application-button-selected,
+.appmenu-category-button-selected, .menu-category-button-selected {
+  transition-duration: 50; }
 
 .appmenu-system-button, .appmenu-system-button-lock, .appmenu-system-button-logout, .appmenu-sidebar .appmenu-system-button, .appmenu-sidebar .appmenu-system-button-lock, .appmenu-sidebar .appmenu-system-button-logout {
   background-image: url("assets/denim.png");

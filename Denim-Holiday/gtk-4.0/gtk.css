@@ -1331,9 +1331,13 @@ headerbar windowcontrols > button.image-button { min-width: 16px; }
 /* ---- motion and keyboard focus ---------------------------------------------------------------- */
 /* hover, press and check changes fade in (as in current Adwaita, Breeze, Windows and macOS)
    instead of switching at once; pressing is quick so the click still feels direct */
-button, check, radio, switch, switch slider, scale slider, scrollbar slider, entry, notebook > header > tabs > tab, row, menubar > item, modelbutton {
+button, check, radio, switch, switch slider, scale slider, scrollbar slider, entry, notebook > header > tabs > tab, row {
   transition: all 150ms ease-out;
 }
+/* menus: the highlight leaves a short trail, because the pointed entry lights up at once and the last one fades
+   out slowly */
+menubar > item, modelbutton { transition: all 300ms ease-out; }
+menubar > item:hover, modelbutton:hover { transition-duration: 50ms; }
 button:active, button:checked, check:active, radio:active, switch:active, scale slider:active, scrollbar slider:active { transition-duration: 50ms; }
 /* a pressed slider knob turns a little see-through and grows by a tenth, after the knobs of macOS that
    turn to glass while dragged (transform only scales the drawing; the layout stays put) */

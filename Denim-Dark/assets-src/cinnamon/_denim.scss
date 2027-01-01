@@ -129,11 +129,16 @@ $glass_strong: rgba(255, 255, 255, 0.28);
 .appmenu-category-button:hover, .menu-category-button:hover, .appmenu-sidebar-button:hover, .menu-favorites-button:hover {
   background-color: $hover_bg;
 }
-// the pointed entry fades in and the last one fades out, in the 150ms of the GTK widgets
+// the highlight leaves a short trail: the pointed entry lights up at once and the last one fades out slowly (as in the
+// menus of gtk.css). St takes the duration of the state that an entry changes to.
 .popup-menu-item, .popup-sub-menu .popup-menu-item, .popup-combobox-item,
-.appmenu-application-button, .appmenu-application-button-selected, .menu-application-button, .menu-application-button-selected,
-.appmenu-category-button, .appmenu-category-button-selected, .menu-category-button, .menu-category-button-selected,
-.appmenu-sidebar-button, .menu-favorites-button { transition-duration: 150ms; }
+.appmenu-application-button, .menu-application-button, .appmenu-category-button, .menu-category-button,
+.appmenu-sidebar-button, .menu-favorites-button {
+  transition-duration: 300ms;
+  &:active, &:hover { transition-duration: 50ms; }
+}
+.appmenu-application-button-selected, .menu-application-button-selected,
+.appmenu-category-button-selected, .menu-category-button-selected { transition-duration: 50ms; }
 // log out, lock and shut down: round denim buttons
 .appmenu-system-button, .appmenu-sidebar .appmenu-system-button {
   &, &-lock, &-logout { @include denim_button("round"); padding: 9px 8px 8px; }

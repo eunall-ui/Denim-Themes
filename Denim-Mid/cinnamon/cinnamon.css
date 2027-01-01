@@ -2004,7 +2004,7 @@ StScrollBar StButton#hhandle {
 .popup-menu-item, .popup-sub-menu .popup-menu-item, .popup-combobox-item,
 .appmenu-application-button, .menu-application-button, .appmenu-category-button, .menu-category-button,
 .appmenu-sidebar-button, .menu-favorites-button {
-  transition-duration: 300; }
+  transition-duration: 200; }
   .popup-menu-item:active, .popup-menu-item:hover, .popup-sub-menu .popup-menu-item:active, .popup-sub-menu .popup-menu-item:hover, .popup-combobox-item:active, .popup-combobox-item:hover,
   .appmenu-application-button:active,
   .appmenu-application-button:hover, .menu-application-button:active, .menu-application-button:hover, .appmenu-category-button:active, .appmenu-category-button:hover, .menu-category-button:active, .menu-category-button:hover,

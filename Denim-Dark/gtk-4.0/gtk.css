@@ -1340,7 +1340,7 @@ button, check, radio, switch, switch slider, scale slider, scrollbar slider, ent
 }
 /* menus: the highlight leaves a short trail, because the pointed entry lights up at once and the last one fades
    out slowly */
-menubar > item, modelbutton { transition: all 300ms ease-out; }
+menubar > item, modelbutton { transition: all 200ms ease-out; }
 menubar > item:hover, modelbutton:hover { transition-duration: 50ms; }
 button:active, button:checked, check:active, radio:active, switch:active, scale slider:active, scrollbar slider:active { transition-duration: 50ms; }
 /* a pressed slider knob turns a little see-through and grows by a tenth, after the knobs of macOS that

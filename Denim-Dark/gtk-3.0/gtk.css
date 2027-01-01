@@ -27,7 +27,7 @@
 @define-color button_edge_hover #030406;
 @define-color button_light_hover alpha(white, 0.516);
 @define-color button_centre_hover alpha(white, 0.34);
-@define-color button_rim_hover alpha(black, 0);
+@define-color button_rim_hover alpha(black, 0.05);
 @define-color button_edge_pressed #010102;
 @define-color button_light_pressed alpha(white, 0.129);
 @define-color button_centre_pressed alpha(white, 0);

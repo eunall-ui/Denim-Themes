@@ -1331,7 +1331,7 @@ headerbar windowcontrols > button.image-button { min-width: 16px; }
 /* ---- motion and keyboard focus ---------------------------------------------------------------- */
 /* hover, press and check changes fade in (as in current Adwaita, Breeze, Windows and macOS)
    instead of switching at once; pressing is quick so the click still feels direct */
-button, check, radio, switch, switch slider, scale slider, scrollbar slider, entry, notebook > header > tabs > tab, row, menubar > item {
+button, check, radio, switch, switch slider, scale slider, scrollbar slider, entry, notebook > header > tabs > tab, row, menubar > item, modelbutton {
   transition: all 150ms ease-out;
 }
 button:active, button:checked, check:active, radio:active, switch:active, scale slider:active, scrollbar slider:active { transition-duration: 50ms; }

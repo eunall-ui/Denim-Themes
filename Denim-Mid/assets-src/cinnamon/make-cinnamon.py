@@ -242,6 +242,7 @@ with tempfile.TemporaryDirectory() as tmp:
         f.writelines("$%s: %s;\n" % kv for kv in COLORS.items())
     css = subprocess.run(["sassc", "-I", tmp, "-I", HERE, os.path.join(HERE, "cinnamon.scss")],
                          check=True, capture_output=True, text=True).stdout
+css = re.sub(r"(transition-duration: \d+)ms", r"\1", css)     # Cinnamon's St takes a bare number; with a unit it reads 0
 css = re.sub(r'url\("([^"/]+)"\)', r'url("assets/\1")', css)
 for name in set(re.findall(r'url\("([^"]+)"\)', css)):
     if not os.path.exists(os.path.join(OUT, name)):

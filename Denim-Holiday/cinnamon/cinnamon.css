@@ -134,7 +134,7 @@ stage {
 .popup-combobox-item, .popup-sub-menu .popup-menu-item, .popup-menu-item {
   font-weight: normal;
   spacing: 6px;
-  transition-duration: 100ms;
+  transition-duration: 100;
   padding: 8px 12px;
   margin: 0 4px;
   border-radius: 8px; }
@@ -706,7 +706,7 @@ StScrollBar StButton#hhandle {
       spacing: 1em;
       border-radius: 8px;
       padding: 6px 12px;
-      transition-duration: 100ms; }
+      transition-duration: 100; }
       .dialog-list .dialog-list-box .dialog-list-item:hover {
         background-color: #cfc9b2; }
       .dialog-list .dialog-list-box .dialog-list-item:selected {
@@ -1602,7 +1602,7 @@ StScrollBar StButton#hhandle {
   -st-vfade-offset: 0; }
 
 .grouped-window-list-scrollbox-button {
-  transition-duration: 100ms; }
+  transition-duration: 100; }
   .grouped-window-list-scrollbox-button-icon {
     icon-size: 1.091em;
     color: inherit; }
@@ -2012,6 +2012,12 @@ StScrollBar StButton#hhandle {
 
 .appmenu-category-button:hover, .menu-category-button:hover, .appmenu-sidebar-button:hover, .menu-favorites-button:hover {
   background-color: #c6bfaa; }
+
+.popup-menu-item, .popup-sub-menu .popup-menu-item, .popup-combobox-item,
+.appmenu-application-button, .appmenu-application-button-selected, .menu-application-button, .menu-application-button-selected,
+.appmenu-category-button, .appmenu-category-button-selected, .menu-category-button, .menu-category-button-selected,
+.appmenu-sidebar-button, .menu-favorites-button {
+  transition-duration: 150; }
 
 .appmenu-system-button, .appmenu-system-button-lock, .appmenu-system-button-logout, .appmenu-sidebar .appmenu-system-button, .appmenu-sidebar .appmenu-system-button-lock, .appmenu-sidebar .appmenu-system-button-logout {
   background-image: url("assets/denim.png");

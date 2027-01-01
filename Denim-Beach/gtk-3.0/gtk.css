@@ -1317,7 +1317,7 @@ headerbar button:not(.titlebutton):not(.text-button) { min-width: 20px; }   /* 3
 /* ---- motion and keyboard focus ---------------------------------------------------------------- */
 /* hover, press and check changes fade in (as in current Adwaita, Breeze, Windows and macOS)
    instead of switching at once; pressing is quick so the click still feels direct */
-button, check, radio, switch, scale slider, scrollbar slider, entry, notebook > header > tabs > tab, row, menubar > menuitem {
+button, check, radio, switch, scale slider, scrollbar slider, entry, notebook > header > tabs > tab, row, menuitem, modelbutton {
   transition: all 150ms ease-out;
 }
 button:active, button:checked, check:active, radio:active, switch:active, scale slider:active, scrollbar slider:active { transition-duration: 50ms; }

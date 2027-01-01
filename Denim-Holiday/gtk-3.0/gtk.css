@@ -1347,7 +1347,7 @@ button, check, radio, switch, scale slider, scrollbar slider, entry, notebook > 
 }
 /* menus: the highlight leaves a short trail, because the pointed entry lights up at once and the last one fades
    out slowly */
-menuitem, modelbutton { transition: all 200ms ease-out; }
+menuitem, modelbutton { transition: all 400ms ease-out; }
 menuitem:hover, modelbutton:hover { transition-duration: 50ms; }
 button:active, button:checked, check:active, radio:active, switch:active, scale slider:active, scrollbar slider:active { transition-duration: 50ms; }
 

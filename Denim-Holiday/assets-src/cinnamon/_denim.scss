@@ -134,7 +134,7 @@ $glass_strong: rgba(255, 255, 255, 0.28);
 .popup-menu-item, .popup-sub-menu .popup-menu-item, .popup-combobox-item,
 .appmenu-application-button, .menu-application-button, .appmenu-category-button, .menu-category-button,
 .appmenu-sidebar-button, .menu-favorites-button {
-  transition-duration: 200ms;
+  transition-duration: 400ms;
   &:active, &:hover { transition-duration: 50ms; }
 }
 .appmenu-application-button-selected, .menu-application-button-selected,

@@ -12,6 +12,7 @@
 @define-color selected_fg_color #FFFFFF;
 @define-color focus_color #9DB8E8;   /* keyboard focus ring: light indigo */
 @define-color focus_glow @focus_color;   /* soft glow around focused buttons; the colour of the ring */
+@define-color focus_glow_inner @focus_glow;   /* the glow inside focused linked buttons; the same colour */
 @define-color check_color #2A86B5;   /* checked check and radio buttons: turquoise, as in Denim-Mid */
 @define-color accent_color #99602E;
 @define-color link_color #9DB8E8;
@@ -1191,18 +1192,16 @@ button:active, button:checked, check:active, radio:active, switch:active, scale 
 button:focus { outline: 2px solid @focus_color; outline-offset: 1px; -gtk-outline-radius: 999px; }
 /* denim buttons: a soft glow of @focus_glow right at the edge instead of the ring. GTK 3 cannot blur an outline
    and a box-shadow cannot tell the keyboard from the mouse, so the glow also stays on a button that was clicked.
-   Flat buttons, those in toolbars and header bars and linked ones (the next button would cover the glow) keep
-   the ring, which only the keyboard shows. */
+   In linked buttons, where the next one would cover it, the glow goes inwards. Flat buttons and those in
+   toolbars and header bars keep the ring, which only the keyboard shows. */
 button:not(.flat):not(.link):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 2px @focus_glow; }
 button:not(.flat):not(.link):focus:active, button:not(.flat):not(.link):focus:checked { box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 0 3px 2px @focus_glow; }
 button.gtkstyle-fallback:not(.flat):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 0 2px 1px -1px alpha(white, 0.4), inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 2px @focus_glow; }
 toolbar button:not(.flat):not(.link):focus, .toolbar button:not(.flat):not(.link):focus, headerbar button:not(.flat):not(.link):focus, treeview header button:not(.flat):not(.link):focus, notebook > header tab button:not(.flat):not(.link):focus, .xfce4-panel button:not(.flat):not(.link):focus { outline-style: solid; border-color: transparent; box-shadow: none; }
-.linked > button:not(.flat):not(.link):not(:only-child):focus { outline-style: solid; border-color: #474c55; box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42); }
+.linked > button:not(.flat):not(.link):not(:only-child):focus { outline-style: none; border-color: #474c55; box-shadow: inset 0 0 3px 1px @focus_glow_inner, 0 1px 1px alpha(white, 0.42); }   /* inwards, in the shape of the button */
 .linked > button:not(.flat):not(.link):not(:only-child):focus:hover, .linked > button:not(.flat):not(.link):not(:only-child):focus:active, .linked > button:not(.flat):not(.link):not(:only-child):focus:checked { border-color: #1a1b1d; }
-.linked > button:not(.flat):not(.link):not(:only-child):focus:active, .linked > button:not(.flat):not(.link):not(:only-child):focus:checked { box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 1px 1px alpha(white, 0.42); }
-toolbar .linked:not(.stack-switcher) > button:not(.flat):not(.link):not(:only-child):focus:not(:hover):not(:active):not(:checked) { border-color: transparent; box-shadow: none; }
+toolbar .linked:not(.stack-switcher) > button:not(.flat):not(.link):not(:only-child):focus:not(:hover):not(:active):not(:checked) { outline-style: solid; border-color: transparent; box-shadow: none; }
 checkbutton:focus, radiobutton:focus { outline: 2px solid @focus_color; outline-offset: 1px; -gtk-outline-radius: 4px; }
-buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button):focus { -gtk-outline-radius: 3px; }
 row:focus { outline: 2px solid @focus_color; outline-offset: -2px; -gtk-outline-radius: 3px; }
 
 /* ---- finer details: menus and the header bar ------------------------------------------------- */
@@ -1376,8 +1375,8 @@ headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
 .linked:not(.vertical) > button:last-child:not(:only-child) > *, .linked:not(.vertical) > button:last-child:not(:only-child) > widget > * { margin-right: 0; }
 .linked:not(.vertical) > button.image-button:first-child:not(:only-child) > *, .linked:not(.vertical) > button.image-button:first-child:not(:only-child) > widget > * { margin-left: -7px; }
 .linked:not(.vertical) > button.image-button:last-child:not(:only-child) > *, .linked:not(.vertical) > button.image-button:last-child:not(:only-child) > widget > * { margin-right: -7px; }
-/* the keyboard focus ring: inside the button and in the shape of its place in the group. Around the button
-   it was a whole pill lying across the neighbours. */
+/* the keyboard focus ring of flat and toolbar buttons in a group (denim ones glow): inside the button, in the
+   shape of its place in the group. Around the button it was a whole pill lying across the neighbours. */
 .linked:not(.vertical) > button:not(:only-child):focus { outline: 1px solid alpha(@button_fg, 0.85); outline-offset: -4px; -gtk-outline-radius: 2px; }
 .linked:not(.vertical) > button:first-child:not(:only-child):focus { -gtk-outline-radius: 999px 2px 2px 999px; }
 .linked:not(.vertical) > button:last-child:not(:only-child):focus { -gtk-outline-radius: 2px 999px 999px 2px; }

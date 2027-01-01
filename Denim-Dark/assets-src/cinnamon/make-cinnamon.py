@@ -161,7 +161,7 @@ def button_svg(w, h, state, focused=False, fill="", around=False):
     line = "M1,%g A%g,%g 0 0 1 %g,2 H%g A%g,%g 0 0 1 %g,%g v1 A%g,%g 0 0 0 %g,3 H%g A%g,%g 0 0 0 1,%g Z" % (
         2 + r, r, r, 1 + r, 1 + iw - r, r, r, 1 + iw, 2 + r, r, r, 1 + iw - r, 1 + r, r, r, 3 + r)
     defs = ('<clipPath id="c"><path d="%s"/></clipPath>' % inner + radial("g", w / 2, 2 + y, iw / 2, y, glass, glass_edge)
-            + radial("m", w / 2, 2 + r, iw / 2, r, centre, rim))
+            + radial("m", w / 2, 2 + ih * 0.382, iw / 2, ih * 0.618, centre, rim))      # brightest near the wave, as in gtk.css
     body = (fill + '<path d="%s %s" fill="%s" fill-rule="evenodd"/>' % (outer, inner, edge[0])
             + '<path d="%s" fill="url(#m)"/><path d="%s" fill="url(#g)" clip-path="url(#c)"/>' % (inner, wave)
             + '<path d="%s" fill="%s" fill-opacity="%g" clip-path="url(#c)"/>' % (line, light[0], light[1]))

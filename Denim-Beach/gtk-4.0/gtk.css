@@ -11,6 +11,7 @@
 @define-color selected_bg_color #3AA5D9;
 @define-color selected_fg_color #0E1A22;
 @define-color focus_color #1F86BA;   /* keyboard focus ring: dark turquoise */
+@define-color focus_glow @focus_color;   /* soft glow around focused buttons; the colour of the ring */
 @define-color accent_color #EE8507;
 @define-color link_color #1B6A92;
 @define-color accent_fg #000000;   /* text of .suggested-action buttons; was #FFC46E (light orange) on the dark denim */
@@ -1212,18 +1213,22 @@ button:active, button:checked, check:active, radio:active, switch:active, scale 
    turn to glass while dragged (transform only scales the drawing; the layout stays put) */
 scale slider:active { opacity: 0.85; transform: scale(1.1); }
 
-/* a soft ring of @focus_color around what the keyboard is on (only shown after Tab or the arrow keys).
-   An outline cannot be blurred, so the ring is a box-shadow: 3px of @focus_color blurred by 1px, with a
-   1px gap in the window colour over its inner edge (GTK 4 paints the first shadow of a list at the
-   bottom, so the gap comes last). Check boxes keep their own inner shadows. */
+/* a soft glow of @focus_glow around what the keyboard is on (only shown after Tab or the arrow keys), as in
+   GTK 3. An outline cannot be blurred, so it is a box-shadow: 2px wide, blurred by 3px, right at the edge.
+   Check boxes keep their own inner shadows. Rows and tabs have a ring of @focus_color inside. */
 checkbutton:focus-visible, radiobutton:focus-visible { outline: none; }
-button:focus-visible, switch:focus-visible { box-shadow: 0 0 1px 3px @focus_color, 0 0 0 1px @bg_color; }
+button:focus-visible, switch:focus-visible { box-shadow: 0 0 3px 2px @focus_glow; }
+/* in a linked group the next button would cover the glow: a thin line inside the button instead, as in GTK 3 */
+.linked:not(.vertical) > button:not(:only-child):focus-visible {
+  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.7);
+  outline: 1px solid alpha(@button_fg, 0.85); outline-offset: -4px;
+}
 checkbutton:focus-visible > check, checkbutton:focus-visible > radio {
-  box-shadow: inset 0 1px 1px alpha(black, 0.1), 0 0 1px 3px @focus_color, 0 0 0 1px @bg_color;
+  box-shadow: inset 0 1px 1px alpha(black, 0.1), 0 0 3px 2px @focus_glow;
 }
 checkbutton:focus-visible > check:checked, checkbutton:focus-visible > check:indeterminate,
 checkbutton:focus-visible > radio:checked, checkbutton:focus-visible > radio:indeterminate {
-  box-shadow: inset 0 1px alpha(white, 0.25), 0 0 1px 3px @focus_color, 0 0 0 1px @bg_color;
+  box-shadow: inset 0 1px alpha(white, 0.25), 0 0 3px 2px @focus_glow;
 }
 notebook:focus-visible > header > tabs > tab:checked,
 row:focus-visible, listview > row:focus-visible, columnview row:focus-visible {

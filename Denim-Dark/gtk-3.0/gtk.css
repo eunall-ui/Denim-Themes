@@ -11,6 +11,7 @@
 @define-color selected_bg_color #5B7DB8;
 @define-color selected_fg_color #FFFFFF;
 @define-color focus_color #9DB8E8;   /* keyboard focus ring: light indigo */
+@define-color focus_glow @focus_color;   /* soft glow around focused buttons; the colour of the ring */
 @define-color check_color #2A86B5;   /* checked check and radio buttons: turquoise, as in Denim-Mid */
 @define-color accent_color #99602E;
 @define-color link_color #9DB8E8;
@@ -1188,13 +1189,13 @@ button:active, button:checked, check:active, radio:active, switch:active, scale 
 /* a ring of @focus_color around what the keyboard is on (GTK 3 draws it only after Tab or the arrow keys).
    GTK 3 rings the whole check button (box and label) and draws no ring on switches and tabs. */
 button:focus { outline: 2px solid @focus_color; outline-offset: 1px; -gtk-outline-radius: 999px; }
-/* denim buttons: a soft glow of @focus_color right at the edge instead of the ring. GTK 3 cannot blur an outline
+/* denim buttons: a soft glow of @focus_glow right at the edge instead of the ring. GTK 3 cannot blur an outline
    and a box-shadow cannot tell the keyboard from the mouse, so the glow also stays on a button that was clicked.
    Flat buttons, those in toolbars and header bars and linked ones (the next button would cover the glow) keep
    the ring, which only the keyboard shows. */
-button:not(.flat):not(.link):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 2px @focus_color; }
-button:not(.flat):not(.link):focus:active, button:not(.flat):not(.link):focus:checked { box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 0 3px 2px @focus_color; }
-button.gtkstyle-fallback:not(.flat):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 0 2px 1px -1px alpha(white, 0.4), inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 2px @focus_color; }
+button:not(.flat):not(.link):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 2px @focus_glow; }
+button:not(.flat):not(.link):focus:active, button:not(.flat):not(.link):focus:checked { box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 0 3px 2px @focus_glow; }
+button.gtkstyle-fallback:not(.flat):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 0 2px 1px -1px alpha(white, 0.4), inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 2px @focus_glow; }
 toolbar button:not(.flat):not(.link):focus, .toolbar button:not(.flat):not(.link):focus, headerbar button:not(.flat):not(.link):focus, treeview header button:not(.flat):not(.link):focus, notebook > header tab button:not(.flat):not(.link):focus, .xfce4-panel button:not(.flat):not(.link):focus { outline-style: solid; border-color: transparent; box-shadow: none; }
 .linked > button:not(.flat):not(.link):not(:only-child):focus { outline-style: solid; border-color: #474c55; box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42); }
 .linked > button:not(.flat):not(.link):not(:only-child):focus:hover, .linked > button:not(.flat):not(.link):not(:only-child):focus:active, .linked > button:not(.flat):not(.link):not(:only-child):focus:checked { border-color: #1a1b1d; }

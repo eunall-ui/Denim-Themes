@@ -19,13 +19,13 @@ For each state it writes into ../../gtk-3.0/assets and ../../gtk-4.0/assets, at 
   button-<state>-pill-full-v.png, -pill-t.png, -pill-mv.png, -pill-b.png
                             the same turned on its side (gloss on the left), for the vertical scrollbar sliders.
   button-<state>-glass-l.png, -glass-m.png, -glass-r.png, -glass-full.png
-                            the glass of the buttons: as the pill pieces, but without the rim, at BUTTON_GLASS.
-  button-<state>-big.png    (gtk-3.0 only) the glass without its rim, with a wider middle: stretched over the big
-                            picture buttons of Cinnamon's settings, where a rim would become a thick band.
+                            the "~" glass of the buttons, drawn by this script at BUTTON_GLASS; in the same pieces.
+  button-<state>-big.png    (gtk-3.0 only) the same wave drawn for a bigger size: stretched over the big
+                            picture buttons of Cinnamon's settings.
 The SVGs are the Carbonfibre glass overlays (32x32, overlay_border 6) without the background-coloured
 mask of the GTK 2 version: in GTK 3/4 the corners are clipped by CSS (border-radius: 5px).
 """
-import os, re, subprocess, tempfile
+import os, subprocess, tempfile
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -48,32 +48,29 @@ def faded(pic):
     return Image.merge("RGBA", (r, g, b, a.point(lambda v: int(round(v * GLASS_OPACITY)))))
 
 
-# the strength of the "~" glass of the buttons (1 = as in the SVG) for each state
-BUTTON_GLASS = {"normal": 0.51, "prelight": 0.51, "pressed": 0.51, "insensitive": 0.51}
+# the "~" glass of the buttons: its opacity at the wave, for each state. It fades towards the top of the button.
+BUTTON_GLASS = {"normal": 0.23, "prelight": 0.311, "pressed": 0.173, "insensitive": 0.138}
 
 
-def strength(pic, st):
-    pic = pic.copy()
-    pic.putalpha(pic.getchannel("A").point(lambda v: min(255, int(round(v * BUTTON_GLASS[st])))))
-    return pic
-
-
-def rimless(name):
-    """The path of a copy of the SVG without the two rectangles of its rim."""
-    svg = open(os.path.join(HERE, name + ".svg")).read()
-    for rim in ("rect2812", "rect2"):
-        svg = re.sub(r'<rect\b[^>]*?\bid="%s"[^>]*?/>' % rim, "", svg, flags=re.S)
-    src = os.path.join(tmp, name + "-rimless.svg")
+def wave(w, h, path, mid, low, opacity, k):
+    """A glass of w x h px, k times as large. The wave is point symmetric; mid is the height of its level
+    part, low that of its lower end, where the gradient ends."""
+    fade = 0.32            # the opacity at the top, as a share of that at the wave
+    end = opacity * (fade + (1 - fade) * low / mid)
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d"><linearGradient id="g" gradientUnits="userSpaceOnUse"'
+           ' x1="0" x2="0" y1="0" y2="%g"><stop offset="0" stop-color="#fff" stop-opacity="%.4f"/>'
+           '<stop offset="1" stop-color="#fff" stop-opacity="%.4f"/></linearGradient><path fill="url(#g)" d="%s"/></svg>'
+           % (w, h, low, opacity * fade, end, path))
+    src = os.path.join(tmp, "wave.svg")
     with open(src, "w") as f:
         f.write(svg)
-    return src
+    subprocess.run(["rsvg-convert", "-z", str(k), src, "-o", src + ".png"], check=True)
+    return Image.open(src + ".png").convert("RGBA")
 
 
-def button_glass(name, k):
-    """The glass of the buttons: no rim (CSS draws the edge and its light), without the empty margin of the SVG."""
-    src = rimless(name)
-    subprocess.run(["rsvg-convert", "-w", str(128 * k), "-h", str(128 * k), src, "-o", src + ".png"], check=True)
-    return Image.open(src + ".png").convert("RGBA").crop((5 * k, 5 * k, 123 * k, 115 * k))
+def button_glass(st, k):
+    """The glass of a button with one line of text: the two 15px ends side by side."""
+    return wave(30, 27, "M0,0H30V6.5C29,11 25,13.5 20,13.5H10C5,13.5 1,16 0,20.5Z", 13.5, 21, BUTTON_GLASS[st], 4 * k)
 
 
 def render(name, px):
@@ -82,19 +79,9 @@ def render(name, px):
     return Image.open(out).convert("RGBA")
 
 
-def big_glass(name, k):
-    """The glass without the two rectangles of its rim, the halves 32 units apart (the middle column repeated)."""
-    src = rimless(name)
-    q = 8 * k        # pixels per unit; halved at the end
-    subprocess.run(["rsvg-convert", "-w", str(32 * q), "-h", str(32 * q), src, "-o", src + ".png"], check=True)
-    im = Image.open(src + ".png").convert("RGBA")
-    left, right, top, bottom, mid = int(1.3 * q), int(30.7 * q), int(1.5 * q), int(28.6 * q), 16 * q
-    half, gap = mid - left, 32 * q
-    out = Image.new("RGBA", (half + gap + right - mid, bottom - top))
-    out.paste(im.crop((left, top, mid, bottom)), (0, 0))
-    out.paste(im.crop((mid, top, mid + 1, bottom)).resize((gap, bottom - top)), (half, 0))
-    out.paste(im.crop((mid, top, right, bottom)), (half + gap, 0))
-    return out.resize((out.width // 2, out.height // 2), Image.LANCZOS)
+def big_glass(st, k):
+    """The same wave, drawn for the big picture buttons."""
+    return wave(92, 66, "M0,0H92V16C89,27 80,33 68,33H24C12,33 3,39 0,50Z", 33, 50, BUTTON_GLASS[st], 2 * k)
 
 
 def ring(im, inset):
@@ -147,10 +134,10 @@ for k in (1, 2):
         for n, pic in parts.items():
             for o in OUTS:
                 faded(pic).save(os.path.join(o, n + suf + ".png"))
-        glass = strength(button_glass(name, k), st)
+        glass = button_glass(st, k)
         w, h = glass.size
         for n, box in (("l", (0, 0, w // 2, h)), ("m", (w // 2, 0, w // 2 + 1, h)), ("r", (w // 2, 0, w, h)), ("full", (0, 0, w, h))):
             for o in OUTS:
                 glass.crop(box).save(os.path.join(o, "button-%s-glass-%s%s.png" % (st, n, suf)))
-        strength(big_glass(name, k), st).save(os.path.join(OUTS[0], "button-%s-big%s.png" % (st, suf)))
+        big_glass(st, k).save(os.path.join(OUTS[0], "button-%s-big%s.png" % (st, suf)))
 print("button images rebuilt in", ", ".join(os.path.normpath(o) for o in OUTS))

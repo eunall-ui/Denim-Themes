@@ -195,6 +195,17 @@ for name, track, x in (("toggle-off", gradient("t", mix(trough, "#000000", 0.25)
     svg(name, 46, 26, '<rect x="0.5" y="1.5" width="45" height="23" rx="11.5" fill="url(#t)" stroke="%s"/>'
         '<circle cx="%d" cy="13" r="9.5" fill="url(#k)" stroke="%s"/>' % (edge, x, edge), track + KNOB)
 
+# the dot under an open window, as in the dock of GNOME Shell. St can't place a background image at an edge, but it
+# scales one to the height of the panel (background-size: contain): hence a narrow image, twice the size of a 40px panel
+dots = accent, shade(accent, 1.45)
+if sum(abs(a - b) for a, b in zip(rgb(accent), rgb(panel))) < 100:       # wine red on cranberry (Denim-Holiday): gold instead
+    dots = mix(g("accent_fg"), accent, 0.25), g("accent_fg")
+for suffix, c in zip(("", "-focus"), dots):
+    dot = '<circle cx="%%d" cy="%%d" r="5.5" fill="%s" stroke="#000000" stroke-opacity="0.45" stroke-width="2"/>' % c
+    svg("running%s-bottom" % suffix, 40, 80, dot % (20, 72))
+    svg("running%s-left" % suffix, 80, 40, dot % (8, 20))
+    svg("running%s-right" % suffix, 80, 40, dot % (72, 20))
+
 line = mix(bg, fg, 0.5)
 OFF, ON = 'fill="%s" stroke="%s"' % (trough, line), 'fill="%s" stroke="%s"' % (check, shade(check, 0.6))
 BOX, RING = '<rect x="2.5" y="2.5" width="15" height="15" rx="4" %s/>', '<circle cx="10" cy="10" r="7.5" %s/>'

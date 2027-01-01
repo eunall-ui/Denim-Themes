@@ -73,17 +73,23 @@ $glass_strong: rgba(255, 255, 255, 0.28);
 
 .panel-launchers .launcher:hover { background-color: $glass; }
 
-// open windows: a copper line, as the running dots of the dock; the focused one is lit as well
+// open windows: a dot in the accent colour, as in the dock of GNOME Shell; the focused one is lit as well
+@mixin running_dot($suffix: "") {
+  background-size: contain;
+  &, &.top, &.bottom { background-image: url("running#{$suffix}-bottom.svg"); }
+  &.left { background-image: url("running#{$suffix}-left.svg"); }
+  &.right { background-image: url("running#{$suffix}-right.svg"); }
+}
+.window-list-item-box { @include running_dot; }
 .grouped-window-list-item-box, .window-list-item-box {
   color: $panel_fg;
-  border-color: transparent;
+  &, &:active, &:focus { border-color: transparent; }
 
   &:hover { background-color: $glass; }
-  &:active { border-color: $accent; }
-  &:focus { background-color: $glass_strong; border-color: $accent_light; }
+  &:active { @include running_dot; }
+  &:focus { background-color: $glass_strong; @include running_dot("-focus"); }
   .progress { background-color: transparentize($accent, 0.3); }
 }
-.window-list-item-box { border-color: transparentize($accent, 0.25); }
 .grouped-window-list-item-demands-attention, .window-list-item-demands-attention { background-color: transparentize($error_color, 0.35); }
 .grouped-window-list-badge { background-color: $bg_color; color: $fg_color; }
 .grouped-window-list-notifications-badge { background-color: $error_color; color: white; }

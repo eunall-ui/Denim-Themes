@@ -1904,21 +1904,40 @@ StScrollBar StButton#hhandle {
 .panel-launchers .launcher:hover {
   background-color: rgba(255, 255, 255, 0.18); }
 
+.window-list-item-box {
+  background-size: contain; }
+  .window-list-item-box, .window-list-item-box.top, .window-list-item-box.bottom {
+    background-image: url("assets/running-bottom.svg"); }
+  .window-list-item-box.left {
+    background-image: url("assets/running-left.svg"); }
+  .window-list-item-box.right {
+    background-image: url("assets/running-right.svg"); }
+
 .grouped-window-list-item-box, .window-list-item-box {
-  color: #ffffff;
-  border-color: transparent; }
+  color: #ffffff; }
+  .grouped-window-list-item-box, .grouped-window-list-item-box:active, .grouped-window-list-item-box:focus, .window-list-item-box, .window-list-item-box:active, .window-list-item-box:focus {
+    border-color: transparent; }
   .grouped-window-list-item-box:hover, .window-list-item-box:hover {
     background-color: rgba(255, 255, 255, 0.18); }
   .grouped-window-list-item-box:active, .window-list-item-box:active {
-    border-color: #B87333; }
+    background-size: contain; }
+    .grouped-window-list-item-box:active, .grouped-window-list-item-box:active.top, .grouped-window-list-item-box:active.bottom, .window-list-item-box:active, .window-list-item-box:active.top, .window-list-item-box:active.bottom {
+      background-image: url("assets/running-bottom.svg"); }
+    .grouped-window-list-item-box:active.left, .window-list-item-box:active.left {
+      background-image: url("assets/running-left.svg"); }
+    .grouped-window-list-item-box:active.right, .window-list-item-box:active.right {
+      background-image: url("assets/running-right.svg"); }
   .grouped-window-list-item-box:focus, .window-list-item-box:focus {
     background-color: rgba(255, 255, 255, 0.28);
-    border-color: #f0a865; }
+    background-size: contain; }
+    .grouped-window-list-item-box:focus, .grouped-window-list-item-box:focus.top, .grouped-window-list-item-box:focus.bottom, .window-list-item-box:focus, .window-list-item-box:focus.top, .window-list-item-box:focus.bottom {
+      background-image: url("assets/running-focus-bottom.svg"); }
+    .grouped-window-list-item-box:focus.left, .window-list-item-box:focus.left {
+      background-image: url("assets/running-focus-left.svg"); }
+    .grouped-window-list-item-box:focus.right, .window-list-item-box:focus.right {
+      background-image: url("assets/running-focus-right.svg"); }
   .grouped-window-list-item-box .progress, .window-list-item-box .progress {
     background-color: rgba(184, 115, 51, 0.7); }
-
-.window-list-item-box {
-  border-color: rgba(184, 115, 51, 0.75); }
 
 .grouped-window-list-item-demands-attention, .window-list-item-demands-attention {
   background-color: rgba(184, 50, 28, 0.65); }

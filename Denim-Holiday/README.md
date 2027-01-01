@@ -56,7 +56,7 @@ editing the results:
 
     python3 assets-src/cinnamon/make-cinnamon.py        # needs Pillow and sassc
 
-* `_denim.scss`: the look: cranberry denim panel and buttons, mulled wine lines under open windows, pine green selection. The
+* `_denim.scss`: the look: cranberry denim panel and buttons, gold dots under open windows, pine green selection. The
   buttons are the GTK ones: their edge, lines and glass are SVGs that the script draws from the `@button_*` colours.
 * `upstream/`: the stylesheet of Cinnamon's default theme, unchanged; it gives every element its shape and size.
 * `_legacy.scss`: names that only older Cinnamon versions use.

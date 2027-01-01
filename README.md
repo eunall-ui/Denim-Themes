@@ -7,7 +7,8 @@ GTK themes with denim pill buttons, derived from Carbonfibre (Emrah Ünal, 2008)
 * **[Denim-Dark](Denim-Dark/README.md)** — dark: warm dark grey, light indigo selection, copper accents, raw denim buttons with white text.
 * **[Denim-Holiday](Denim-Holiday/README.md)** — *Denim - Holiday Edition*, a limited edition of Denim-Mid: warm sand, pine green selection, mulled wine accents, cranberry denim buttons with white text.
 
-All of them cover GTK 2, GTK 3, GTK 4, GNOME Shell and the Xfce window manager (Xfwm4).
+All of them cover GTK 2, GTK 3, GTK 4, GNOME Shell and the Xfce window manager (Xfwm4). Denim-Dark also has a
+first version for the Cinnamon desktop.
 
 ![Denim-Dark, Denim-Mid and Denim-Beach](screenshots/denim-themes-overview.png)
 
@@ -66,6 +67,19 @@ or `Denim-Dark-xhdpi` in Settings → Window Manager: the same frames drawn at t
 GTK part stays `Denim-Beach` etc.). A bold title font (Settings → Window Manager → Title font) looks like the header bars. The title bar is 36px
 high, as high as the header bars; for a lower one, run `assets-src/xfwm4/make-xfwm4.py --height 30` in the
 theme's folder (see the theme's README).
+
+### Cinnamon
+
+Denim-Dark has a `cinnamon` folder for the panel, the menus, the calendar, the notifications and the dialogs (the
+other themes do not have one yet). After copying the themes as above, choose Denim-Dark in System Settings → Themes
+for both *Applications* and *Desktop*, or:
+
+    gsettings set org.cinnamon.desktop.interface gtk-theme 'Denim-Dark'
+    gsettings set org.cinnamon.theme name 'Denim-Dark'
+
+The window frames come from the GTK 3 part, so they need no setting of their own.
+
+![Denim-Dark in Cinnamon](screenshots/denim-dark-cinnamon.png)
 
 ## Wallpapers
 

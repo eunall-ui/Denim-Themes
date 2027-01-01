@@ -1,0 +1,73 @@
+// Names of older Cinnamon versions that upstream/ no longer has, in the same look.
+
+.modal-dialog {
+  border-radius: 10px;
+  background-color: $bg_color;
+  border: 1px solid $borders_color;
+  color: $fg_color;
+  padding: 24px 36px;
+}
+.modal-dialog-button-box { spacing: 12px; padding-top: 18px; }
+.modal-dialog-button { padding: 5px 24px; font-weight: bold; }
+.run-dialog-label { padding-bottom: 12px; text-align: center; font-size: 1.3em; font-weight: bold; }
+
+.popup-menu-boxpointer, .keyboard-subkeys {
+  -arrow-border-radius: 8px;
+  -arrow-background-color: $bg_color;
+  -arrow-border-width: 1px;
+  -arrow-border-color: $borders_color;
+  -arrow-base: 20px;
+  -arrow-rise: 10px;
+}
+
+.osd-window {
+  background-color: transparentize($bg_color, 0.04);
+  border: 1px solid $borders_color;
+  border-radius: 8px;
+  padding: 20px;
+  color: $fg_color;
+  spacing: 1em;
+
+  .level { height: 0.7em; border-radius: 0.3em; background-color: $trough; }
+  .level-bar { border-radius: 0.3em; background-color: $accent; }
+}
+.workspace-osd { color: $fg_color; font-weight: bold; font-size: 3em; }
+.monitor-label { color: black; padding: 10px; text-align: center; }
+
+.toggle-switch-us, .toggle-switch-intl {
+  background-image: url("toggle-off.svg");
+  &:checked { background-image: url("toggle-on.svg"); }
+}
+
+.menu-top-box { spacing: 10px; }
+.notification-applet-container { max-height: 100px; }
+
+#keyboard { background-color: $bg_color; }
+.keyboard-layout { spacing: 10px; padding: 10px; }
+.keyboard-row { spacing: 15px; }
+.keyboard-key {
+  min-height: 30px;
+  min-width: 30px;
+  font-size: 1.2em;
+  font-weight: bold;
+  border-radius: 8px;
+  border: 1px solid $borders_color;
+  background-color: $hover_bg;
+  color: $fg_color;
+
+  &:hover, &:checked { background-color: $pressed_bg; }
+  &:active { background-color: $selected_bg; color: $selected_fg; }
+  &:grayed { color: $insensitive_fg_color; }
+}
+.keyboard-subkeys { color: $fg_color; padding: 5px; -boxpointer-gap: 5px; }
+
+// Cinnamon 6.6: the "choose an audio device" dialog
+.audio-device-selection-dialog .audio-selection-box { spacing: 12px; }
+.audio-selection-device {
+  border: 1px solid $borders_color;
+  border-radius: 8px;
+  &:hover, &:focus { background-color: $hover_bg; }
+  &:active { background-color: $selected_bg; color: $selected_fg; }
+}
+.audio-selection-device-box { padding: 12px; spacing: 12px; }
+.audio-selection-device-icon { icon-size: 64px; }

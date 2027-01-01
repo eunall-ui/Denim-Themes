@@ -63,6 +63,21 @@ when a window is not a whole number of tiles wide the pattern breaks where they 
 that spot (`title4()`).
 Choose the frames in Settings → Window Manager, or `xfconf-query -c xfwm4 -p /general/theme -s 'Denim-Dark'`.
 
+## Cinnamon
+
+`cinnamon/` (the stylesheet and its images) is made by `assets-src/cinnamon/make-cinnamon.py` from the colours of
+`gtk-3.0/gtk.css` and the denim of `gtk-3.0/assets`. After a change of colours or denim, run it again instead of
+editing the results:
+
+    python3 assets-src/cinnamon/make-cinnamon.py        # needs Pillow and sassc
+
+* `_denim.scss`: the look: raw denim panel and buttons, copper lines under open windows, light indigo selection.
+* `upstream/`: the stylesheet of Cinnamon's default theme, unchanged; it gives every element its shape and size.
+* `_legacy.scss`: names that only older Cinnamon versions use.
+
+`cinnamon/thumbnail.png` (the picture in System Settings → Themes) is a screenshot, not made by the script.
+Tried in Cinnamon 6.6.9 and 6.0.4. Choose it with `gsettings set org.cinnamon.theme name 'Denim-Dark'`.
+
 ## License
 
 GNU GPL version 2 or (at your option) any later version, see [LICENSE](LICENSE).

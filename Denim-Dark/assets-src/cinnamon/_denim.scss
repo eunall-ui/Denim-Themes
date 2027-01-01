@@ -1,0 +1,213 @@
+// The denim look on top of Cinnamon's own shapes (upstream/). Same palette as gnome-shell/overrides.css.
+// St, the toolkit of Cinnamon, draws one background image per element over the background colour, so a
+// denim element has the tile as its image and its light and shadow as border and box-shadow.
+
+$rim: #1a1b1d;                                   // the dark rim of the GTK buttons
+$glass: rgba(255, 255, 255, 0.18);               // hover on the denim of the panel
+$glass_strong: rgba(255, 255, 255, 0.28);
+
+@mixin denim($image: "denim", $fallback: $denim) {
+  background-color: $fallback;
+  background-image: url("#{$image}.png");
+  background-repeat: repeat;
+  color: $button_fg;
+}
+
+@mixin selected {
+  background-color: $selected_bg;
+  color: $selected_fg;
+}
+
+// a pill of denim, as the GTK buttons
+@mixin denim_button {
+  @include denim;
+  border: 1px solid $rim;
+  border-radius: 999px;
+  text-shadow: 0 1px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.12);
+
+  &:hover, &:focus:hover { @include denim("denim-hover", $denim_hover); border: 1px solid $rim; }
+  &:focus { border: 1px solid $focus; }
+  &:active, &:checked, &:active:hover, &:active:focus { @include denim("denim-pressed", $denim_pressed); }
+  &:insensitive {
+    background-image: none;
+    background-color: transparentize($fg_color, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    color: transparentize($fg_color, 0.6);
+  }
+}
+
+// ---- panel: raw denim ------------------------------------------------------------------------------
+
+.panel-top, .panel-bottom, .panel-left, .panel-right { @include denim; }
+// the dark seam between the panel and the desktop, with the light line of the glass next to it
+.panel-top { border-bottom: 1px solid $rim; box-shadow: none; }
+.panel-bottom { border-top: 1px solid $rim; box-shadow: none; }
+.panel-left { border-right: 1px solid $rim; box-shadow: none; }
+.panel-right { border-left: 1px solid $rim; box-shadow: none; }
+
+.applet-box {
+  color: $button_fg;
+  &:hover { background-color: $glass; color: $button_fg; }
+  &:checked { background-color: $glass_strong; color: $button_fg; }
+}
+.applet-label, .applet-icon, .system-status-icon { color: $button_fg; }
+.applet-separator-line, .applet-separator-line-vertical { background: transparentize($button_fg, 0.7); }
+.applet-cornerbar { background-color: $glass; border: 1px solid transparentize($button_fg, 0.7); }
+.applet-cornerbar-box:hover > .applet-cornerbar { background-color: $glass_strong; }
+
+.panel-launchers .launcher:hover { background-color: $glass; }
+
+// open windows: a copper line, as the running dots of the dock; the focused one is lit as well
+.grouped-window-list-item-box, .window-list-item-box {
+  color: $button_fg;
+  border-color: transparent;
+
+  &:hover { background-color: $glass; }
+  &:active { border-color: $accent; }
+  &:focus { background-color: $glass_strong; border-color: $accent_light; }
+  .progress { background-color: transparentize($accent, 0.3); }
+}
+.window-list-item-box { border-color: transparentize($accent, 0.25); }
+.grouped-window-list-item-demands-attention, .window-list-item-demands-attention { background-color: transparentize($error_color, 0.35); }
+.grouped-window-list-badge { background-color: $bg_color; color: $fg_color; }
+.grouped-window-list-notifications-badge { background-color: $error_color; color: white; }
+.grouped-window-list-thumbnail-menu .item-box:selected { @include selected; }
+.grouped-window-list-scrollbox-button {
+  color: $button_fg;
+  &:hover { background-color: $glass; color: $button_fg; }
+  &:active { background-color: $glass_strong; color: $button_fg; }
+}
+
+.workspace-button {
+  border: 1px solid transparentize($button_fg, 0.75);
+  background-color: transparent;
+  color: transparentize($button_fg, 0.25);
+
+  &:hover { background-color: $glass; color: $button_fg; }
+  &:shaded { background-color: rgba(0, 0, 0, 0.25); }
+  &:outlined, &:outlined:hover { background-color: $accent; border-color: $rim; color: white; }
+}
+.workspace-graph .workspace {
+  border: 1px solid transparentize($button_fg, 0.7);
+  background-color: rgba(0, 0, 0, 0.25);
+  &:active { border-color: $accent_light; }
+}
+
+// ---- menus -----------------------------------------------------------------------------------------
+
+.popup-menu-content, .popup-combo-menu { border-radius: 8px; }
+.appmenu-sidebar { border-radius: 8px 0 0 8px; }
+
+// Cinnamon marks the pointed item :active
+.popup-menu-item:active, .popup-sub-menu .popup-menu-item:active, .popup-combobox-item:active { @include selected; }
+.popup-sub-menu { background-color: $base_color; }
+
+.appmenu-application-button-selected, .appmenu-category-button-selected,
+.menu-application-button-selected, .menu-category-button-selected { @include selected; }
+.appmenu-application-button-selected .appmenu-application-button-description { color: transparentize($selected_fg, 0.2); }
+.appmenu-category-button:hover, .menu-category-button:hover, .appmenu-sidebar-button:hover, .menu-favorites-button:hover {
+  background-color: $hover_bg;
+}
+// log out, lock and shut down: round denim buttons
+.appmenu-system-button, .appmenu-sidebar .appmenu-system-button {
+  &, &-lock, &-logout, &-shutdown { @include denim_button; }
+  &-lock:hover, &-logout:hover { @include denim("denim-hover", $denim_hover); }
+  &-shutdown { color: $destructive_fg; }
+  &-shutdown:hover { @include denim("denim-hover", $denim_hover); color: $destructive_fg; }
+}
+
+// ---- entries ---------------------------------------------------------------------------------------
+
+#appmenu-search-entry, #menu-search-entry, .run-dialog-entry, .prompt-dialog-password-entry,
+.expo-workspaces-name-entry, #notification StEntry {
+  background-color: $entry_bg;
+  color: $text_color;
+  border: 1px solid $borders_color;
+  border-radius: 5px;
+  caret-color: $text_color;
+  selected-color: $selected_fg;
+  selection-background-color: $selected_bg;
+
+  &:focus { border: 1px solid $focus; background-color: $entry_bg; color: $text_color; }
+}
+
+// ---- buttons ---------------------------------------------------------------------------------------
+
+.dialog .dialog-button, .modal-dialog-button, .notification-button, .notification-icon-button,
+.button, .icon-button, .sound-player StButton { @include denim_button; }
+
+// the texts of .suggested-action and .destructive-action in the GTK theme
+.dialog .dialog-button:default { @include denim; color: $accent_fg; border-radius: 999px; border: 1px solid $rim;
+  &:hover { @include denim("denim-hover", $denim_hover); color: $accent_fg; }
+  &:focus { border: 1px solid $focus; }
+  &:active { @include denim("denim-pressed", $denim_pressed); color: $accent_fg; }
+}
+.dialog .dialog-button:destructive-action { @include denim; color: $destructive_fg; border-radius: 999px; border: 1px solid $rim;
+  &:hover { @include denim("denim-hover", $denim_hover); color: $destructive_fg; }
+  &:focus { border: 1px solid $focus; }
+  &:active { @include denim("denim-pressed", $denim_pressed); color: $destructive_fg; }
+}
+
+.button.flat, .icon-button.flat, .sound-player StButton:small {
+  background-image: none;
+  background-color: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: $fg_color;
+  &:hover { background-image: none; background-color: $hover_bg; color: $fg_color; }
+  &:active, &:checked { background-image: none; background-color: $pressed_bg; color: $fg_color; }
+}
+
+// ---- calendar --------------------------------------------------------------------------------------
+
+.calendar-day-base:hover { background-color: $hover_bg; }
+.calendar-not-today:selected { @include selected; }
+.calendar-today, .calendar-today:hover, .calendar-today:selected {
+  background-color: $accent;
+  color: white;
+  font-weight: bold;
+  box-shadow: none;
+}
+.calendar-nonwork-day, .calendar-other-month-day { color: transparentize($fg_color, 0.45); }
+.calendar-event-button:hover { background-color: $hover_bg; }
+
+// ---- dialogs, notifications, pop-ups --------------------------------------------------------------
+
+.dialog { border-radius: 10px; }
+#notification, .dialog, .popup-menu-content { border: 1px solid $borders_color; }
+.dialog-list .dialog-list-box .dialog-list-item:selected { @include selected; }
+#Tooltip {
+  background-color: $tooltip_bg;
+  color: $tooltip_fg;
+  border: 1px solid $borders_color;
+  border-radius: 5px;
+  padding: 6px 9px;
+}
+.switcher-list { border-radius: 10px; }
+.switcher-list .item-box:selected { @include selected; border-color: transparent; }
+.tile-preview { background-color: transparentize($selected_bg, 0.7); border: 1px solid $selected_bg; }
+
+// ---- sliders and levels: copper ------------------------------------------------------------------
+
+.slider, .popup-slider-menu-item {
+  color: $knob;
+  -slider-background-color: $trough;
+  -slider-active-background-color: $accent;
+}
+.sound-player .slider { -slider-background-color: $trough; -slider-active-background-color: $accent; }
+.media-keys-osd .level {
+  -barlevel-background-color: $trough;
+  -barlevel-active-background-color: $accent;
+  -barlevel-amplify-color: $error_color;
+}
+.media-keys-osd .level-bar { background-color: $accent; }
+.workspace-switch-osd-indicator:active { background-color: $accent; }
+
+// ---- scrollbars ------------------------------------------------------------------------------------
+
+StScrollBar StBin#trough { background-color: $trough; }
+StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
+  background-color: $knob;
+  &:hover { background-color: $selected_bg; }
+}

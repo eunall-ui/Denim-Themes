@@ -1594,9 +1594,15 @@ toolbar stackswitcher > button:not(:hover):not(:active):not(:checked):not(:disab
    warning in the terminal, if it isn't there.
    ========================================================================== */
 /* the other pane of a split window (F3) */
-.nemo-window .nemo-inactive-pane .view:not(:selected), .nemo-window .nemo-inactive-pane iconview { background-color: mix(@base_color, @bg_color, 0.6); }
+.nemo-window .nemo-inactive-pane .view:not(:selected):not(.rubberband), .nemo-window .nemo-inactive-pane iconview:not(.rubberband) { background-color: mix(@base_color, @bg_color, 0.6); }
 /* the box for a new name under an icon */
 .nemo-window .nemo-window-pane widget.entry { border: 1px solid @selected_bg_color; border-radius: 3px; background-color: @base_color; color: @text_color; }
 .nemo-window .nemo-window-pane widget.entry:selected { background-color: @selected_bg_color; color: @selected_fg_color; }
 /* the line of text at the bottom of the files, when the status bar is off */
 .floating-bar { border: 1px solid @edge_dark; border-bottom-width: 0; border-radius: 3px 3px 0 0; background-color: @selected_bg_color; color: @selected_fg_color; }
+
+/* the rectangle that is drawn to select files or icons: see-through, in the selection colour. Nemo draws it with the
+   style of its file area (.view.rubberband), whose background would fill it */
+rubberband, .rubberband, .view.rubberband, iconview.rubberband, .content-view.rubberband, .content-view rubberband {
+  border: 1px solid @selected_bg_color; border-radius: 0; background-color: alpha(@selected_bg_color, 0.3); background-image: none;
+}

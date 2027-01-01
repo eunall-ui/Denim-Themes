@@ -1494,3 +1494,8 @@ headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
                     linear-gradient(@button_edge_pressed, @button_edge_pressed);
 }
+
+/* the rectangle that is drawn to select files or icons: see-through, in the selection colour */
+rubberband, .content-view > rubberband {
+  border: 1px solid @selected_bg_color; border-radius: 0; background-color: alpha(@selected_bg_color, 0.3); background-image: none;
+}

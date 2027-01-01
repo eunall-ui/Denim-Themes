@@ -9,11 +9,11 @@ GTK themes with denim pill buttons, derived from Carbonfibre (Emrah Ünal, 2008)
 
 All of them cover GTK 2, GTK 3, GTK 4, GNOME Shell, Cinnamon and the Xfce window manager (Xfwm4).
 
-![Denim-Dark, Denim-Mid and Denim-Beach](screenshots/denim-themes-overview.png)
+![Denim-Dark, Denim-Holiday, Denim-Mid and Denim-Beach](screenshots/denim-themes-overview.png)
 
 ## Screenshots
 
-GTK 4 widgets in each theme:
+GTK 3 widgets in each theme, on its wallpaper:
 
 **Denim-Beach**
 

@@ -18,10 +18,12 @@ For each state it writes into ../../gtk-3.0/assets and ../../gtk-4.0/assets, at 
                             switch sliders), where two halves could leave a seam at an odd width.
   button-<state>-pill-full-v.png, -pill-t.png, -pill-mv.png, -pill-b.png
                             the same turned on its side (gloss on the left), for the vertical scrollbar sliders.
+  button-<state>-big.png    (gtk-3.0 only) the glass without its rim, with a wider middle: stretched over the big
+                            picture buttons of Cinnamon's settings, where a rim would become a thick band.
 The SVGs are the Carbonfibre glass overlays (32x32, overlay_border 6) without the background-coloured
 mask of the GTK 2 version: in GTK 3/4 the corners are clipped by CSS (border-radius: 5px).
 """
-import os, subprocess, tempfile
+import os, re, subprocess, tempfile
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +40,26 @@ def render(name, px):
     out = os.path.join(tmp, "%s-%d.png" % (name, px))
     subprocess.run(["rsvg-convert", "-w", str(px), "-h", str(px), os.path.join(HERE, name + ".svg"), "-o", out], check=True)
     return Image.open(out).convert("RGBA")
+
+
+def big_glass(name, k):
+    """The glass without the two rectangles of its rim, the halves 32 units apart (the middle column repeated)."""
+    svg = open(os.path.join(HERE, name + ".svg")).read()
+    for rim in ("rect2812", "rect2"):
+        svg = re.sub(r'<rect\b[^>]*?\bid="%s"[^>]*?/>' % rim, "", svg, flags=re.S)
+    src = os.path.join(tmp, name + "-big.svg")
+    with open(src, "w") as f:
+        f.write(svg)
+    q = 8 * k        # pixels per unit; halved at the end
+    subprocess.run(["rsvg-convert", "-w", str(32 * q), "-h", str(32 * q), src, "-o", src + ".png"], check=True)
+    im = Image.open(src + ".png").convert("RGBA")
+    left, right, top, bottom, mid = int(1.3 * q), int(30.7 * q), int(1.5 * q), int(28.6 * q), 16 * q
+    half, gap = mid - left, 32 * q
+    out = Image.new("RGBA", (half + gap + right - mid, bottom - top))
+    out.paste(im.crop((left, top, mid, bottom)), (0, 0))
+    out.paste(im.crop((mid, top, mid + 1, bottom)).resize((gap, bottom - top)), (half, 0))
+    out.paste(im.crop((mid, top, right, bottom)), (half + gap, 0))
+    return out.resize((out.width // 2, out.height // 2), Image.LANCZOS)
 
 
 def ring(im, inset):
@@ -90,4 +112,5 @@ for k in (1, 2):
         for n, pic in parts.items():
             for o in OUTS:
                 pic.save(os.path.join(o, n + suf + ".png"))
+        big_glass(name, k).save(os.path.join(OUTS[0], "button-%s-big%s.png" % (st, suf)))
 print("button images rebuilt in", ", ".join(os.path.normpath(o) for o in OUTS))

@@ -725,6 +725,7 @@ entry:disabled > text, spinbutton:disabled > text { color: @text_insensitive; }
    ========================================================================== */
 button {
   border: 1px solid #474c55;
+  border-top-color: #1a1b1d;   /* no lighter than the dark line of the groove above it: a light edge looks like a gap */
   /* background-clip: padding-box (below): the opaque border alone makes the (antialiased) edge */
   border-radius: 999px;
   border-image: none;
@@ -775,7 +776,7 @@ button:active, button:checked, button:hover:active, button:hover:checked {
   box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 -1px 1px alpha(black, .6), 0 1px 1px alpha(white, 0.42);
 }
 button:disabled, button:disabled:checked {
-  border-color: #3e4045;
+  border-color: #1a1b1d #3e4045 #3e4045;
   border-image: none;
   background-image: -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-l.png")), cross-fade(85% url("assets/button-insensitive-pill-l@2.png"))),
                     -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-r.png")), cross-fade(85% url("assets/button-insensitive-pill-r@2.png"))),
@@ -889,6 +890,7 @@ combobox entry + button:checked, combobox entry + button:disabled,
 }
 /* the groove around a button: a light line under it and, its mirror image, a dark one above it. The lower button of
    a vertical group has no dark line: it would cross the joint and stick out at both sides */
+.linked.vertical > button:not(.flat):not(.link):not(:first-child):not(:hover):not(:active):not(:checked):not(:disabled) { border-top-color: #474c55; }
 .linked.vertical > button:not(.flat):not(.link):not(:first-child) { box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42); }
 .linked.vertical > button:not(.flat):not(.link):not(:first-child):active, .linked.vertical > button:not(.flat):not(.link):not(:first-child):checked { box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 1px 1px alpha(white, 0.42); }
 .linked.vertical > button:not(.flat):not(.link):not(:first-child):disabled { box-shadow: inset 2px 0 2px -1px alpha(white, 0.25), inset -2px 0 2px -1px alpha(white, 0.25), 0 1px 1px alpha(white, 0.42); }

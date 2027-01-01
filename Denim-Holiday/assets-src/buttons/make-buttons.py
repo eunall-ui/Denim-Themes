@@ -18,6 +18,12 @@ For each state it writes into ../../gtk-3.0/assets and ../../gtk-4.0/assets, at 
                             switch sliders), where two halves could leave a seam at an odd width.
   button-<state>-pill-full-v.png, -pill-t.png, -pill-mv.png, -pill-b.png
                             the same turned on its side (gloss on the left), for the vertical scrollbar sliders.
+  button-<state>-glass-l.png, -glass-r.png, -glass-full.png
+                            the "~" glass of the buttons, drawn by this script at BUTTON_GLASS; the middle is
+                            a gradient in gtk.css (@button_glass): change both. -l and -r hold the ends of
+                            a pill and, below them, the halves of a round button.
+  button-<state>-big.png    (gtk-3.0 only) the same wave drawn for a bigger size: stretched over the big
+                            picture buttons of Cinnamon's settings.
 The SVGs are the Carbonfibre glass overlays (32x32, overlay_border 6) without the background-coloured
 mask of the GTK 2 version: in GTK 3/4 the corners are clipped by CSS (border-radius: 5px).
 """
@@ -44,10 +50,56 @@ def faded(pic):
     return Image.merge("RGBA", (r, g, b, a.point(lambda v: int(round(v * GLASS_OPACITY)))))
 
 
+# the "~" glass of the buttons, for each state: its opacity at the middle of the wave, where it is brightest, and at
+# the top and side edges. The same numbers are in gtk.css: @button_glass* and @button_glass_edge*.
+BUTTON_GLASS = {"normal": (0.15, 0.1), "prelight": (0.2, 0.15), "pressed": (0.112, 0.075), "insensitive": (0.09, 0.06)}
+
+
+# The wave: its level part lies at 10 of the 27px; its ends are 13 x 8px and leave
+# the level part with no jump in curvature. gtk.css holds the height of the level part too (37.04%).
+def wave(w, h, path, mid, st, k, cx=None, rx=None):
+    """A glass of w x h px, k times as large. The wave is point symmetric; mid is the height of its level part.
+    The light is an ellipse around the middle of the wave that reaches the top and, unless cx and rx say
+    otherwise, the sides."""
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d"><radialGradient id="g" gradientUnits="userSpaceOnUse"'
+           ' cx="0" cy="0" r="1" gradientTransform="matrix(%g,0,0,%g,%g,%g)"><stop offset="0" stop-color="#fff" stop-opacity="%g"/>'
+           '<stop offset="1" stop-color="#fff" stop-opacity="%g"/></radialGradient><path fill="url(#g)" d="%s"/></svg>'
+           % ((w, h, rx or w / 2, mid, w / 2 if cx is None else cx, mid) + BUTTON_GLASS[st] + (path,)))
+    src = os.path.join(tmp, "wave.svg")
+    with open(src, "w") as f:
+        f.write(svg)
+    subprocess.run(["rsvg-convert", "-z", str(k), src, "-o", src + ".png"], check=True)
+    return Image.open(src + ".png").convert("RGBA")
+
+
+def button_glass(st, k):
+    """The glass of a button with one line of text: the whole of it (30px wide, a round button), and its left and
+    right 15px as the ends of a pill. The middle of a pill (a gradient in gtk.css) takes the inner INNER of
+    the radius of the light, its ends the rest. Each end is at the top of an image 3 times as high, with the
+    half of the round button at the bottom; gtk.css shows the one or the other. The gap keeps them apart."""
+    path, mid, INNER = "M0,0H30 V2 C28,10 23.5,10 17,10 H13 C6.5,10 2,10 0,18 Z", 10, 0.7
+    full = wave(30, 27, path, mid, st, 4 * k)
+    w, h = full.size
+    rx = 15 / (1 - INNER)
+    ends = []
+    for x, cx in ((0, rx), (w // 2, 30 - rx)):
+        box = (x, 0, x + w // 2, h)
+        im = Image.new("RGBA", (w // 2, 3 * h), (255, 255, 255, 0))
+        im.paste(wave(30, 27, path, mid, st, 4 * k, cx, rx).crop(box), (0, 0))
+        im.paste(full.crop(box), (0, 2 * h))
+        ends.append(im)
+    return ends[0], ends[1], full
+
+
 def render(name, px):
     out = os.path.join(tmp, "%s-%d.png" % (name, px))
     subprocess.run(["rsvg-convert", "-w", str(px), "-h", str(px), os.path.join(HERE, name + ".svg"), "-o", out], check=True)
     return Image.open(out).convert("RGBA")
+
+
+def big_glass(st, k):
+    """The same wave, drawn for the big picture buttons."""
+    return wave(92, 66, "M0,0H92 V3.44444 C86.7692,24.4444 75,24.4444 58,24.4444 H34 C17,24.4444 5.23077,24.4444 0,45.4444 Z", 24.4444, st, 2 * k)
 
 
 def ring(im, inset):
@@ -100,4 +152,8 @@ for k in (1, 2):
         for n, pic in parts.items():
             for o in OUTS:
                 faded(pic).save(os.path.join(o, n + suf + ".png"))
+        for n, glass in zip(("l", "r", "full"), button_glass(st, k)):
+            for o in OUTS:
+                glass.save(os.path.join(o, "button-%s-glass-%s%s.png" % (st, n, suf)))
+        big_glass(st, k).save(os.path.join(OUTS[0], "button-%s-big%s.png" % (st, suf)))
 print("button images rebuilt in", ", ".join(os.path.normpath(o) for o in OUTS))

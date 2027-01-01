@@ -1192,9 +1192,9 @@ button:focus { outline: 2px solid @focus_color; outline-offset: 1px; -gtk-outlin
    and a box-shadow cannot tell the keyboard from the mouse, so the glow also stays on a button that was clicked.
    Flat buttons, those in toolbars and header bars and linked ones (the next button would cover the glow) keep
    the ring, which only the keyboard shows. */
-button:not(.flat):not(.link):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 5px 2px @focus_color; }
-button:not(.flat):not(.link):focus:active, button:not(.flat):not(.link):focus:checked { box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 0 5px 2px @focus_color; }
-button.gtkstyle-fallback:not(.flat):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 0 2px 1px -1px alpha(white, 0.4), inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 5px 2px @focus_color; }
+button:not(.flat):not(.link):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 2px @focus_color; }
+button:not(.flat):not(.link):focus:active, button:not(.flat):not(.link):focus:checked { box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 0 3px 2px @focus_color; }
+button.gtkstyle-fallback:not(.flat):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 0 2px 1px -1px alpha(white, 0.4), inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 2px @focus_color; }
 toolbar button:not(.flat):not(.link):focus, .toolbar button:not(.flat):not(.link):focus, headerbar button:not(.flat):not(.link):focus, treeview header button:not(.flat):not(.link):focus, notebook > header tab button:not(.flat):not(.link):focus, .xfce4-panel button:not(.flat):not(.link):focus { outline-style: solid; border-color: transparent; box-shadow: none; }
 .linked > button:not(.flat):not(.link):not(:only-child):focus { outline-style: solid; border-color: #474c55; box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42); }
 .linked > button:not(.flat):not(.link):not(:only-child):focus:hover, .linked > button:not(.flat):not(.link):not(:only-child):focus:active, .linked > button:not(.flat):not(.link):not(:only-child):focus:checked { border-color: #1a1b1d; }

@@ -55,6 +55,8 @@ def faded(pic):
 BUTTON_GLASS = {"normal": (0.15, 0.1), "prelight": (0.2, 0.15), "pressed": (0.112, 0.075), "insensitive": (0.09, 0.06)}
 
 
+# The wave: its level part lies at 10 of the 27px; its ends are 13 x 8px and leave
+# the level part with no jump in curvature. gtk.css holds the height of the level part too (37.04%).
 def wave(w, h, path, mid, st, k, cx=None, rx=None):
     """A glass of w x h px, k times as large. The wave is point symmetric; mid is the height of its level part.
     The light is an ellipse around the middle of the wave that reaches the top and, unless cx and rx say
@@ -75,7 +77,7 @@ def button_glass(st, k):
     right 15px as the ends of a pill. The middle of a pill (a gradient in gtk.css) takes the inner INNER of
     the radius of the light, its ends the rest. Each end is at the top of an image 3 times as high, with the
     half of the round button at the bottom; gtk.css shows the one or the other. The gap keeps them apart."""
-    path, mid, INNER = "M0,0H30V6.5C29,11 25,13.5 20,13.5H10C5,13.5 1,16 0,20.5Z", 13.5, 0.7
+    path, mid, INNER = "M0,0H30 V2 C28,10 23.5,10 17,10 H13 C6.5,10 2,10 0,18 Z", 10, 0.7
     full = wave(30, 27, path, mid, st, 4 * k)
     w, h = full.size
     rx = 15 / (1 - INNER)
@@ -97,7 +99,7 @@ def render(name, px):
 
 def big_glass(st, k):
     """The same wave, drawn for the big picture buttons."""
-    return wave(92, 66, "M0,0H92V16C89,27 80,33 68,33H24C12,33 3,39 0,50Z", 33, st, 2 * k)
+    return wave(92, 66, "M0,0H92 V3.44444 C86.7692,24.4444 75,24.4444 58,24.4444 H34 C17,24.4444 5.23077,24.4444 0,45.4444 Z", 24.4444, st, 2 * k)
 
 
 def ring(im, inset):

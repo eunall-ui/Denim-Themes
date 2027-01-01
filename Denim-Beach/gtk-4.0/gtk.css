@@ -757,11 +757,12 @@ button {
      content box, between them, so the translucent pieces never overlap. That is why the padding is
      exactly 15px at the sides and 0 at the top and bottom (the height comes from min-height).
      The light of the glass is one ellipse over the whole button: the middle takes the inner 70% of its radius
-     (142.86% = 1 / 0.7), the ends the rest. The images of the ends are 3 times as high (300%): at the top the
+     (142.86% = 1 / 0.7), the ends the rest. The level part of the wave is at 10 of the 27px (37.04%).
+     The images of the ends are 3 times as high (300%): at the top the
      ends of the pill, at the bottom the halves of a round button, which hold the whole ellipse. */
   padding: 0 15px;
   min-height: 27px;
-  background-size: 15px 300%, 15px 300%, 142.86% 50%, 100% 100%, auto, 100% 100%;
+  background-size: 15px 300%, 15px 300%, 142.86% 37.04%, 100% 100%, auto, 100% 100%;
   background-position: left top, right top, center top, left top, left top, left top;
   /* the middle is a gradient, not a 1px image: that faded at its edges on HiDPI screens and left seams */
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
@@ -1371,7 +1372,7 @@ headerbar button.titlebutton, windowcontrols > button { color: @button_fg; borde
 headerbar:backdrop button.titlebutton, windowcontrols:backdrop > button { color: alpha(@button_fg, 0.72); }
 headerbar button.titlebutton:hover, windowcontrols > button:hover,
 headerbar button.titlebutton:active, windowcontrols > button:active {
-  background-size: 100% 50%, 100% 100%, 100% 100%, auto, 100% 100%;
+  background-size: 100% 37.04%, 100% 100%, 100% 100%, auto, 100% 100%;
   background-position: left top, left top, left top, left top, left top;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
   background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
@@ -1430,7 +1431,7 @@ headerbar box.start > button.image-button:checked,
 headerbar box.end > button.image-button:checked,
 headerbar box.start > menubutton > button.toggle:not(.text-button):checked,
 headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
-  background-size: 100% 50%, 100% 100%, 100% 100%, auto, 100% 100%;
+  background-size: 100% 37.04%, 100% 100%, 100% 100%, auto, 100% 100%;
   background-position: left top, left top, left top, left top, left top;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
   background-origin: padding-box, padding-box, padding-box, padding-box, border-box;

@@ -640,11 +640,12 @@ button {
      content box, between them, so the translucent pieces never overlap. That is why the padding is
      exactly 15px at the sides and 0 at the top and bottom (the height comes from min-height).
      The light of the glass is one ellipse over the whole button: the middle takes the inner 70% of its radius
-     (142.86% = 1 / 0.7), the ends the rest. The images of the ends are 3 times as high (300%): at the top the
+     (142.86% = 1 / 0.7), the ends the rest. The level part of the wave is at 10 of the 27px (37.04%).
+     The images of the ends are 3 times as high (300%): at the top the
      ends of the pill, at the bottom the halves of a round button, which hold the whole ellipse. */
   padding: 0 15px;
   min-height: 27px;
-  background-size: 15px 300%, 15px 300%, 142.86% 50%, 100% 100%, auto, 100% 100%;
+  background-size: 15px 300%, 15px 300%, 142.86% 37.04%, 100% 100%, auto, 100% 100%;
   background-position: left top, right top, center top, left top, left top, left top;
   /* the middle is a gradient, not a 1px image: that faded at its edges on HiDPI screens and left seams */
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
@@ -890,7 +891,7 @@ combobox entry + button:checked, combobox entry + button:disabled,
   border-radius: 5px;
   padding: 6px 8px;
   min-height: 0;
-  background-size: 100% 50%, 100% 100%, auto, 100% 100%;
+  background-size: 100% 37.04%, 100% 100%, auto, 100% 100%;
   background-position: left top, left top, left top, left top;
   background-repeat: no-repeat, no-repeat, repeat, no-repeat;
   background-origin: padding-box, padding-box, padding-box, border-box;
@@ -1375,7 +1376,7 @@ headerbar button.titlebutton, windowcontrols > button { color: @button_fg; borde
 headerbar:backdrop button.titlebutton, windowcontrols:backdrop > button { color: alpha(@button_fg, 0.72); }
 headerbar button.titlebutton:hover, windowcontrols > button:hover,
 headerbar button.titlebutton:active, windowcontrols > button:active {
-  background-size: 100% 50%, 100% 100%, 100% 100%, auto, 100% 100%;
+  background-size: 100% 37.04%, 100% 100%, 100% 100%, auto, 100% 100%;
   background-position: left top, left top, left top, left top, left top;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
   background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
@@ -1434,7 +1435,7 @@ headerbar box.start > button.image-button:checked,
 headerbar box.end > button.image-button:checked,
 headerbar box.start > menubutton > button.toggle:not(.text-button):checked,
 headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
-  background-size: 100% 50%, 100% 100%, 100% 100%, auto, 100% 100%;
+  background-size: 100% 37.04%, 100% 100%, 100% 100%, auto, 100% 100%;
   background-position: left top, left top, left top, left top, left top;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
   background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
@@ -1482,12 +1483,12 @@ headerbar box.end > menubutton > button.toggle:not(.text-button):checked {
   min-height: 27px;
   /* the darker rim belongs to the group too: the outer buttons show one half of it, the inner ones only
      its middle. So does the light of the glass (23.08% and 76.92%: its middle lies on the joint) */
-  background-size: 15px 300%, 15px 300%, 3000% 50%, 3000% 100%, auto, 100% 100%;
+  background-size: 15px 300%, 15px 300%, 3000% 37.04%, 3000% 100%, auto, 100% 100%;
   background-position: -99px top, -99px top, center top, center top, left top, left top;   /* the ends are out of sight */
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
 }
-.linked:not(.vertical) > button:first-child:not(:only-child) { padding-left: 15px; background-size: 15px 300%, 15px 300%, 285.71% 50%, 200% 100%, auto, 100% 100%; background-position: left top, -99px top, 23.08% top, left top, left top, left top; }
-.linked:not(.vertical) > button:last-child:not(:only-child) { padding-right: 15px; background-size: 15px 300%, 15px 300%, 285.71% 50%, 200% 100%, auto, 100% 100%; background-position: -99px top, right top, 76.92% top, right top, left top, left top; }
+.linked:not(.vertical) > button:first-child:not(:only-child) { padding-left: 15px; background-size: 15px 300%, 15px 300%, 285.71% 37.04%, 200% 100%, auto, 100% 100%; background-position: left top, -99px top, 23.08% top, left top, left top, left top; }
+.linked:not(.vertical) > button:last-child:not(:only-child) { padding-right: 15px; background-size: 15px 300%, 15px 300%, 285.71% 37.04%, 200% 100%, auto, 100% 100%; background-position: -99px top, right top, 76.92% top, right top, left top, left top; }
 /* (widget: the GtkAlignment between a button and its image, which takes no margin itself) */
 .linked:not(.vertical) > button:not(:only-child) > *, .linked:not(.vertical) > button:not(:only-child) > widget > * { margin-left: 15px; margin-right: 15px; }
 .linked:not(.vertical) > button.image-button:not(:only-child) > *, .linked:not(.vertical) > button.image-button:not(:only-child) > widget > * { margin-left: 5px; margin-right: 5px; }

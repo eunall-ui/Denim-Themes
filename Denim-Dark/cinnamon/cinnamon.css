@@ -1754,7 +1754,6 @@ StScrollBar StButton#hhandle {
   padding-top: 18px; }
 
 .modal-dialog-button {
-  padding: 5px 24px;
   font-weight: bold; }
 
 .run-dialog-label {
@@ -1989,49 +1988,103 @@ StScrollBar StButton#hhandle {
 .appmenu-category-button:hover, .menu-category-button:hover, .appmenu-sidebar-button:hover, .menu-favorites-button:hover {
   background-color: #54534e; }
 
-.appmenu-system-button, .appmenu-system-button-lock, .appmenu-system-button-logout, .appmenu-system-button-shutdown, .appmenu-sidebar .appmenu-system-button, .appmenu-sidebar .appmenu-system-button-lock, .appmenu-sidebar .appmenu-system-button-logout, .appmenu-sidebar .appmenu-system-button-shutdown {
-  background-color: #1E2B45;
+.appmenu-system-button, .appmenu-system-button-lock, .appmenu-system-button-logout, .appmenu-sidebar .appmenu-system-button, .appmenu-sidebar .appmenu-system-button-lock, .appmenu-sidebar .appmenu-system-button-logout {
   background-image: url("assets/denim.png");
   background-repeat: repeat;
-  color: #FFFFFF;
-  border: 1px solid #1a1b1d;
+  border: none;
+  border-image: url("assets/button-normal-round.svg") 1 1 1 1;
+  background-color: #1E2B45;
   border-radius: 999px;
+  color: #FFFFFF;
   text-shadow: 0 1px rgba(0, 0, 0, 0.35);
-  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.12); }
-  .appmenu-system-button:hover, .appmenu-system-button:focus:hover, .appmenu-system-button-lock:hover, .appmenu-system-button-lock:focus:hover, .appmenu-system-button-logout:hover, .appmenu-system-button-logout:focus:hover, .appmenu-system-button-shutdown:hover, .appmenu-system-button-shutdown:focus:hover, .appmenu-sidebar .appmenu-system-button:hover, .appmenu-sidebar .appmenu-system-button:focus:hover, .appmenu-sidebar .appmenu-system-button-lock:hover, .appmenu-sidebar .appmenu-system-button-lock:focus:hover, .appmenu-sidebar .appmenu-system-button-logout:hover, .appmenu-sidebar .appmenu-system-button-logout:focus:hover, .appmenu-sidebar .appmenu-system-button-shutdown:hover, .appmenu-sidebar .appmenu-system-button-shutdown:focus:hover {
-    background-color: #404b61;
-    background-image: url("assets/denim-hover.png");
+  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.42);
+  padding: 9px 8px 8px; }
+  .appmenu-system-button:hover, .appmenu-system-button-lock:hover, .appmenu-system-button-logout:hover, .appmenu-sidebar .appmenu-system-button:hover, .appmenu-sidebar .appmenu-system-button-lock:hover, .appmenu-sidebar .appmenu-system-button-logout:hover {
+    background-image: url("assets/denim.png");
     background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-hover-round.svg") 1 1 1 1;
+    color: #FFFFFF; }
+  .appmenu-system-button:focus, .appmenu-system-button-lock:focus, .appmenu-system-button-logout:focus, .appmenu-sidebar .appmenu-system-button:focus, .appmenu-sidebar .appmenu-system-button-lock:focus, .appmenu-sidebar .appmenu-system-button-logout:focus {
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-round.svg") 1 1 1 1;
     color: #FFFFFF;
-    border: 1px solid #1a1b1d; }
-  .appmenu-system-button:focus, .appmenu-system-button-lock:focus, .appmenu-system-button-logout:focus, .appmenu-system-button-shutdown:focus, .appmenu-sidebar .appmenu-system-button:focus, .appmenu-sidebar .appmenu-system-button-lock:focus, .appmenu-sidebar .appmenu-system-button-logout:focus, .appmenu-sidebar .appmenu-system-button-shutdown:focus {
-    border: 1px solid #9DB8E8; }
-  .appmenu-system-button:active, .appmenu-system-button:checked, .appmenu-system-button:active:hover, .appmenu-system-button:active:focus, .appmenu-system-button-lock:active, .appmenu-system-button-lock:checked, .appmenu-system-button-lock:active:hover, .appmenu-system-button-lock:active:focus, .appmenu-system-button-logout:active, .appmenu-system-button-logout:checked, .appmenu-system-button-logout:active:hover, .appmenu-system-button-logout:active:focus, .appmenu-system-button-shutdown:active, .appmenu-system-button-shutdown:checked, .appmenu-system-button-shutdown:active:hover, .appmenu-system-button-shutdown:active:focus, .appmenu-sidebar .appmenu-system-button:active, .appmenu-sidebar .appmenu-system-button:checked, .appmenu-sidebar .appmenu-system-button:active:hover, .appmenu-sidebar .appmenu-system-button:active:focus, .appmenu-sidebar .appmenu-system-button-lock:active, .appmenu-sidebar .appmenu-system-button-lock:checked, .appmenu-sidebar .appmenu-system-button-lock:active:hover, .appmenu-sidebar .appmenu-system-button-lock:active:focus, .appmenu-sidebar .appmenu-system-button-logout:active, .appmenu-sidebar .appmenu-system-button-logout:checked, .appmenu-sidebar .appmenu-system-button-logout:active:hover, .appmenu-sidebar .appmenu-system-button-logout:active:focus, .appmenu-sidebar .appmenu-system-button-shutdown:active, .appmenu-sidebar .appmenu-system-button-shutdown:checked, .appmenu-sidebar .appmenu-system-button-shutdown:active:hover, .appmenu-sidebar .appmenu-system-button-shutdown:active:focus {
-    background-color: #101826;
+    box-shadow: 0 0 3px 2px #9DB8E8; }
+  .appmenu-system-button:focus:hover, .appmenu-system-button-lock:focus:hover, .appmenu-system-button-logout:focus:hover, .appmenu-sidebar .appmenu-system-button:focus:hover, .appmenu-sidebar .appmenu-system-button-lock:focus:hover, .appmenu-sidebar .appmenu-system-button-logout:focus:hover {
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-hover-round.svg") 1 1 1 1;
+    color: #FFFFFF; }
+  .appmenu-system-button:active, .appmenu-system-button:checked, .appmenu-system-button:active:hover, .appmenu-system-button:checked:hover, .appmenu-system-button-lock:active, .appmenu-system-button-lock:checked, .appmenu-system-button-lock:active:hover, .appmenu-system-button-lock:checked:hover, .appmenu-system-button-logout:active, .appmenu-system-button-logout:checked, .appmenu-system-button-logout:active:hover, .appmenu-system-button-logout:checked:hover, .appmenu-sidebar .appmenu-system-button:active, .appmenu-sidebar .appmenu-system-button:checked, .appmenu-sidebar .appmenu-system-button:active:hover, .appmenu-sidebar .appmenu-system-button:checked:hover, .appmenu-sidebar .appmenu-system-button-lock:active, .appmenu-sidebar .appmenu-system-button-lock:checked, .appmenu-sidebar .appmenu-system-button-lock:active:hover, .appmenu-sidebar .appmenu-system-button-lock:checked:hover, .appmenu-sidebar .appmenu-system-button-logout:active, .appmenu-sidebar .appmenu-system-button-logout:checked, .appmenu-sidebar .appmenu-system-button-logout:active:hover, .appmenu-sidebar .appmenu-system-button-logout:checked:hover {
     background-image: url("assets/denim-pressed.png");
     background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-pressed-round.svg") 1 1 1 1;
     color: #FFFFFF; }
-  .appmenu-system-button:insensitive, .appmenu-system-button-lock:insensitive, .appmenu-system-button-logout:insensitive, .appmenu-system-button-shutdown:insensitive, .appmenu-sidebar .appmenu-system-button:insensitive, .appmenu-sidebar .appmenu-system-button-lock:insensitive, .appmenu-sidebar .appmenu-system-button-logout:insensitive, .appmenu-sidebar .appmenu-system-button-shutdown:insensitive {
-    background-image: none;
-    background-color: rgba(235, 233, 220, 0.08);
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    color: rgba(235, 233, 220, 0.4); }
-
-.appmenu-system-button-lock:hover, .appmenu-system-button-logout:hover, .appmenu-sidebar .appmenu-system-button-lock:hover, .appmenu-sidebar .appmenu-system-button-logout:hover {
-  background-color: #404b61;
-  background-image: url("assets/denim-hover.png");
-  background-repeat: repeat;
-  color: #FFFFFF; }
+  .appmenu-system-button:active:focus, .appmenu-system-button:checked:focus, .appmenu-system-button-lock:active:focus, .appmenu-system-button-lock:checked:focus, .appmenu-system-button-logout:active:focus, .appmenu-system-button-logout:checked:focus, .appmenu-sidebar .appmenu-system-button:active:focus, .appmenu-sidebar .appmenu-system-button:checked:focus, .appmenu-sidebar .appmenu-system-button-lock:active:focus, .appmenu-sidebar .appmenu-system-button-lock:checked:focus, .appmenu-sidebar .appmenu-system-button-logout:active:focus, .appmenu-sidebar .appmenu-system-button-logout:checked:focus {
+    background-image: url("assets/denim-pressed.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-pressed-round.svg") 1 1 1 1;
+    color: #FFFFFF; }
+  .appmenu-system-button:insensitive, .appmenu-system-button-lock:insensitive, .appmenu-system-button-logout:insensitive, .appmenu-sidebar .appmenu-system-button:insensitive, .appmenu-sidebar .appmenu-system-button-lock:insensitive, .appmenu-sidebar .appmenu-system-button-logout:insensitive {
+    background-image: url("assets/denim-insensitive.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-insensitive-round.svg") 1 1 1 1;
+    color: rgba(255, 255, 255, 0.72); }
 
 .appmenu-system-button-shutdown, .appmenu-sidebar .appmenu-system-button-shutdown {
-  color: #e98775; }
-
-.appmenu-system-button-shutdown:hover, .appmenu-sidebar .appmenu-system-button-shutdown:hover {
-  background-color: #404b61;
-  background-image: url("assets/denim-hover.png");
+  background-image: url("assets/denim.png");
   background-repeat: repeat;
-  color: #FFFFFF;
-  color: #e98775; }
+  border: none;
+  border-image: url("assets/button-normal-round.svg") 1 1 1 1;
+  background-color: #1E2B45;
+  border-radius: 999px;
+  color: #e98775;
+  text-shadow: 0 1px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.42);
+  padding: 9px 8px 8px; }
+  .appmenu-system-button-shutdown:hover, .appmenu-sidebar .appmenu-system-button-shutdown:hover {
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-hover-round.svg") 1 1 1 1;
+    color: #e98775; }
+  .appmenu-system-button-shutdown:focus, .appmenu-sidebar .appmenu-system-button-shutdown:focus {
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-round.svg") 1 1 1 1;
+    color: #e98775;
+    box-shadow: 0 0 3px 2px #9DB8E8; }
+  .appmenu-system-button-shutdown:focus:hover, .appmenu-sidebar .appmenu-system-button-shutdown:focus:hover {
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-hover-round.svg") 1 1 1 1;
+    color: #e98775; }
+  .appmenu-system-button-shutdown:active, .appmenu-system-button-shutdown:checked, .appmenu-system-button-shutdown:active:hover, .appmenu-system-button-shutdown:checked:hover, .appmenu-sidebar .appmenu-system-button-shutdown:active, .appmenu-sidebar .appmenu-system-button-shutdown:checked, .appmenu-sidebar .appmenu-system-button-shutdown:active:hover, .appmenu-sidebar .appmenu-system-button-shutdown:checked:hover {
+    background-image: url("assets/denim-pressed.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-pressed-round.svg") 1 1 1 1;
+    color: #e98775; }
+  .appmenu-system-button-shutdown:active:focus, .appmenu-system-button-shutdown:checked:focus, .appmenu-sidebar .appmenu-system-button-shutdown:active:focus, .appmenu-sidebar .appmenu-system-button-shutdown:checked:focus {
+    background-image: url("assets/denim-pressed.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-pressed-round.svg") 1 1 1 1;
+    color: #e98775; }
+  .appmenu-system-button-shutdown:insensitive, .appmenu-sidebar .appmenu-system-button-shutdown:insensitive {
+    background-image: url("assets/denim-insensitive.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-insensitive-round.svg") 1 1 1 1;
+    color: rgba(255, 255, 255, 0.72); }
 
 #appmenu-search-entry, #menu-search-entry, .run-dialog-entry, .prompt-dialog-password-entry,
 .expo-workspaces-name-entry, #notification StEntry {
@@ -2048,101 +2101,226 @@ StScrollBar StButton#hhandle {
     background-color: #32312e;
     color: #F4F2E8; }
 
-.dialog .dialog-button, .modal-dialog-button, .notification-button, .notification-icon-button,
-.button, .icon-button, .sound-player StButton {
-  background-color: #1E2B45;
+.dialog .dialog-button, .modal-dialog-button, .notification-button, .button {
   background-image: url("assets/denim.png");
   background-repeat: repeat;
-  color: #FFFFFF;
-  border: 1px solid #1a1b1d;
+  border: none;
+  border-image: url("assets/button-normal-pill.svg") 18;
+  background-color: #1E2B45;
   border-radius: 999px;
+  color: #FFFFFF;
   text-shadow: 0 1px rgba(0, 0, 0, 0.35);
-  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.12); }
-  .dialog .dialog-button:hover, .dialog .dialog-button:focus:hover, .modal-dialog-button:hover, .modal-dialog-button:focus:hover, .notification-button:hover, .notification-button:focus:hover, .notification-icon-button:hover, .notification-icon-button:focus:hover,
-  .button:hover,
-  .button:focus:hover, .icon-button:hover, .icon-button:focus:hover, .sound-player StButton:hover, .sound-player StButton:focus:hover {
-    background-color: #404b61;
-    background-image: url("assets/denim-hover.png");
+  min-height: 37px;
+  padding: 0 22px;
+  box-shadow: none; }
+  .dialog .dialog-button:hover, .modal-dialog-button:hover, .notification-button:hover, .button:hover {
+    background-image: url("assets/denim.png");
     background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-hover-pill.svg") 18;
+    color: #FFFFFF; }
+  .dialog .dialog-button:focus, .modal-dialog-button:focus, .notification-button:focus, .button:focus {
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-pill.svg") 18;
     color: #FFFFFF;
-    border: 1px solid #1a1b1d; }
-  .dialog .dialog-button:focus, .modal-dialog-button:focus, .notification-button:focus, .notification-icon-button:focus,
-  .button:focus, .icon-button:focus, .sound-player StButton:focus {
-    border: 1px solid #9DB8E8; }
-  .dialog .dialog-button:active, .dialog .dialog-button:checked, .dialog .dialog-button:active:hover, .dialog .dialog-button:active:focus, .modal-dialog-button:active, .modal-dialog-button:checked, .modal-dialog-button:active:hover, .modal-dialog-button:active:focus, .notification-button:active, .notification-button:checked, .notification-button:active:hover, .notification-button:active:focus, .notification-icon-button:active, .notification-icon-button:checked, .notification-icon-button:active:hover, .notification-icon-button:active:focus,
-  .button:active,
-  .button:checked,
-  .button:active:hover,
-  .button:active:focus, .icon-button:active, .icon-button:checked, .icon-button:active:hover, .icon-button:active:focus, .sound-player StButton:active, .sound-player StButton:checked, .sound-player StButton:active:hover, .sound-player StButton:active:focus {
-    background-color: #101826;
+    box-shadow: none; }
+  .dialog .dialog-button:focus:hover, .modal-dialog-button:focus:hover, .notification-button:focus:hover, .button:focus:hover {
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-hover-pill.svg") 18;
+    color: #FFFFFF; }
+  .dialog .dialog-button:active, .dialog .dialog-button:checked, .dialog .dialog-button:active:hover, .dialog .dialog-button:checked:hover, .modal-dialog-button:active, .modal-dialog-button:checked, .modal-dialog-button:active:hover, .modal-dialog-button:checked:hover, .notification-button:active, .notification-button:checked, .notification-button:active:hover, .notification-button:checked:hover, .button:active, .button:checked, .button:active:hover, .button:checked:hover {
     background-image: url("assets/denim-pressed.png");
     background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-pressed-pill.svg") 18;
     color: #FFFFFF; }
-  .dialog .dialog-button:insensitive, .modal-dialog-button:insensitive, .notification-button:insensitive, .notification-icon-button:insensitive,
-  .button:insensitive, .icon-button:insensitive, .sound-player StButton:insensitive {
-    background-image: none;
-    background-color: rgba(235, 233, 220, 0.08);
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    color: rgba(235, 233, 220, 0.4); }
+  .dialog .dialog-button:active:focus, .dialog .dialog-button:checked:focus, .modal-dialog-button:active:focus, .modal-dialog-button:checked:focus, .notification-button:active:focus, .notification-button:checked:focus, .button:active:focus, .button:checked:focus {
+    background-image: url("assets/denim-pressed.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-pressed-pill.svg") 18;
+    color: #FFFFFF; }
+  .dialog .dialog-button:insensitive, .modal-dialog-button:insensitive, .notification-button:insensitive, .button:insensitive {
+    background-image: url("assets/denim-insensitive.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-insensitive-pill.svg") 18;
+    color: rgba(255, 255, 255, 0.72); }
+
+.notification-icon-button, .icon-button, .sound-player StButton {
+  background-image: url("assets/denim.png");
+  background-repeat: repeat;
+  border: none;
+  border-image: url("assets/button-normal-round.svg") 1 1 1 1;
+  background-color: #1E2B45;
+  border-radius: 999px;
+  color: #FFFFFF;
+  text-shadow: 0 1px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.42);
+  padding: 7px 6px 6px; }
+  .notification-icon-button:hover, .icon-button:hover, .sound-player StButton:hover {
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-hover-round.svg") 1 1 1 1;
+    color: #FFFFFF; }
+  .notification-icon-button:focus, .icon-button:focus, .sound-player StButton:focus {
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-round.svg") 1 1 1 1;
+    color: #FFFFFF;
+    box-shadow: 0 0 3px 2px #9DB8E8; }
+  .notification-icon-button:focus:hover, .icon-button:focus:hover, .sound-player StButton:focus:hover {
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-hover-round.svg") 1 1 1 1;
+    color: #FFFFFF; }
+  .notification-icon-button:active, .notification-icon-button:checked, .notification-icon-button:active:hover, .notification-icon-button:checked:hover, .icon-button:active, .icon-button:checked, .icon-button:active:hover, .icon-button:checked:hover, .sound-player StButton:active, .sound-player StButton:checked, .sound-player StButton:active:hover, .sound-player StButton:checked:hover {
+    background-image: url("assets/denim-pressed.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-pressed-round.svg") 1 1 1 1;
+    color: #FFFFFF; }
+  .notification-icon-button:active:focus, .notification-icon-button:checked:focus, .icon-button:active:focus, .icon-button:checked:focus, .sound-player StButton:active:focus, .sound-player StButton:checked:focus {
+    background-image: url("assets/denim-pressed.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-pressed-round.svg") 1 1 1 1;
+    color: #FFFFFF; }
+  .notification-icon-button:insensitive, .icon-button:insensitive, .sound-player StButton:insensitive {
+    background-image: url("assets/denim-insensitive.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-insensitive-round.svg") 1 1 1 1;
+    color: rgba(255, 255, 255, 0.72); }
 
 .dialog .dialog-button:default {
-  background-color: #1E2B45;
   background-image: url("assets/denim.png");
   background-repeat: repeat;
-  color: #FFFFFF;
-  color: #F2B98A;
+  border: none;
+  border-image: url("assets/button-normal-pill.svg") 18;
+  background-color: #1E2B45;
   border-radius: 999px;
-  border: 1px solid #1a1b1d; }
+  color: #F2B98A;
+  text-shadow: 0 1px rgba(0, 0, 0, 0.35);
+  min-height: 37px;
+  padding: 0 22px;
+  box-shadow: none; }
   .dialog .dialog-button:default:hover {
-    background-color: #404b61;
-    background-image: url("assets/denim-hover.png");
+    background-image: url("assets/denim.png");
     background-repeat: repeat;
-    color: #FFFFFF;
+    border: none;
+    border-image: url("assets/button-hover-pill.svg") 18;
     color: #F2B98A; }
   .dialog .dialog-button:default:focus {
-    border: 1px solid #9DB8E8; }
-  .dialog .dialog-button:default:active {
-    background-color: #101826;
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-pill.svg") 18;
+    color: #F2B98A;
+    box-shadow: none; }
+  .dialog .dialog-button:default:focus:hover {
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-hover-pill.svg") 18;
+    color: #F2B98A; }
+  .dialog .dialog-button:default:active, .dialog .dialog-button:default:checked, .dialog .dialog-button:default:active:hover, .dialog .dialog-button:default:checked:hover {
     background-image: url("assets/denim-pressed.png");
     background-repeat: repeat;
-    color: #FFFFFF;
+    border: none;
+    border-image: url("assets/button-pressed-pill.svg") 18;
     color: #F2B98A; }
+  .dialog .dialog-button:default:active:focus, .dialog .dialog-button:default:checked:focus {
+    background-image: url("assets/denim-pressed.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-pressed-pill.svg") 18;
+    color: #F2B98A; }
+  .dialog .dialog-button:default:insensitive {
+    background-image: url("assets/denim-insensitive.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-insensitive-pill.svg") 18;
+    color: rgba(255, 255, 255, 0.72); }
 
 .dialog .dialog-button:destructive-action {
-  background-color: #1E2B45;
   background-image: url("assets/denim.png");
   background-repeat: repeat;
-  color: #FFFFFF;
-  color: #e98775;
+  border: none;
+  border-image: url("assets/button-normal-pill.svg") 18;
+  background-color: #1E2B45;
   border-radius: 999px;
-  border: 1px solid #1a1b1d; }
+  color: #e98775;
+  text-shadow: 0 1px rgba(0, 0, 0, 0.35);
+  min-height: 37px;
+  padding: 0 22px;
+  box-shadow: none; }
   .dialog .dialog-button:destructive-action:hover {
-    background-color: #404b61;
-    background-image: url("assets/denim-hover.png");
+    background-image: url("assets/denim.png");
     background-repeat: repeat;
-    color: #FFFFFF;
+    border: none;
+    border-image: url("assets/button-hover-pill.svg") 18;
     color: #e98775; }
   .dialog .dialog-button:destructive-action:focus {
-    border: 1px solid #9DB8E8; }
-  .dialog .dialog-button:destructive-action:active {
-    background-color: #101826;
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-pill.svg") 18;
+    color: #e98775;
+    box-shadow: none; }
+  .dialog .dialog-button:destructive-action:focus:hover {
+    background-image: url("assets/denim.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-hover-pill.svg") 18;
+    color: #e98775; }
+  .dialog .dialog-button:destructive-action:active, .dialog .dialog-button:destructive-action:checked, .dialog .dialog-button:destructive-action:active:hover, .dialog .dialog-button:destructive-action:checked:hover {
     background-image: url("assets/denim-pressed.png");
     background-repeat: repeat;
-    color: #FFFFFF;
+    border: none;
+    border-image: url("assets/button-pressed-pill.svg") 18;
     color: #e98775; }
+  .dialog .dialog-button:destructive-action:active:focus, .dialog .dialog-button:destructive-action:checked:focus {
+    background-image: url("assets/denim-pressed.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-focus-pressed-pill.svg") 18;
+    color: #e98775; }
+  .dialog .dialog-button:destructive-action:insensitive {
+    background-image: url("assets/denim-insensitive.png");
+    background-repeat: repeat;
+    border: none;
+    border-image: url("assets/button-insensitive-pill.svg") 18;
+    color: rgba(255, 255, 255, 0.72); }
 
 .button.flat, .icon-button.flat, .sound-player StButton:small {
   background-image: none;
+  border-image: none;
   background-color: transparent;
   border: 1px solid transparent;
   box-shadow: none;
   color: #EBE9DC; }
-  .button.flat:hover, .icon-button.flat:hover, .sound-player StButton:small:hover {
+  .button.flat:hover, .button.flat:focus, .button.flat:focus:hover, .icon-button.flat:hover, .icon-button.flat:focus, .icon-button.flat:focus:hover, .sound-player StButton:small:hover, .sound-player StButton:small:focus, .sound-player StButton:small:focus:hover {
     background-image: none;
+    border-image: none;
+    box-shadow: none;
     background-color: #54534e;
     color: #EBE9DC; }
-  .button.flat:active, .button.flat:checked, .icon-button.flat:active, .icon-button.flat:checked, .sound-player StButton:small:active, .sound-player StButton:small:checked {
+  .button.flat:insensitive, .icon-button.flat:insensitive, .sound-player StButton:small:insensitive {
     background-image: none;
+    border-image: none;
+    color: rgba(235, 233, 220, 0.4); }
+  .button.flat:active, .button.flat:checked, .button.flat:active:hover, .button.flat:checked:hover, .button.flat:active:focus, .icon-button.flat:active, .icon-button.flat:checked, .icon-button.flat:active:hover, .icon-button.flat:checked:hover, .icon-button.flat:active:focus, .sound-player StButton:small:active, .sound-player StButton:small:checked, .sound-player StButton:small:active:hover, .sound-player StButton:small:checked:hover, .sound-player StButton:small:active:focus {
+    background-image: none;
+    border-image: none;
+    box-shadow: none;
     background-color: #64635d;
     color: #EBE9DC; }
 

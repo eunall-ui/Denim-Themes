@@ -18,23 +18,38 @@ $glass_strong: rgba(255, 255, 255, 0.28);
   color: $selected_fg;
 }
 
-// a pill of denim, as the GTK buttons
-@mixin denim_button {
-  @include denim;
-  border: 1px solid $rim;
+// A denim button, as in gtk-3.0/gtk.css. St paints the denim tile, clipped by the border-radius, and the border-image
+// over it: one SVG per state (button_svg() in make-cinnamon.py) with the edge, the light lines and the "~" glass.
+// $shape is "round" or "pill". A pill is stretched between its ends only (the slices are all 18px, because Cinnamon up to 6.8
+// mixes up the four sides), so its height comes from min-height (29px
+// and a margin of 4px on each side, for the glow) and not from padding. Its margin is $bg_color, so pills belong on
+// menus, dialogs and notifications. The border-radius has to stay: without it St paints the tile over the border-image.
+@mixin button_image($shape, $state, $tile: "denim") {
+  background-image: url("#{$tile}.png");
+  background-repeat: repeat;
+  border: none;
+  @if $shape == "pill" { border-image: url("button-#{$state}-pill.svg") 18; }
+  @else { border-image: url("button-#{$state}-round.svg") 1 1 1 1; }
+}
+@mixin denim_button($shape, $fg: $button_fg) {
+  @include button_image($shape, "normal");
+  background-color: $denim;
   border-radius: 999px;
+  color: $fg;
   text-shadow: 0 1px rgba(0, 0, 0, 0.35);
-  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.12);
+  @if $shape == "pill" { min-height: 37px; padding: 0 22px; box-shadow: none; }
+  @else { box-shadow: 0 1px 1px $slot_light; }
 
-  &:hover, &:focus:hover { @include denim("denim-hover", $denim_hover); border: 1px solid $rim; }
-  &:focus { border: 1px solid $focus; }
-  &:active, &:checked, &:active:hover, &:active:focus { @include denim("denim-pressed", $denim_pressed); }
-  &:insensitive {
-    background-image: none;
-    background-color: transparentize($fg_color, 0.92);
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    color: transparentize($fg_color, 0.6);
+  &:hover { @include button_image($shape, "hover"); color: $fg; }
+  &:focus { @include button_image($shape, "focus"); color: $fg;
+    @if $shape == "pill" { box-shadow: none; } @else { box-shadow: 0 0 3px 2px $focus_glow; }
   }
+  &:focus:hover { @include button_image($shape, "focus-hover"); color: $fg; }
+  &:active, &:checked, &:active:hover, &:checked:hover {
+    @include button_image($shape, "pressed", "denim-pressed"); color: $fg;
+  }
+  &:active:focus, &:checked:focus { @include button_image($shape, "focus-pressed", "denim-pressed"); color: $fg; }
+  &:insensitive { @include button_image($shape, "insensitive", "denim-insensitive"); color: transparentize($button_fg, 0.28); }
 }
 
 // ---- panel: raw denim ------------------------------------------------------------------------------
@@ -111,10 +126,8 @@ $glass_strong: rgba(255, 255, 255, 0.28);
 }
 // log out, lock and shut down: round denim buttons
 .appmenu-system-button, .appmenu-sidebar .appmenu-system-button {
-  &, &-lock, &-logout, &-shutdown { @include denim_button; }
-  &-lock:hover, &-logout:hover { @include denim("denim-hover", $denim_hover); }
-  &-shutdown { color: $destructive_fg; }
-  &-shutdown:hover { @include denim("denim-hover", $denim_hover); color: $destructive_fg; }
+  &, &-lock, &-logout { @include denim_button("round"); padding: 9px 8px 8px; }
+  &-shutdown { @include denim_button("round", $destructive_fg); padding: 9px 8px 8px; }
 }
 
 // ---- entries ---------------------------------------------------------------------------------------
@@ -134,29 +147,23 @@ $glass_strong: rgba(255, 255, 255, 0.28);
 
 // ---- buttons ---------------------------------------------------------------------------------------
 
-.dialog .dialog-button, .modal-dialog-button, .notification-button, .notification-icon-button,
-.button, .icon-button, .sound-player StButton { @include denim_button; }
+.dialog .dialog-button, .modal-dialog-button, .notification-button, .button { @include denim_button("pill"); }
+.notification-icon-button, .icon-button, .sound-player StButton { @include denim_button("round"); padding: 7px 6px 6px; }
 
 // the texts of .suggested-action and .destructive-action in the GTK theme
-.dialog .dialog-button:default { @include denim; color: $accent_fg; border-radius: 999px; border: 1px solid $rim;
-  &:hover { @include denim("denim-hover", $denim_hover); color: $accent_fg; }
-  &:focus { border: 1px solid $focus; }
-  &:active { @include denim("denim-pressed", $denim_pressed); color: $accent_fg; }
-}
-.dialog .dialog-button:destructive-action { @include denim; color: $destructive_fg; border-radius: 999px; border: 1px solid $rim;
-  &:hover { @include denim("denim-hover", $denim_hover); color: $destructive_fg; }
-  &:focus { border: 1px solid $focus; }
-  &:active { @include denim("denim-pressed", $denim_pressed); color: $destructive_fg; }
-}
+.dialog .dialog-button:default { @include denim_button("pill", $accent_fg); }
+.dialog .dialog-button:destructive-action { @include denim_button("pill", $destructive_fg); }
 
 .button.flat, .icon-button.flat, .sound-player StButton:small {
   background-image: none;
+  border-image: none;
   background-color: transparent;
   border: 1px solid transparent;
   box-shadow: none;
   color: $fg_color;
-  &:hover { background-image: none; background-color: $hover_bg; color: $fg_color; }
-  &:active, &:checked { background-image: none; background-color: $pressed_bg; color: $fg_color; }
+  &:hover, &:focus, &:focus:hover { background-image: none; border-image: none; box-shadow: none; background-color: $hover_bg; color: $fg_color; }
+  &:insensitive { background-image: none; border-image: none; color: transparentize($fg_color, 0.6); }
+  &:active, &:checked, &:active:hover, &:checked:hover, &:active:focus { background-image: none; border-image: none; box-shadow: none; background-color: $pressed_bg; color: $fg_color; }
 }
 
 // ---- calendar --------------------------------------------------------------------------------------

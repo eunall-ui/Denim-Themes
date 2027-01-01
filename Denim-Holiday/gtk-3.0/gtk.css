@@ -66,6 +66,26 @@
 @define-color text_insensitive mix(@text_color, @base_color, 0.5);
 @define-color bg_selected mix(@bg_color, @selected_bg_color, 0.65);
 
+/* the standard names of GTK for these colours, which programs use in their own style sheets (Nemo, for example: without
+   them, selected icons on its desktop had no background) */
+@define-color theme_bg_color @bg_color;
+@define-color theme_fg_color @fg_color;
+@define-color theme_base_color @base_color;
+@define-color theme_text_color @text_color;
+@define-color theme_selected_bg_color @selected_bg_color;
+@define-color theme_selected_fg_color @selected_fg_color;
+@define-color theme_unfocused_bg_color @bg_color;
+@define-color theme_unfocused_fg_color @fg_color;
+@define-color theme_unfocused_base_color @base_color;
+@define-color theme_unfocused_text_color @text_color;
+@define-color theme_unfocused_selected_bg_color @selected_bg_color;
+@define-color theme_unfocused_selected_fg_color @selected_fg_color;
+@define-color insensitive_bg_color @bg_color;
+@define-color insensitive_fg_color @fg_insensitive;
+@define-color insensitive_base_color @base_insensitive;
+@define-color borders @edge_dark;
+@define-color unfocused_borders @edge_dark;
+
 /* ---- base ------------------------------------------------------------------------------- */
 * {
   padding: 0;
@@ -448,13 +468,16 @@ menuitem:hover, menubar > menuitem:hover, menubar > menuitem:active {
 menuitem:disabled { color: @fg_insensitive; }
 menuitem accelerator { color: alpha(@fg_color, 0.6); margin-left: 12px; }
 menuitem:hover accelerator { color: alpha(@selected_fg_color, 0.7); }
+/* an open menu is inside its entry of the menu bar, which stays :hover: only the pointed entry itself may have the
+   colours of the selection (also "> arrow" below) */
+menuitem:hover menuitem:not(:hover) accelerator { color: alpha(@fg_color, 0.6); }
 menuitem arrow {
   min-width: 10px; min-height: 12px; margin-left: 10px;
   -gtk-icon-source: none;
-  background-image: -gtk-scaled(url("assets/arrow-right.png"), url("assets/arrow-right@2.png"));
+  background-image: -gtk-scaled(url("assets/arrow-right-dark.png"), url("assets/arrow-right-dark@2.png"));
   background-repeat: no-repeat; background-position: center;
 }
-menuitem:hover arrow { background-image: -gtk-scaled(url("assets/arrow-right-pre.png"), url("assets/arrow-right-pre@2.png")); }
+menuitem:hover > arrow { background-image: -gtk-scaled(url("assets/arrow-right-pre.png"), url("assets/arrow-right-pre@2.png")); }
 menu separator, .menu separator, menuitem separator {
   margin: 3px 2px; min-height: 2px;
   background-image: linear-gradient(to bottom, @edge_dark 0px, @edge_dark 1px, @edge_light 1px, @edge_light 2px);
@@ -1563,3 +1586,15 @@ toolbar stackswitcher > button:not(:hover):not(:active):not(:checked):not(:disab
   box-shadow: 0 -1px 0 alpha(black, 0.45), 0 1px 1px alpha(white, 0.55), inset 0 1px @button_light;
   color: @button_fg;
 }
+
+/* ==========================================================================
+   Nemo (the file manager of Cinnamon). It looks for its own name in the theme, and adds rules of its own, with a
+   warning in the terminal, if it isn't there.
+   ========================================================================== */
+/* the other pane of a split window (F3) */
+.nemo-window .nemo-inactive-pane .view:not(:selected), .nemo-window .nemo-inactive-pane iconview { background-color: mix(@base_color, @bg_color, 0.6); }
+/* the box for a new name under an icon */
+.nemo-window .nemo-window-pane widget.entry { border: 1px solid @selected_bg_color; border-radius: 3px; background-color: @base_color; color: @text_color; }
+.nemo-window .nemo-window-pane widget.entry:selected { background-color: @selected_bg_color; color: @selected_fg_color; }
+/* the line of text at the bottom of the files, when the status bar is off */
+.floating-bar { border: 1px solid @edge_dark; border-bottom-width: 0; border-radius: 3px 3px 0 0; background-color: @selected_bg_color; color: @selected_fg_color; }

@@ -740,7 +740,7 @@ button {
                     -gtk-scaled(url("assets/button-normal-pill-r.png"), url("assets/button-normal-pill-r@2.png")),
                     -gtk-scaled(url("assets/button-normal-pill-m.png"), url("assets/button-normal-pill-m@2.png")),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.55);
+  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 -1px 1px alpha(black, .4), 0 1px 1px alpha(white, 0.55);
 }
 /* small and square buttons: no middle, the two halves of the glass side by side (the middle piece is
    moved out of sight), so the button is a circle */
@@ -759,7 +759,7 @@ button:hover {
                     -gtk-scaled(url("assets/button-prelight-pill-r.png"), url("assets/button-prelight-pill-r@2.png")),
                     -gtk-scaled(url("assets/button-prelight-pill-m.png"), url("assets/button-prelight-pill-m@2.png")),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.55);
+  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 -1px 1px alpha(black, .4), 0 1px 1px alpha(white, 0.55);
 }
 button:active, button:checked, button:hover:active, button:hover:checked {
   border-color: #1a1b1d;
@@ -768,7 +768,7 @@ button:active, button:checked, button:hover:active, button:hover:checked {
                     -gtk-scaled(url("assets/button-pressed-pill-r.png"), url("assets/button-pressed-pill-r@2.png")),
                     -gtk-scaled(url("assets/button-pressed-pill-m.png"), url("assets/button-pressed-pill-m@2.png")),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
-  box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 1px 1px alpha(white, 0.55);
+  box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 -1px 1px alpha(black, .4), 0 1px 1px alpha(white, 0.55);
 }
 button:disabled, button:disabled:checked {
   border-color: #3e4045;
@@ -777,10 +777,10 @@ button:disabled, button:disabled:checked {
                     -gtk-scaled(url("assets/button-insensitive-pill-r.png"), url("assets/button-insensitive-pill-r@2.png")),
                     -gtk-scaled(url("assets/button-insensitive-pill-m.png"), url("assets/button-insensitive-pill-m@2.png")),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
-  box-shadow: inset 2px 0 2px -1px alpha(white, 0.25), inset -2px 0 2px -1px alpha(white, 0.25), 0 1px 1px alpha(white, 0.55);
+  box-shadow: inset 2px 0 2px -1px alpha(white, 0.25), inset -2px 0 2px -1px alpha(white, 0.25), 0 -1px 1px alpha(black, .4), 0 1px 1px alpha(white, 0.55);
 }
 button.default:not(:disabled) {
-  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 1px alpha(@accent_color, 0.85), 0 1px 1px alpha(white, 0.55);
+  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 1px alpha(@accent_color, 0.85), 0 -1px 1px alpha(black, .4), 0 1px 1px alpha(white, 0.55);
 }
 
 /* flat buttons: nothing until hovered, then the same pill */
@@ -883,6 +883,12 @@ combobox entry + button:checked, combobox entry + button:disabled,
   background-image: -gtk-scaled(url("assets/button-normal-pill-full.png"), url("assets/button-normal-pill-full@2.png")),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
+/* the groove around a button: a light line under it and, its mirror image, a dark one above it. The lower button of
+   a vertical group has no dark line: it would cross the joint and stick out at both sides */
+.linked.vertical > button:not(.flat):not(.link):not(:first-child) { box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.55); }
+.linked.vertical > button:not(.flat):not(.link):not(:first-child):active, .linked.vertical > button:not(.flat):not(.link):not(:first-child):checked { box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 1px 1px alpha(white, 0.55); }
+.linked.vertical > button:not(.flat):not(.link):not(:first-child):disabled { box-shadow: inset 2px 0 2px -1px alpha(white, 0.25), inset -2px 0 2px -1px alpha(white, 0.25), 0 1px 1px alpha(white, 0.55); }
+.linked.vertical > button:not(.flat):not(.link):not(:first-child):focus-visible:not(:only-child) { box-shadow: inset 0 0 3px 1px @focus_glow_inner, 0 1px 1px alpha(white, 0.55); }
 .linked.vertical > button:first-child { background-position: center top, left top; }
 .linked.vertical > button:last-child { background-position: center bottom, left top; }
 .linked.vertical > button:hover {
@@ -1222,7 +1228,7 @@ scale slider:active { opacity: 0.85; transform: scale(1.1); }
 checkbutton:focus-visible, radiobutton:focus-visible { outline: none; }
 button:focus-visible, switch:focus-visible { box-shadow: 0 0 3px 2px @focus_glow; }
 /* in a linked group the next button would cover the glow, so it goes inwards, in the shape of the button */
-.linked > button:not(:only-child):focus-visible { box-shadow: inset 0 0 3px 1px @focus_glow_inner, 0 1px 1px alpha(white, 0.55); }
+.linked > button:not(:only-child):focus-visible { box-shadow: inset 0 0 3px 1px @focus_glow_inner, 0 -1px 1px alpha(black, .4), 0 1px 1px alpha(white, 0.55); }
 checkbutton:focus-visible > check, checkbutton:focus-visible > radio {
   box-shadow: inset 0 1px 1px alpha(black, 0.1), 0 0 3px 2px @focus_glow;
 }

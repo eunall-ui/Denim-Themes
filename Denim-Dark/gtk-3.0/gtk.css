@@ -627,7 +627,7 @@ button {
                     -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-r.png")), cross-fade(85% url("assets/button-normal-pill-r@2.png"))),
                     -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-m.png")), cross-fade(85% url("assets/button-normal-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42);
+  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 -1px 1px alpha(black, .6), 0 1px 1px alpha(white, 0.42);
 }
 /* small and square buttons: no middle, the two halves of the glass side by side (the middle piece is
    moved out of sight), so the button is a circle */
@@ -656,7 +656,7 @@ button:hover {
                     -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-r.png")), cross-fade(85% url("assets/button-prelight-pill-r@2.png"))),
                     -gtk-scaled(cross-fade(85% url("assets/button-prelight-pill-m.png")), cross-fade(85% url("assets/button-prelight-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42);
+  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 -1px 1px alpha(black, .6), 0 1px 1px alpha(white, 0.42);
 }
 button:active, button:checked, button:hover:active, button:hover:checked {
   border-color: #1a1b1d;
@@ -665,7 +665,7 @@ button:active, button:checked, button:hover:active, button:hover:checked {
                     -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-r.png")), cross-fade(85% url("assets/button-pressed-pill-r@2.png"))),
                     -gtk-scaled(cross-fade(85% url("assets/button-pressed-pill-m.png")), cross-fade(85% url("assets/button-pressed-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
-  box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 1px 1px alpha(white, 0.42);
+  box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 -1px 1px alpha(black, .6), 0 1px 1px alpha(white, 0.42);
 }
 button:disabled, button:disabled:checked {
   border-color: #3e4045;
@@ -674,10 +674,10 @@ button:disabled, button:disabled:checked {
                     -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-r.png")), cross-fade(85% url("assets/button-insensitive-pill-r@2.png"))),
                     -gtk-scaled(cross-fade(85% url("assets/button-insensitive-pill-m.png")), cross-fade(85% url("assets/button-insensitive-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
-  box-shadow: inset 2px 0 2px -1px alpha(white, 0.25), inset -2px 0 2px -1px alpha(white, 0.25), 0 1px 1px alpha(white, 0.42);
+  box-shadow: inset 2px 0 2px -1px alpha(white, 0.25), inset -2px 0 2px -1px alpha(white, 0.25), 0 -1px 1px alpha(black, .6), 0 1px 1px alpha(white, 0.42);
 }
 button.default:not(:disabled) {
-  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 1px alpha(@accent_color, 0.85), 0 1px 1px alpha(white, 0.42);
+  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 1px alpha(@accent_color, 0.85), 0 -1px 1px alpha(black, .6), 0 1px 1px alpha(white, 0.42);
 }
 
 /* flat buttons: nothing until hovered, then the same pill */
@@ -777,6 +777,12 @@ combobox entry + button:checked, combobox entry + button:disabled,
   background-image: -gtk-scaled(url("assets/button-normal-pill-full.png"), url("assets/button-normal-pill-full@2.png")),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
 }
+/* the groove around a button: a light line under it and, its mirror image, a dark one above it. The lower button of
+   a vertical group has no dark line: it would cross the joint and stick out at both sides */
+.linked.vertical > button:not(.flat):not(.link):not(:first-child) { box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42); }
+.linked.vertical > button:not(.flat):not(.link):not(:first-child):active, .linked.vertical > button:not(.flat):not(.link):not(:first-child):checked { box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 1px 1px alpha(white, 0.42); }
+.linked.vertical > button:not(.flat):not(.link):not(:first-child):disabled { box-shadow: inset 2px 0 2px -1px alpha(white, 0.25), inset -2px 0 2px -1px alpha(white, 0.25), 0 1px 1px alpha(white, 0.42); }
+.linked.vertical > button:not(.flat):not(.link):not(:first-child):focus:not(:only-child) { box-shadow: inset 0 0 3px 1px @focus_glow_inner, 0 1px 1px alpha(white, 0.42); }
 .linked.vertical > button:first-child { background-position: center top, left top; }
 .linked.vertical > button:last-child { background-position: center bottom, left top; }
 .linked.vertical > button:hover {
@@ -850,7 +856,7 @@ buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button)
   background-clip: padding-box, padding-box;
   background-image: -gtk-scaled(url("assets/button-normal-big.png"), url("assets/button-normal-big@2.png")),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  box-shadow: inset 0 2px 1px -1px alpha(white, 0.4), inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42);
+  box-shadow: inset 0 2px 1px -1px alpha(white, 0.4), inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 -1px 1px alpha(black, .6), 0 1px 1px alpha(white, 0.42);
 }
 button.gtkstyle-fallback:hover,
 buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button):hover {
@@ -863,13 +869,13 @@ button.gtkstyle-fallback:checked,
 buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button):checked {
   background-image: -gtk-scaled(url("assets/button-pressed-big.png"), url("assets/button-pressed-big@2.png")),
                     -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
-  box-shadow: inset 0 2px 1px -1px alpha(white, 0.15), inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 1px 1px alpha(white, 0.42);
+  box-shadow: inset 0 2px 1px -1px alpha(white, 0.15), inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 -1px 1px alpha(black, .6), 0 1px 1px alpha(white, 0.42);
 }
 button.gtkstyle-fallback:disabled,
 buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button):disabled {
   background-image: -gtk-scaled(url("assets/button-insensitive-big.png"), url("assets/button-insensitive-big@2.png")),
                     -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
-  box-shadow: inset 0 2px 1px -1px alpha(white, 0.2), inset 2px 0 2px -1px alpha(white, 0.25), inset -2px 0 2px -1px alpha(white, 0.25), 0 1px 1px alpha(white, 0.42);
+  box-shadow: inset 0 2px 1px -1px alpha(white, 0.2), inset 2px 0 2px -1px alpha(white, 0.25), inset -2px 0 2px -1px alpha(white, 0.25), 0 -1px 1px alpha(black, .6), 0 1px 1px alpha(white, 0.42);
 }
 /* the linked ones: one pill and one glass for the three, each showing its third */
 buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button) { background-size: 300% 100%, auto; background-position: center top, left top; }
@@ -1198,7 +1204,7 @@ button:not(.flat):not(.link):focus { outline-style: none; border-color: @focus_c
 button:not(.flat):not(.link):focus:active, button:not(.flat):not(.link):focus:checked { box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 0 3px 2px @focus_glow; }
 button.gtkstyle-fallback:not(.flat):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 0 2px 1px -1px alpha(white, 0.4), inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 3px 2px @focus_glow; }
 toolbar button:not(.flat):not(.link):focus, .toolbar button:not(.flat):not(.link):focus, headerbar button:not(.flat):not(.link):focus, treeview header button:not(.flat):not(.link):focus, notebook > header tab button:not(.flat):not(.link):focus, .xfce4-panel button:not(.flat):not(.link):focus { outline-style: solid; border-color: transparent; box-shadow: none; }
-.linked > button:not(.flat):not(.link):not(:only-child):focus { outline-style: none; border-color: #474c55; box-shadow: inset 0 0 3px 1px @focus_glow_inner, 0 1px 1px alpha(white, 0.42); }   /* inwards, in the shape of the button */
+.linked > button:not(.flat):not(.link):not(:only-child):focus { outline-style: none; border-color: #474c55; box-shadow: inset 0 0 3px 1px @focus_glow_inner, 0 -1px 1px alpha(black, .6), 0 1px 1px alpha(white, 0.42); }   /* inwards, in the shape of the button */
 .linked > button:not(.flat):not(.link):not(:only-child):focus:hover, .linked > button:not(.flat):not(.link):not(:only-child):focus:active, .linked > button:not(.flat):not(.link):not(:only-child):focus:checked { border-color: #1a1b1d; }
 toolbar .linked:not(.stack-switcher) > button:not(.flat):not(.link):not(:only-child):focus:not(:hover):not(:active):not(:checked) { outline-style: solid; border-color: transparent; box-shadow: none; }
 checkbutton:focus, radiobutton:focus { outline: 2px solid @focus_color; outline-offset: 1px; -gtk-outline-radius: 4px; }
@@ -1398,6 +1404,6 @@ toolbar stackswitcher > button:not(:hover):not(:active):not(:checked):not(:disab
                     -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-r.png")), cross-fade(85% url("assets/button-normal-pill-r@2.png"))),
                     -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-m.png")), cross-fade(85% url("assets/button-normal-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42);
+  box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 -1px 1px alpha(black, .6), 0 1px 1px alpha(white, 0.42);
   color: @button_fg;
 }

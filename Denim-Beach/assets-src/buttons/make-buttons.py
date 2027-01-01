@@ -18,6 +18,8 @@ For each state it writes into ../../gtk-3.0/assets and ../../gtk-4.0/assets, at 
                             switch sliders), where two halves could leave a seam at an odd width.
   button-<state>-pill-full-v.png, -pill-t.png, -pill-mv.png, -pill-b.png
                             the same turned on its side (gloss on the left), for the vertical scrollbar sliders.
+  button-<state>-glass-l.png, -glass-m.png, -glass-r.png, -glass-full.png
+                            the glass of the buttons: as the pill pieces, but without the rim, at BUTTON_GLASS.
   button-<state>-big.png    (gtk-3.0 only) the glass without its rim, with a wider middle: stretched over the big
                             picture buttons of Cinnamon's settings, where a rim would become a thick band.
 The SVGs are the Carbonfibre glass overlays (32x32, overlay_border 6) without the background-coloured
@@ -36,6 +38,34 @@ tmp = tempfile.mkdtemp()
 FULL_PILL = {"normal", "pressed", "prelight", "insensitive"}
 
 
+# the strength of the "~" glass of the buttons (1 = as in the SVG) for each state
+BUTTON_GLASS = {"normal": 1.8, "prelight": 1.4, "pressed": 1, "insensitive": 1.8}
+
+
+def strength(pic, st):
+    pic = pic.copy()
+    pic.putalpha(pic.getchannel("A").point(lambda v: min(255, int(round(v * BUTTON_GLASS[st])))))
+    return pic
+
+
+def rimless(name):
+    """The path of a copy of the SVG without the two rectangles of its rim."""
+    svg = open(os.path.join(HERE, name + ".svg")).read()
+    for rim in ("rect2812", "rect2"):
+        svg = re.sub(r'<rect\b[^>]*?\bid="%s"[^>]*?/>' % rim, "", svg, flags=re.S)
+    src = os.path.join(tmp, name + "-rimless.svg")
+    with open(src, "w") as f:
+        f.write(svg)
+    return src
+
+
+def button_glass(name, k):
+    """The glass of the buttons: no rim (CSS draws the edge and its light), without the empty margin of the SVG."""
+    src = rimless(name)
+    subprocess.run(["rsvg-convert", "-w", str(128 * k), "-h", str(128 * k), src, "-o", src + ".png"], check=True)
+    return Image.open(src + ".png").convert("RGBA").crop((5 * k, 5 * k, 123 * k, 115 * k))
+
+
 def render(name, px):
     out = os.path.join(tmp, "%s-%d.png" % (name, px))
     subprocess.run(["rsvg-convert", "-w", str(px), "-h", str(px), os.path.join(HERE, name + ".svg"), "-o", out], check=True)
@@ -44,12 +74,7 @@ def render(name, px):
 
 def big_glass(name, k):
     """The glass without the two rectangles of its rim, the halves 32 units apart (the middle column repeated)."""
-    svg = open(os.path.join(HERE, name + ".svg")).read()
-    for rim in ("rect2812", "rect2"):
-        svg = re.sub(r'<rect\b[^>]*?\bid="%s"[^>]*?/>' % rim, "", svg, flags=re.S)
-    src = os.path.join(tmp, name + "-big.svg")
-    with open(src, "w") as f:
-        f.write(svg)
+    src = rimless(name)
     q = 8 * k        # pixels per unit; halved at the end
     subprocess.run(["rsvg-convert", "-w", str(32 * q), "-h", str(32 * q), src, "-o", src + ".png"], check=True)
     im = Image.open(src + ".png").convert("RGBA")
@@ -112,5 +137,10 @@ for k in (1, 2):
         for n, pic in parts.items():
             for o in OUTS:
                 pic.save(os.path.join(o, n + suf + ".png"))
-        big_glass(name, k).save(os.path.join(OUTS[0], "button-%s-big%s.png" % (st, suf)))
+        glass = strength(button_glass(name, k), st)
+        w, h = glass.size
+        for n, box in (("l", (0, 0, w // 2, h)), ("m", (w // 2, 0, w // 2 + 1, h)), ("r", (w // 2, 0, w, h)), ("full", (0, 0, w, h))):
+            for o in OUTS:
+                glass.crop(box).save(os.path.join(o, "button-%s-glass-%s%s.png" % (st, n, suf)))
+        strength(big_glass(name, k), st).save(os.path.join(OUTS[0], "button-%s-big%s.png" % (st, suf)))
 print("button images rebuilt in", ", ".join(os.path.normpath(o) for o in OUTS))

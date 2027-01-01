@@ -1188,8 +1188,19 @@ button:active, button:checked, check:active, radio:active, switch:active, scale 
 /* a ring of @focus_color around what the keyboard is on (GTK 3 draws it only after Tab or the arrow keys).
    GTK 3 rings the whole check button (box and label) and draws no ring on switches and tabs. */
 button:focus { outline: 2px solid @focus_color; outline-offset: 1px; -gtk-outline-radius: 999px; }
+/* denim buttons: a soft glow of @focus_color right at the edge instead of the ring. GTK 3 cannot blur an outline
+   and a box-shadow cannot tell the keyboard from the mouse, so the glow also stays on a button that was clicked.
+   Flat buttons, those in toolbars and header bars and linked ones (the next button would cover the glow) keep
+   the ring, which only the keyboard shows. */
+button:not(.flat):not(.link):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 5px 2px @focus_color; }
+button:not(.flat):not(.link):focus:active, button:not(.flat):not(.link):focus:checked { box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 0 5px 2px @focus_color; }
+button.gtkstyle-fallback:not(.flat):focus { outline-style: none; border-color: @focus_color; box-shadow: inset 0 2px 1px -1px alpha(white, 0.4), inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 0 5px 2px @focus_color; }
+toolbar button:not(.flat):not(.link):focus, .toolbar button:not(.flat):not(.link):focus, headerbar button:not(.flat):not(.link):focus, treeview header button:not(.flat):not(.link):focus, notebook > header tab button:not(.flat):not(.link):focus, .xfce4-panel button:not(.flat):not(.link):focus { outline-style: solid; border-color: transparent; box-shadow: none; }
+.linked > button:not(.flat):not(.link):not(:only-child):focus { outline-style: solid; border-color: #474c55; box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42); }
+.linked > button:not(.flat):not(.link):not(:only-child):focus:hover, .linked > button:not(.flat):not(.link):not(:only-child):focus:active, .linked > button:not(.flat):not(.link):not(:only-child):focus:checked { border-color: #1a1b1d; }
+.linked > button:not(.flat):not(.link):not(:only-child):focus:active, .linked > button:not(.flat):not(.link):not(:only-child):focus:checked { box-shadow: inset 3px 0 3px -2px alpha(black, 0.3), inset -3px 0 3px -2px alpha(black, 0.3), 0 1px 1px alpha(white, 0.42); }
+toolbar .linked:not(.stack-switcher) > button:not(.flat):not(.link):not(:only-child):focus:not(:hover):not(:active):not(:checked) { border-color: transparent; box-shadow: none; }
 checkbutton:focus, radiobutton:focus { outline: 2px solid @focus_color; outline-offset: 1px; -gtk-outline-radius: 4px; }
-.xfsm-logout-buttons button:focus { -gtk-outline-radius: 7px; }   /* rectangles */
 buttonbox.linked.horizontal > button.toggle:not(.text-button):not(.image-button):focus { -gtk-outline-radius: 3px; }
 row:focus { outline: 2px solid @focus_color; outline-offset: -2px; -gtk-outline-radius: 3px; }
 
@@ -1383,9 +1394,9 @@ toolbar stackswitcher > button { margin: 2px 0; }
 toolbar stackswitcher > button:not(:hover):not(:active):not(:checked):not(:disabled) {
   border-color: #474c55;
   background-color: @denim_color;
-  background-image: -gtk-scaled(url("assets/button-normal-pill-l.png"), url("assets/button-normal-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-normal-pill-r.png"), url("assets/button-normal-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-normal-pill-m.png"), url("assets/button-normal-pill-m@2.png")),
+  background-image: -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-l.png")), cross-fade(85% url("assets/button-normal-pill-l@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-r.png")), cross-fade(85% url("assets/button-normal-pill-r@2.png"))),
+                    -gtk-scaled(cross-fade(85% url("assets/button-normal-pill-m.png")), cross-fade(85% url("assets/button-normal-pill-m@2.png"))),
                     -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
   box-shadow: inset 3px 0 3px -2px alpha(black, 0.45), inset -3px 0 3px -2px alpha(black, 0.45), 0 1px 1px alpha(white, 0.42);
   color: @button_fg;

@@ -122,5 +122,7 @@ for k in (1, 2):
         for n, pic in parts.items():
             for o in OUTS:
                 faded(pic).save(os.path.join(o, n + suf + ".png"))
-        faded(big_glass(name, k)).save(os.path.join(OUTS[0], "button-%s-big%s.png" % (st, suf)))
+        big = big_glass(name, k)
+        big.putalpha(big.getchannel("A").point(lambda v: int(round(v * 0.85))))   # gtk.css draws the others at 85% (cross-fade)
+        faded(big).save(os.path.join(OUTS[0], "button-%s-big%s.png" % (st, suf)))
 print("button images rebuilt in", ", ".join(os.path.normpath(o) for o in OUTS))

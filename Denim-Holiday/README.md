@@ -47,6 +47,23 @@ Made by `assets-src/xfwm4/make-xfwm4.py`, as in the other themes; it also writes
 for HiDPI screens. Choose the frames in Settings → Window Manager, or
 `xfconf-query -c xfwm4 -p /general/theme -s 'Denim-Holiday'`.
 
+## Cinnamon
+
+`cinnamon/` (the stylesheet and its images) is made by `assets-src/cinnamon/make-cinnamon.py` from the colours of
+`gtk-3.0/gtk.css`, the denim of `gtk-3.0/assets` and the menu and top bar colours of `gnome-shell/overrides.css`; the
+script is the same in all the Denim themes. After a change of colours or denim, run it again instead of
+editing the results:
+
+    python3 assets-src/cinnamon/make-cinnamon.py        # needs Pillow and sassc
+
+* `_denim.scss`: the look: cranberry denim panel and buttons, gold dots under open windows, pine green selection. The
+  buttons are the GTK ones: their edge, lines and glass are SVGs that the script draws from the `@button_*` colours.
+* `upstream/`: the stylesheet of Cinnamon's default theme, unchanged; it gives every element its shape and size.
+* `_legacy.scss`: names that only older Cinnamon versions use.
+
+`cinnamon/thumbnail.png` (the picture in System Settings → Themes) is a screenshot, not made by the script.
+Tried in Cinnamon 6.6.9. Choose it with `gsettings set org.cinnamon.theme name 'Denim-Holiday'`.
+
 ## License
 
 GNU GPL version 2 or (at your option) any later version, see [LICENSE](LICENSE).

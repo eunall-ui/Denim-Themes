@@ -1039,43 +1039,53 @@ spinbutton.vertical button.down:checked, spinbutton.vertical button.down:disable
 spinbutton.vertical entry, spinbutton.vertical > text { padding: 2px 4px; }
 
 /* ==========================================================================
-   Pill-shaped switch sliders and round scale sliders, with the glass of the pill buttons
-   (button-*-pill-full.png: the whole glass in one piece, stretched). The
-   border is 1px instead of the old 6px glass rim, so the sizes have 10px more
-   content. Scrollbar sliders keep the old glass. Delete this block to undo.
+   Pill-shaped switch sliders, with the glass of the buttons drawn for their size in one piece
+   (switch-*-glass.png, made by assets-src/buttons/make-buttons.py); the colours are those of the buttons
+   (@button_*). The round scale sliders are below. Delete this block to undo.
    ========================================================================== */
-scale slider, scale.horizontal slider, scale.vertical slider, switch slider {
-  border: 1px solid #474c55;
+scale slider, scale slider:hover, scale slider:active, scale slider:disabled,
+scale.vertical slider, scale.vertical slider:hover, scale.vertical slider:active, scale.vertical slider:disabled { border-image: none; }
+switch slider {
+  border: 1px solid transparent;   /* the edge (@button_edge) is the last background layer, as in the buttons */
   border-radius: 999px;
-  border-image: none;
-  background-color: @denim_color;
-  background-image: -gtk-scaled(url("assets/button-normal-pill-full.png"), url("assets/button-normal-pill-full@2.png")),
-                                        -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
-  background-size: 100% 100%, auto;
-  background-position: left top, left top;
-  background-repeat: no-repeat, repeat;
-  background-origin: padding-box, padding-box;
-  background-clip: padding-box, padding-box;
-  box-shadow: inset 2px 0 2px -1px alpha(black, 0.35), inset -2px 0 2px -1px alpha(black, 0.35);
+  background-color: transparent;
+  background-size: 100% 100%, 100% 100%, auto, 100% 100%;
+  background-position: left top;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  background-origin: padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, border-box;
 }
-scale slider:hover, scale.vertical slider:hover, switch:hover slider {
+switch slider {
   border-image: none;
-  border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-prelight-pill-full.png"), url("assets/button-prelight-pill-full@2.png")),
-                                        -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+  background-image: -gtk-scaled(url("assets/switch-normal-glass.png"), url("assets/switch-normal-glass@2.png")),
+                    radial-gradient(ellipse farthest-side at center, @button_centre, @button_rim),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
+                    linear-gradient(@button_edge, @button_edge);
+  box-shadow: inset 0 1px @button_light;
 }
-scale slider:active, scale.vertical slider:active, switch slider:active {
+switch:hover slider {
   border-image: none;
-  border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-pressed-pill-full.png"), url("assets/button-pressed-pill-full@2.png")),
-                                        -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
+  background-image: -gtk-scaled(url("assets/switch-prelight-glass.png"), url("assets/switch-prelight-glass@2.png")),
+                    radial-gradient(ellipse farthest-side at center, @button_centre_hover, @button_rim_hover),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
+                    linear-gradient(@button_edge_hover, @button_edge_hover);
+  box-shadow: inset 0 1px @button_light_hover;
 }
-scale slider:disabled, scale.vertical slider:disabled, switch:disabled slider {
+switch slider:active {
   border-image: none;
-  border-color: #3e4045;
-  background-image: -gtk-scaled(url("assets/button-insensitive-pill-full.png"), url("assets/button-insensitive-pill-full@2.png")),
-                                        -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
-  box-shadow: none;
+  background-image: -gtk-scaled(url("assets/switch-pressed-glass.png"), url("assets/switch-pressed-glass@2.png")),
+                    radial-gradient(ellipse farthest-side at center, @button_centre_pressed, @button_rim_pressed),
+                    -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
+                    linear-gradient(@button_edge_pressed, @button_edge_pressed);
+  box-shadow: inset 0 1px @button_light_pressed;
+}
+switch:disabled slider {
+  border-image: none;
+  background-image: -gtk-scaled(url("assets/switch-insensitive-glass.png"), url("assets/switch-insensitive-glass@2.png")),
+                    radial-gradient(ellipse farthest-side at center, @button_centre_ins, @button_rim_ins),
+                    -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png")),
+                    linear-gradient(@button_edge_ins, @button_edge_ins);
+  box-shadow: inset 0 1px @button_light_ins;
 }
 /* scale sliders: 19px with the border (drawn as Adwaita's, below); 28px wide pills before */
 scale.horizontal slider { min-width: 17px; min-height: 17px; }
@@ -1198,11 +1208,9 @@ button.color colorswatch { margin: 4px 0; border-radius: 999px; border: 1px soli
 
 /* ==========================================================================
    Pill-shaped scrollbars: the trough is a pill like the scale troughs, the slider a
-   pill with the glass of the buttons over the denim, sliced like the buttons: the two ends
-   (button-*-pill-l/-r.png, 6px wide) keep the curve of the gloss at any slider length and only
-   the 1px middle column (button-*-pill-m.png) is repeated between them. The vertical slider uses
-   the same pieces turned on their side (button-*-pill-t/-mv/-b.png, made by
-   assets-src/buttons/make-buttons.py). Delete this block to get the old square ones back.
+   pill with the edge, light and "~" glass of the buttons (@button_*) over the denim. The ends of the glass are
+   slider-*-glass-l/-r.png; the vertical slider uses them turned on their side (-t/-b.png, the glass on the
+   left), all made by assets-src/buttons/make-buttons.py. Delete this block to get the old square ones back.
    ========================================================================== */
 scrollbar.vertical, scrollbar.horizontal {
   border: 1px solid shade(@bg_color, 0.5);
@@ -1215,84 +1223,103 @@ scrollbar.horizontal { background-image: linear-gradient(to bottom, shade(@bg_co
 /* with the orientation in the selector, to beat the old "scrollbar.vertical slider" rules and their glass border-image */
 scrollbar.vertical slider, scrollbar.vertical slider:hover, scrollbar.vertical slider:active, scrollbar.vertical slider:disabled,
 scrollbar.horizontal slider, scrollbar.horizontal slider:hover, scrollbar.horizontal slider:active, scrollbar.horizontal slider:disabled {
-  border: 1px solid #474c55;
+  border: 1px solid transparent;   /* the edge (@button_edge) is the last background layer, as in the buttons */
   border-image: none;
   border-radius: 999px;
-  background-color: @denim_color;
+  background-color: transparent;
 }
-/* the ends are as wide as half the slider (12px thick), so the padding is exactly 6px at the ends and the
-   middle column, repeated over the content box only, never overlaps them (as in the buttons) */
+/* the glass in three pieces, as in the buttons: the two ends (7px) keep the curve of the wave at any length, and a
+   gradient fills the content box between them, so the padding is exactly 7px at the ends. The level part of
+   the wave is at 5 of the 12px (41.67%). */
 scrollbar.horizontal slider, scrollbar.horizontal slider:hover, scrollbar.horizontal slider:active, scrollbar.horizontal slider:disabled {
-  padding: 0 6px;
-  min-width: 10px; min-height: 12px;
-  background-size: 6px 100%, 6px 100%, 1px 100%, auto;
-  background-position: left center, right center, left center, left top;
-  background-repeat: no-repeat, no-repeat, repeat-x, repeat;
-  background-origin: padding-box, padding-box, content-box, padding-box;
-  background-clip: padding-box, padding-box, content-box, padding-box;
+  padding: 0 7px;
+  min-width: 8px; min-height: 12px;
+  background-size: 7px 100%, 7px 100%, 142.86% 41.67%, 100% 100%, auto, 100% 100%;
+  background-position: left top, right top, center top, left top, left top, left top;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+  background-origin: padding-box, padding-box, content-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, content-box, padding-box, padding-box, border-box;
 }
 scrollbar.vertical slider, scrollbar.vertical slider:hover, scrollbar.vertical slider:active, scrollbar.vertical slider:disabled {
-  padding: 6px 0;
-  min-width: 12px; min-height: 10px;
-  background-size: 100% 6px, 100% 6px, 100% 1px, auto;
-  background-position: center top, center bottom, center top, left top;
-  background-repeat: no-repeat, no-repeat, repeat-y, repeat;
-  background-origin: padding-box, padding-box, content-box, padding-box;
-  background-clip: padding-box, padding-box, content-box, padding-box;
+  padding: 7px 0;
+  min-width: 12px; min-height: 8px;
+  background-size: 100% 7px, 100% 7px, 41.67% 142.86%, 100% 100%, auto, 100% 100%;
+  background-position: left top, left bottom, left center, left top, left top, left top;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+  background-origin: padding-box, padding-box, content-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, content-box, padding-box, padding-box, border-box;
 }
 scrollbar.horizontal slider {
-  background-image: -gtk-scaled(url("assets/button-normal-pill-l.png"), url("assets/button-normal-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-normal-pill-r.png"), url("assets/button-normal-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-normal-pill-m.png"), url("assets/button-normal-pill-m@2.png")),
-                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+  background-image: -gtk-scaled(url("assets/slider-normal-glass-l.png"), url("assets/slider-normal-glass-l@2.png")),
+                    -gtk-scaled(url("assets/slider-normal-glass-r.png"), url("assets/slider-normal-glass-r@2.png")),
+                    radial-gradient(ellipse farthest-side at center bottom, @button_glass, @button_glass_edge),
+                    radial-gradient(ellipse farthest-side at center, @button_centre, @button_rim),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
+                    linear-gradient(@button_edge, @button_edge);
+  box-shadow: inset 0 1px @button_light;
 }
 scrollbar.horizontal slider:hover {
-  border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-prelight-pill-l.png"), url("assets/button-prelight-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-r.png"), url("assets/button-prelight-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-m.png"), url("assets/button-prelight-pill-m@2.png")),
-                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+  background-image: -gtk-scaled(url("assets/slider-prelight-glass-l.png"), url("assets/slider-prelight-glass-l@2.png")),
+                    -gtk-scaled(url("assets/slider-prelight-glass-r.png"), url("assets/slider-prelight-glass-r@2.png")),
+                    radial-gradient(ellipse farthest-side at center bottom, @button_glass_hover, @button_glass_edge_hover),
+                    radial-gradient(ellipse farthest-side at center, @button_centre_hover, @button_rim_hover),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
+                    linear-gradient(@button_edge_hover, @button_edge_hover);
+  box-shadow: inset 0 1px @button_light_hover;
 }
 scrollbar.horizontal slider:active {
-  border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-pressed-pill-l.png"), url("assets/button-pressed-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-pill-r.png"), url("assets/button-pressed-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-pill-m.png"), url("assets/button-pressed-pill-m@2.png")),
-                    -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
+  background-image: -gtk-scaled(url("assets/slider-pressed-glass-l.png"), url("assets/slider-pressed-glass-l@2.png")),
+                    -gtk-scaled(url("assets/slider-pressed-glass-r.png"), url("assets/slider-pressed-glass-r@2.png")),
+                    radial-gradient(ellipse farthest-side at center bottom, @button_glass_pressed, @button_glass_edge_pressed),
+                    radial-gradient(ellipse farthest-side at center, @button_centre_pressed, @button_rim_pressed),
+                    -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
+                    linear-gradient(@button_edge_pressed, @button_edge_pressed);
+  box-shadow: inset 0 1px @button_light_pressed;
 }
 scrollbar.horizontal slider:disabled {
-  border-color: #3e4045;
-  background-image: -gtk-scaled(url("assets/button-insensitive-pill-l.png"), url("assets/button-insensitive-pill-l@2.png")),
-                    -gtk-scaled(url("assets/button-insensitive-pill-r.png"), url("assets/button-insensitive-pill-r@2.png")),
-                    -gtk-scaled(url("assets/button-insensitive-pill-m.png"), url("assets/button-insensitive-pill-m@2.png")),
-                    -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
+  background-image: -gtk-scaled(url("assets/slider-insensitive-glass-l.png"), url("assets/slider-insensitive-glass-l@2.png")),
+                    -gtk-scaled(url("assets/slider-insensitive-glass-r.png"), url("assets/slider-insensitive-glass-r@2.png")),
+                    radial-gradient(ellipse farthest-side at center bottom, @button_glass_ins, @button_glass_edge_ins),
+                    radial-gradient(ellipse farthest-side at center, @button_centre_ins, @button_rim_ins),
+                    -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png")),
+                    linear-gradient(@button_edge_ins, @button_edge_ins);
+  box-shadow: inset 0 1px @button_light_ins;
 }
 scrollbar.vertical slider {
-  background-image: -gtk-scaled(url("assets/button-normal-pill-t.png"), url("assets/button-normal-pill-t@2.png")),
-                    -gtk-scaled(url("assets/button-normal-pill-b.png"), url("assets/button-normal-pill-b@2.png")),
-                    -gtk-scaled(url("assets/button-normal-pill-mv.png"), url("assets/button-normal-pill-mv@2.png")),
-                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+  background-image: -gtk-scaled(url("assets/slider-normal-glass-t.png"), url("assets/slider-normal-glass-t@2.png")),
+                    -gtk-scaled(url("assets/slider-normal-glass-b.png"), url("assets/slider-normal-glass-b@2.png")),
+                    radial-gradient(ellipse farthest-side at right center, @button_glass, @button_glass_edge),
+                    radial-gradient(ellipse farthest-side at center, @button_centre, @button_rim),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
+                    linear-gradient(@button_edge, @button_edge);
+  box-shadow: inset 1px 0 @button_light;
 }
 scrollbar.vertical slider:hover {
-  border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-prelight-pill-t.png"), url("assets/button-prelight-pill-t@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-b.png"), url("assets/button-prelight-pill-b@2.png")),
-                    -gtk-scaled(url("assets/button-prelight-pill-mv.png"), url("assets/button-prelight-pill-mv@2.png")),
-                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png"));
+  background-image: -gtk-scaled(url("assets/slider-prelight-glass-t.png"), url("assets/slider-prelight-glass-t@2.png")),
+                    -gtk-scaled(url("assets/slider-prelight-glass-b.png"), url("assets/slider-prelight-glass-b@2.png")),
+                    radial-gradient(ellipse farthest-side at right center, @button_glass_hover, @button_glass_edge_hover),
+                    radial-gradient(ellipse farthest-side at center, @button_centre_hover, @button_rim_hover),
+                    -gtk-scaled(url("assets/denim.png"), url("assets/denim@2.png")),
+                    linear-gradient(@button_edge_hover, @button_edge_hover);
+  box-shadow: inset 1px 0 @button_light_hover;
 }
 scrollbar.vertical slider:active {
-  border-color: #1a1b1d;
-  background-image: -gtk-scaled(url("assets/button-pressed-pill-t.png"), url("assets/button-pressed-pill-t@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-pill-b.png"), url("assets/button-pressed-pill-b@2.png")),
-                    -gtk-scaled(url("assets/button-pressed-pill-mv.png"), url("assets/button-pressed-pill-mv@2.png")),
-                    -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png"));
+  background-image: -gtk-scaled(url("assets/slider-pressed-glass-t.png"), url("assets/slider-pressed-glass-t@2.png")),
+                    -gtk-scaled(url("assets/slider-pressed-glass-b.png"), url("assets/slider-pressed-glass-b@2.png")),
+                    radial-gradient(ellipse farthest-side at right center, @button_glass_pressed, @button_glass_edge_pressed),
+                    radial-gradient(ellipse farthest-side at center, @button_centre_pressed, @button_rim_pressed),
+                    -gtk-scaled(url("assets/denim-pressed.png"), url("assets/denim-pressed@2.png")),
+                    linear-gradient(@button_edge_pressed, @button_edge_pressed);
+  box-shadow: inset 1px 0 @button_light_pressed;
 }
 scrollbar.vertical slider:disabled {
-  border-color: #3e4045;
-  background-image: -gtk-scaled(url("assets/button-insensitive-pill-t.png"), url("assets/button-insensitive-pill-t@2.png")),
-                    -gtk-scaled(url("assets/button-insensitive-pill-b.png"), url("assets/button-insensitive-pill-b@2.png")),
-                    -gtk-scaled(url("assets/button-insensitive-pill-mv.png"), url("assets/button-insensitive-pill-mv@2.png")),
-                    -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png"));
+  background-image: -gtk-scaled(url("assets/slider-insensitive-glass-t.png"), url("assets/slider-insensitive-glass-t@2.png")),
+                    -gtk-scaled(url("assets/slider-insensitive-glass-b.png"), url("assets/slider-insensitive-glass-b@2.png")),
+                    radial-gradient(ellipse farthest-side at right center, @button_glass_ins, @button_glass_edge_ins),
+                    radial-gradient(ellipse farthest-side at center, @button_centre_ins, @button_rim_ins),
+                    -gtk-scaled(url("assets/denim-insensitive.png"), url("assets/denim-insensitive@2.png")),
+                    linear-gradient(@button_edge_ins, @button_edge_ins);
+  box-shadow: inset 1px 0 @button_light_ins;
 }
 
 /* headerbar icon buttons (GTK 4): the headerbar stretches its buttons to its height (30px), so an icon button
